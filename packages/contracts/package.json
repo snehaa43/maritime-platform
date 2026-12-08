@@ -1,0 +1,32 @@
+{
+  "name": "@maritime/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenAPI-generated TypeScript types and native fetch client wrapper",
+  "license": "UNLICENSED",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "openapi-typescript ../../apps/api/openapi.json -o src/generated/openapi.ts",
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "jest",
+    "clean": "rm -rf dist coverage"
+  },
+  "devDependencies": {
+    "@maritime/config": "workspace:*",
+    "@types/jest": "^29.5.14",
+    "eslint": "^9.39.0",
+    "jest": "^29.7.0",
+    "openapi-typescript": "^7.8.0",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.8.3"
+  }
+}

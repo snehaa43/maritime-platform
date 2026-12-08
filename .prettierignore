@@ -1,0 +1,10 @@
+dist/
+.next/
+coverage/
+node_modules/
+.turbo/
+pnpm-lock.yaml
+packages/contracts/src/generated/
+packages/db/src/generated/
+apps/api/openapi.json
+**/next-env.d.ts

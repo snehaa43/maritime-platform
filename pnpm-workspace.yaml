@@ -1,0 +1,10 @@
+packages:
+  - 'apps/web'
+  - 'apps/admin'
+  - 'apps/api'
+  - 'packages/*'
+allowBuilds:
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  esbuild: true
+  prisma: true

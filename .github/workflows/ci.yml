@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-build:
+    name: Lint, Typecheck, Test & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build core dependencies for OpenAPI export
+        run: pnpm --filter @maritime/validation build && pnpm --filter @maritime/db build
+
+      - name: Verify OpenAPI and contracts sync
+        run: |
+          pnpm contracts:generate
+          git diff --exit-code apps/api/openapi.json packages/contracts/src/generated/openapi.ts
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: API Integration Tests
+        run: pnpm test:e2e
+
+      - name: Build
+        run: pnpm build
+
+  neon-migration-verify:
+    name: Verify Neon Test Branch Migration
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: quality-and-build
+    env:
+      DATABASE_URL: ${{ secrets.NEON_TEST_DATABASE_URL }}
+      DATABASE_URL_UNPOOLED: ${{ secrets.NEON_TEST_DATABASE_URL_UNPOOLED }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Verify Neon secrets are configured
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$DATABASE_URL_UNPOOLED" ]; then
+            echo "Missing NEON_TEST_DATABASE_URL or NEON_TEST_DATABASE_URL_UNPOOLED repository secrets."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm db:generate
+
+      - name: Deploy Prisma migrations to Neon test branch
+        run: pnpm --filter @maritime/db migrate:deploy
+
+      - name: Run database seed against Neon test branch
+        run: pnpm --filter @maritime/db seed

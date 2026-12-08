@@ -1,0 +1,46 @@
+{
+  "name": "maritime-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Maritime Recruitment Platform monorepo",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "bootstrap": "pnpm install --frozen-lockfile && pnpm --filter @maritime/validation build && pnpm --filter @maritime/db build && pnpm contracts:generate && pnpm build",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @maritime/api test:e2e",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}\"",
+    "db:generate": "pnpm --filter @maritime/db generate",
+    "db:migrate": "pnpm --filter @maritime/db migrate",
+    "db:migrate:deploy": "pnpm --filter @maritime/db migrate:deploy",
+    "db:seed": "pnpm --filter @maritime/db seed",
+    "contracts:generate": "pnpm --filter @maritime/api openapi:export && pnpm --filter @maritime/contracts generate",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.0",
+    "@commitlint/config-conventional": "^19.8.0",
+    "eslint": "^9.39.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0",
+    "prettier": "^3.5.3",
+    "turbo": "^2.11.0",
+    "typescript": "^5.8.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "Verifies API liveness and Neon PostgreSQL connectivity via Prisma.",
+        "operationId": "HealthController_check[0]",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "API and database are healthy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthEnvelopeDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database connectivity check failed."
+          }
+        },
+        "summary": "API and database health check",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "description": "Verifies API liveness and Neon PostgreSQL connectivity via Prisma.",
+        "operationId": "HealthController_check[1]_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "API and database are healthy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthEnvelopeDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database connectivity check failed."
+          }
+        },
+        "summary": "API and database health check",
+        "tags": [
+          "Health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Maritime Recruitment Platform API",
+    "description": "Modular REST API for Maritime Recruitment Platform (Phase 0 Foundation)",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Health",
+      "description": "Service and database health probes"
+    }
+  ],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "HealthStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "ok",
+            "enum": [
+              "ok"
+            ]
+          },
+          "database": {
+            "type": "string",
+            "example": "up",
+            "enum": [
+              "up"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "example": "0.1.0"
+          },
+          "timestamp": {
+            "type": "string",
+            "example": "2026-12-08T09:00:00.000Z"
+          },
+          "uptimeSeconds": {
+            "type": "number",
+            "example": 12.34
+          }
+        },
+        "required": [
+          "status",
+          "database",
+          "version",
+          "timestamp",
+          "uptimeSeconds"
+        ]
+      },
+      "ResponseMetaDto": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "example": "2026-12-08T09:00:00.000Z"
+          },
+          "requestId": {
+            "type": "string",
+            "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          }
+        },
+        "required": [
+          "timestamp",
+          "requestId"
+        ]
+      },
+      "HealthEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/HealthStatusDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      }
+    }
+  }
+}

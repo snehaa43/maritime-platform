@@ -1,0 +1,23 @@
+// Phase 0 Foundation Schema
+// Business models (User, AuthOtp, ApplicantProfile, Company, Job, etc.) belong to Phase 1+.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Minimal Phase 0 infrastructure table used to verify Prisma migrations, seeding,
+/// and Neon PostgreSQL connectivity without introducing premature business entities.
+model SystemMetadata {
+  key       String   @id
+  value     String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("system_metadata")
+}

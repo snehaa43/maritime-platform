@@ -1,0 +1,5 @@
+import { createBaseConfig } from '@maritime/config/eslint/base';
+
+export default createBaseConfig({
+  tsconfigRootDir: import.meta.dirname,
+});
