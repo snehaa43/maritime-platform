@@ -21,7 +21,7 @@
     "db:generate": "pnpm --filter @maritime/db generate",
     "db:migrate": "pnpm --filter @maritime/db migrate",
     "db:migrate:deploy": "pnpm --filter @maritime/db migrate:deploy",
-    "db:seed": "pnpm --filter @maritime/db seed",
+    "db:seed": "pnpm --filter @maritime/validation build && pnpm --filter @maritime/db seed",
     "contracts:generate": "pnpm --filter @maritime/api openapi:export && pnpm --filter @maritime/contracts generate",
     "prepare": "husky"
   },

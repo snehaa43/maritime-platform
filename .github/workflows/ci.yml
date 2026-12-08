@@ -92,6 +92,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build validation dependency for seed
+        run: pnpm --filter @maritime/validation build
+
       - name: Generate Prisma client
         run: pnpm db:generate
 
