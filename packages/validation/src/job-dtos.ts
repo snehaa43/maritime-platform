@@ -204,11 +204,19 @@ export class ChangeJobStatusDto {
 export class JobSearchQueryDto extends PaginationQueryDto {
   @IsOptional()
   @IsString()
+  departmentId?: string;
+
+  @IsOptional()
+  @IsString()
   rankId?: string;
 
   @IsOptional()
   @IsString()
   vesselTypeId?: string;
+
+  @IsOptional()
+  @IsString()
+  vesselTypeIds?: string;
 
   @IsOptional()
   @Type(() => Number)

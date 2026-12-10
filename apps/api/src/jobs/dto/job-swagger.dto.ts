@@ -89,10 +89,19 @@ export class ApiJobSearchQueryDto extends JobSearchQueryDto {
   declare limit: number;
 
   @ApiPropertyOptional({ type: String })
+  declare departmentId?: string;
+
+  @ApiPropertyOptional({ type: String })
   declare rankId?: string;
 
   @ApiPropertyOptional({ type: String })
   declare vesselTypeId?: string;
+
+  @ApiPropertyOptional({
+    type: String,
+    description: 'Comma-separated vessel type IDs for multi-vessel matching',
+  })
+  declare vesselTypeIds?: string;
 
   @ApiPropertyOptional({ type: Number })
   declare minSalaryPaise?: number;

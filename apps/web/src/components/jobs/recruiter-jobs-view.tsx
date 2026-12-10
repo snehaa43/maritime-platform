@@ -25,6 +25,7 @@ import {
   parseCommaSeparated,
   parseRupeesToPaise,
 } from '../../lib/jobs-helpers';
+import { MaritimePageBanner } from '../profile/maritime-page-banner';
 import { RecruiterHeader } from './recruiter-header';
 
 export function RecruiterJobsView() {
@@ -184,18 +185,12 @@ export function RecruiterJobsView() {
       <RecruiterHeader activePath="/recruiter/jobs" />
 
       <main className="portal-main relative mx-auto max-w-5xl space-y-6 px-6 py-8">
-        <div className="relative overflow-hidden rounded-2xl border border-[#133B6A]/20 bg-gradient-to-r from-[#0B2545] via-[#133B6A] to-[#1a4f8a] px-6 py-6 text-white shadow-lg">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#E28E28]/20 blur-2xl" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-200/90">
-            Recruiter workspace
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">
-            {JOBS_COPY.recruiterJobs.title}
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-slate-200/90">
-            {JOBS_COPY.recruiterJobs.subtitle}
-          </p>
-        </div>
+        <MaritimePageBanner
+          size="wide"
+          eyebrow="Recruiter workspace"
+          title={JOBS_COPY.recruiterJobs.title}
+          subtitle={JOBS_COPY.recruiterJobs.subtitle}
+        />
         {isLoading ? (
           <Card title={JOBS_COPY.recruiterJobs.title}>
             <p className="text-sm text-[#64748B]">Checking company verification status...</p>

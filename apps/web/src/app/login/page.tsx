@@ -10,6 +10,7 @@ export default function LoginPage() {
       headlineAccent={AUTH_COPY.hero.headlineAccent}
       subtitle={AUTH_COPY.hero.subtitle}
       stats={AUTH_COPY.hero.stats}
+      backgroundImageUrl="/images/hero-maritime-bg.jpg"
     >
       <LoginAndSessionPanel />
     </MaritimeAuthShell>

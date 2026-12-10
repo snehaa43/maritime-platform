@@ -254,8 +254,15 @@ export class JobsService {
       { company: { verificationStatus: CompanyVerificationStatus.VERIFIED } },
     ];
 
+    if (query.departmentId) andConditions.push({ rank: { departmentId: query.departmentId } });
     if (query.rankId) andConditions.push({ rankId: query.rankId });
     if (query.vesselTypeId) andConditions.push({ vesselTypeId: query.vesselTypeId });
+    if (query.vesselTypeIds) {
+      const vesselTypeIdList = normalizeStringList(query.vesselTypeIds.split(','), 100);
+      if (vesselTypeIdList.length > 0) {
+        andConditions.push({ vesselTypeId: { in: vesselTypeIdList } });
+      }
+    }
 
     if (query.minSalaryPaise !== undefined) {
       andConditions.push({

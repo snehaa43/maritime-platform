@@ -85,8 +85,10 @@ export type UpdateApplicationStageInput = components['schemas']['ApiUpdateApplic
 export interface JobSearchFilters {
   page?: number;
   limit?: number;
+  departmentId?: string;
   rankId?: string;
   vesselTypeId?: string;
+  vesselTypeIds?: string;
   minSalaryPaise?: number;
   maxSalaryPaise?: number;
   joinFrom?: string;
@@ -207,6 +209,7 @@ export interface CreateApiClientOptions {
   getCsrfToken?: () => string | undefined;
   getDeviceId?: () => string | undefined;
   getAccessToken?: () => string | undefined;
+  onUnauthorized?: () => Promise<boolean>;
 }
 
 export interface ApiClient {
@@ -309,6 +312,7 @@ export function createApiClient(options: CreateApiClientOptions): ApiClient {
     method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
     path: string,
     body?: unknown,
+    allowRefresh = true,
   ): Promise<TResponse> {
     const headers: Record<string, string> = {
       Accept: 'application/json',
@@ -340,6 +344,19 @@ export function createApiClient(options: CreateApiClientOptions): ApiClient {
       credentials: 'include',
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     });
+
+    if (
+      response.status === 401 &&
+      allowRefresh &&
+      options.onUnauthorized &&
+      !path.startsWith('/v1/auth/refresh') &&
+      !path.startsWith('/v1/admin/auth/refresh')
+    ) {
+      const refreshed = await options.onUnauthorized();
+      if (refreshed) {
+        return requestJson<TResponse>(method, path, body, false);
+      }
+    }
 
     if (!response.ok) {
       let errorBody: ApiClientErrorBody | null = null;

@@ -114,4 +114,47 @@ describe('createApiClient', () => {
       message: 'Database connectivity check failed',
     } satisfies Partial<ApiClientError>);
   });
+
+  it('refreshes once via onUnauthorized when a request returns 401', async () => {
+    const mockFetch = jest
+      .fn<ReturnType<typeof fetch>, Parameters<typeof fetch>>()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 401,
+        json: () =>
+          Promise.resolve({
+            success: false,
+            error: { statusCode: 401, code: 'UNAUTHORIZED', message: 'Expired' },
+            meta: { timestamp: '2026-12-10T00:00:00.000Z', path: '/v1/auth/me', requestId: 'r1' },
+          }),
+      } as Response)
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: () =>
+          Promise.resolve({
+            success: true,
+            data: {
+              status: 'ok',
+              database: 'up',
+              version: '0.1.0',
+              timestamp: '2026-12-10T00:00:00.000Z',
+              uptimeSeconds: 1,
+            },
+            meta: { timestamp: '2026-12-10T00:00:00.000Z', requestId: 'r2' },
+          }),
+      } as Response);
+
+    const onUnauthorized = jest.fn().mockResolvedValue(true);
+    const client = createApiClient({
+      baseUrl: 'http://localhost:4000',
+      fetchImpl: mockFetch,
+      onUnauthorized,
+    });
+
+    const result = await client.getHealth();
+    expect(result.data.status).toBe('ok');
+    expect(onUnauthorized).toHaveBeenCalledTimes(1);
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+  });
 });

@@ -5,16 +5,23 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { PortalHeader } from '@maritime/ui';
 import { PROFILE_COPY } from '../../copy/profile';
-import { createBrowserApiClient, ensureCsrfCookie } from '../../lib/auth-client';
+import {
+  createBrowserApiClient,
+  ensureCsrfCookie,
+  notifyBrowserSessionChanged,
+} from '../../lib/auth-client';
 
-export function ApplicantHeader(_props?: {
+export function ApplicantHeader(props?: {
   activePath?: '/profile' | '/profile/summary' | '/jobs' | '/applications' | '/employers';
 }) {
+  const activePath = props?.activePath;
   const router = useRouter();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  const linkClass =
-    'rounded-full px-3.5 py-1.5 text-slate-200/90 hover:bg-white/10 hover:text-white transition-colors';
+  const getLinkClass = (matches: boolean) =>
+    matches
+      ? 'rounded-full bg-white/15 px-3.5 py-1.5 text-white ring-1 ring-white/20 shadow-sm transition-colors'
+      : 'rounded-full px-3.5 py-1.5 text-slate-200/90 hover:bg-white/10 hover:text-white transition-colors';
 
   async function handleLogout(): Promise<void> {
     if (isLoggingOut) return;
@@ -23,6 +30,7 @@ export function ApplicantHeader(_props?: {
       await ensureCsrfCookie();
       const client = createBrowserApiClient();
       await client.logout();
+      notifyBrowserSessionChanged(null);
     } catch {
       // Redirect even if the session is already missing.
     } finally {
@@ -37,14 +45,21 @@ export function ApplicantHeader(_props?: {
       brandSubtitle={PROFILE_COPY.header.brandSubtitle}
       nav={
         <>
-          <Link href="/jobs" className={linkClass}>
+          <Link href="/jobs" className={getLinkClass(activePath === '/jobs')}>
             Vacancies
           </Link>
-          <Link href="/employers" className={linkClass}>
+          <Link href="/employers" className={getLinkClass(activePath === '/employers')}>
             Employers
           </Link>
           <div className="inline-flex items-center gap-1">
-            <Link href="/profile" className={linkClass}>
+            <Link
+              href="/profile"
+              className={getLinkClass(
+                activePath === '/profile' ||
+                  activePath === '/profile/summary' ||
+                  activePath === '/applications',
+              )}
+            >
               My Profile
             </Link>
             <button

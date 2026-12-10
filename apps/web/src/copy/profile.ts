@@ -11,7 +11,7 @@ export const PROFILE_COPY = {
   sidebar: {
     title: 'My Workspace',
     matchedVacancies: 'Matched Vacancies',
-    matchedVacanciesHint: 'Jobs that fit your profile',
+    matchedVacanciesHint: 'Vacancies aligned with your CV',
     myApplications: 'My Applications',
     myApplicationsHint: 'Track your application status',
     myCv: 'My CV',

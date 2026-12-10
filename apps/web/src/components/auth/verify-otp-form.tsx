@@ -12,6 +12,7 @@ import {
   ensureCsrfCookie,
   formatApiErrorMessage,
   loadPendingOtpState,
+  notifyBrowserSessionChanged,
   savePendingOtpState,
 } from '../../lib/auth-client';
 import { DEMO_DEV_OTP_CODE, getPostAuthRoute } from '../../lib/demo-auth';
@@ -102,6 +103,7 @@ export function VerifyOtpForm() {
             });
 
       clearPendingOtpState();
+      notifyBrowserSessionChanged(sessionRes.data.user);
       router.push(getPostAuthRoute(sessionRes.data.user.role, currentPending.purpose));
     } catch (error) {
       setErrorMessage(formatApiErrorMessage(error));

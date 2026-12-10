@@ -20,6 +20,7 @@ import {
   formatApiErrorMessage,
 } from '../../lib/auth-client';
 import { applicantStatusTone, parseCommaSeparated } from '../../lib/jobs-helpers';
+import { MaritimePageBanner } from '../profile/maritime-page-banner';
 import { RecruiterHeader } from './recruiter-header';
 
 export function RecruiterPipelineView({ jobId }: { jobId: string }) {
@@ -116,10 +117,20 @@ export function RecruiterPipelineView({ jobId }: { jobId: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="maritime-page-bg min-h-screen">
       <RecruiterHeader activePath="/recruiter/jobs" />
 
-      <main className="mx-auto max-w-5xl space-y-6 p-6">
+      <main className="portal-main relative mx-auto max-w-5xl space-y-6 px-6 py-8">
+        <MaritimePageBanner
+          size="wide"
+          eyebrow="Recruiter workspace"
+          title={job ? job.title : 'Applicant Pipeline'}
+          subtitle={
+            job
+              ? `${job.rankName} • ${job.vesselTypeName} • ${job.location}`
+              : 'Review applicants, track hiring stages, and inspect unmasked seafarer CVs.'
+          }
+        />
         <div>
           <Link
             href="/recruiter/jobs"

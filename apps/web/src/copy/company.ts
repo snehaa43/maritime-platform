@@ -4,7 +4,6 @@ export const COMPANY_COPY = {
     brandSubtitle: 'Employer & Crewing Portal',
     companyLink: 'Company & Verification',
     jobsLink: 'Recruiter Jobs',
-    accountLink: 'Account & Sessions',
   },
   authRequired: {
     title: 'Recruiter sign-in required',

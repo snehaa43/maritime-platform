@@ -11,6 +11,7 @@ export default function RegisterPage() {
       headlineAccent={AUTH_COPY.hero.headlineAccent}
       subtitle={AUTH_COPY.hero.subtitle}
       stats={AUTH_COPY.hero.stats}
+      backgroundImageUrl="/images/hero-maritime-bg.jpg"
     >
       <Suspense fallback={<div className="p-6 text-sm text-[#475569]">...</div>}>
         <RegisterForm />

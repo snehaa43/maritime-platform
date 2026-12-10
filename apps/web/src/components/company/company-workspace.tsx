@@ -4,15 +4,9 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { type ChangeEvent, type FormEvent, useCallback, useEffect, useState } from 'react';
 import type { AuthUser, CompanyView } from '@maritime/contracts';
-import {
-  AlertBanner,
-  Badge,
-  Button,
-  Card,
-  PortalHeader,
-  SelectField,
-  TextField,
-} from '@maritime/ui';
+import { AlertBanner, Badge, Button, Card, SelectField, TextField } from '@maritime/ui';
+import { RecruiterHeader } from '../jobs/recruiter-header';
+import { MaritimePageBanner } from '../profile/maritime-page-banner';
 import { COMPANY_COPY } from '../../copy/company';
 import {
   createBrowserApiClient,
@@ -197,34 +191,7 @@ export function CompanyWorkspace() {
     }
   }
 
-  const header = (
-    <PortalHeader
-      brandTitle={COMPANY_COPY.header.brandTitle}
-      brandSubtitle={COMPANY_COPY.header.brandSubtitle}
-      nav={
-        <>
-          <Link
-            href="/company"
-            className="rounded-full bg-white/15 px-3.5 py-1.5 text-white ring-1 ring-white/20 shadow-sm"
-          >
-            {COMPANY_COPY.header.companyLink}
-          </Link>
-          <Link
-            href="/recruiter/jobs"
-            className="rounded-full px-3.5 py-1.5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
-          >
-            {COMPANY_COPY.header.jobsLink}
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-full px-3.5 py-1.5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
-          >
-            {COMPANY_COPY.header.accountLink}
-          </Link>
-        </>
-      }
-    />
-  );
+  const header = <RecruiterHeader activePath="/company" />;
 
   if (isLoading) {
     return (
@@ -279,6 +246,12 @@ export function CompanyWorkspace() {
     <div className="maritime-page-bg min-h-screen">
       {header}
       <main className="portal-main relative mx-auto max-w-4xl space-y-6 px-6 py-8">
+        <MaritimePageBanner
+          size="wide"
+          eyebrow="Recruiter workspace"
+          title="Company & Verification"
+          subtitle="Register your shipping company, upload verification documents, and manage recruiter invites."
+        />
         {errorMessage ? <AlertBanner tone="error">{errorMessage}</AlertBanner> : null}
         {statusMessage ? <AlertBanner tone="success">{statusMessage}</AlertBanner> : null}
 

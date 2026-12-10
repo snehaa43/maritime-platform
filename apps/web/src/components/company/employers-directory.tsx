@@ -6,6 +6,7 @@ import type { PublicCompanyItem } from '@maritime/contracts';
 import { AlertBanner, Badge, Card, TextField } from '@maritime/ui';
 import { createBrowserApiClient, formatApiErrorMessage } from '../../lib/auth-client';
 import { ApplicantHeader } from '../profile/applicant-header';
+import { MaritimePageBanner } from '../profile/maritime-page-banner';
 
 function domainFromWebsite(website: string): string {
   try {
@@ -64,22 +65,15 @@ export function EmployersDirectory() {
 
   return (
     <div className="maritime-page-bg min-h-screen">
-      <ApplicantHeader />
+      <ApplicantHeader activePath="/employers" />
 
       <main className="portal-main relative mx-auto max-w-6xl space-y-6 px-6 py-8">
-        <div className="relative overflow-hidden rounded-2xl border border-[#133B6A]/20 bg-gradient-to-r from-[#0B2545] via-[#133B6A] to-[#1a4f8a] px-6 py-6 text-white shadow-lg">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#E28E28]/20 blur-2xl" />
-          <div className="pointer-events-none absolute bottom-0 right-24 h-24 w-24 rounded-full bg-sky-300/10 blur-xl" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-200/90">
-            Trusted maritime employers
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">
-            Companies employing candidates
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-slate-200/90">
-            Browse verified companies hiring seafarers and cadets on the platform.
-          </p>
-        </div>
+        <MaritimePageBanner
+          size="wide"
+          eyebrow="Trusted maritime employers"
+          title="Companies employing candidates"
+          subtitle="Browse verified companies hiring seafarers and cadets on the platform."
+        />
 
         <Card title="Find a company" subtitle="Search verified employers by name or website.">
           <div className="max-w-md">

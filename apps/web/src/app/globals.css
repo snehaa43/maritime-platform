@@ -38,3 +38,41 @@ body {
   background: linear-gradient(180deg, rgba(11, 37, 69, 0.06) 0%, transparent 100%);
   pointer-events: none;
 }
+
+@keyframes maritimeHorizonDrift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+    opacity: 0.35;
+  }
+
+  50% {
+    background-position: 100% 50%;
+    opacity: 0.55;
+  }
+}
+
+.maritime-horizon-shimmer {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(226, 142, 40, 0.14) 35%,
+      rgba(56, 189, 248, 0.12) 65%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: maritimeHorizonDrift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maritime-horizon-shimmer {
+    animation: none;
+  }
+}
+
+.maritime-profile-banner {
+  background-color: #f8fafc;
+  background-image: url('/images/profile-banner-bg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}

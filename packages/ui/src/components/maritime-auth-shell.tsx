@@ -12,6 +12,8 @@ export interface MaritimeAuthShellProps {
   subtitle: string;
   stats?: readonly MaritimeStatItem[];
   topBar?: ReactNode;
+  backgroundImageUrl?: string;
+  enableDynamicEffects?: boolean;
   children: ReactNode;
 }
 
@@ -25,6 +27,8 @@ export function MaritimeAuthShell({
   subtitle,
   stats,
   topBar,
+  backgroundImageUrl,
+  enableDynamicEffects = true,
   children,
 }: MaritimeAuthShellProps) {
   return (
@@ -35,11 +39,31 @@ export function MaritimeAuthShell({
           'radial-gradient(circle at 68% 62%, rgba(226, 142, 40, 0.24) 0%, rgba(19, 59, 106, 0.45) 36%, rgba(7, 26, 51, 1) 78%), linear-gradient(135deg, #071A33 0%, #0B2545 52%, #133B6A 100%)',
       }}
     >
+      {backgroundImageUrl ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url("${backgroundImageUrl}")` }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(105deg, rgba(7, 26, 51, 0.80) 0%, rgba(11, 37, 69, 0.52) 48%, rgba(7, 26, 51, 0.34) 100%)',
+            }}
+          />
+        </>
+      ) : null}
+
       {/* Nautical cartographic grid & compass motif */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 900"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+        className={`pointer-events-none absolute inset-0 h-full w-full ${
+          backgroundImageUrl ? 'opacity-15' : 'opacity-20'
+        }`}
         preserveAspectRatio="xMidYMid slice"
       >
         <g stroke="#93C5FD" strokeWidth="0.75" fill="none">
@@ -51,12 +75,27 @@ export function MaritimeAuthShell({
           <path d="M20 450 Q 720 510 1420 450" />
           <path d="M40 680 Q 720 620 1400 680" />
           <g transform="translate(1240, 175)">
-            <circle cx="0" cy="0" r="68" strokeDasharray="3 4" />
-            <polygon points="0,-64 11,-11 64,0 11,11 0,64 -11,11 -64,0 -11,-11" />
-            <polygon points="0,-38 6,-6 38,0 6,6 0,38 -6,6 -38,0 -6,-6" />
+            <g
+              className={
+                enableDynamicEffects
+                  ? 'origin-center animate-[spin_90s_linear_infinite]'
+                  : undefined
+              }
+            >
+              <circle cx="0" cy="0" r="68" strokeDasharray="3 4" />
+              <polygon points="0,-64 11,-11 64,0 11,11 0,64 -11,11 -64,0 -11,-11" />
+              <polygon points="0,-38 6,-6 38,0 6,6 0,38 -6,6 -38,0 -6,-6" />
+            </g>
           </g>
         </g>
       </svg>
+
+      {enableDynamicEffects ? (
+        <div
+          aria-hidden="true"
+          className="maritime-horizon-shimmer pointer-events-none absolute inset-x-0 bottom-0 h-44 opacity-40"
+        />
+      ) : null}
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 sm:px-8 lg:px-12">
         {topBar ? <div className="pt-6 sm:pt-8">{topBar}</div> : null}
@@ -66,8 +105,13 @@ export function MaritimeAuthShell({
         >
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <section className="space-y-6 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#071A33]/75 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-slate-200 uppercase">
-                <span className="h-2 w-2 rounded-full bg-[#34D399]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#071A33]/75 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-slate-200 uppercase backdrop-blur-xs">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  {enableDynamicEffects ? (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
+                  ) : null}
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+                </span>
                 <span>{badgeText}</span>
               </div>
 

@@ -3169,8 +3169,11 @@ export interface operations {
             query?: {
                 page?: number;
                 limit?: number;
+                departmentId?: string;
                 rankId?: string;
                 vesselTypeId?: string;
+                /** @description Comma-separated vessel type IDs for multi-vessel matching */
+                vesselTypeIds?: string;
                 minSalaryPaise?: number;
                 maxSalaryPaise?: number;
                 joinFrom?: string;

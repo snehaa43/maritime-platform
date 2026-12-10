@@ -1798,6 +1798,14 @@
             }
           },
           {
+            "name": "departmentId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "rankId",
             "required": false,
             "in": "query",
@@ -1809,6 +1817,15 @@
             "name": "vesselTypeId",
             "required": false,
             "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vesselTypeIds",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated vessel type IDs for multi-vessel matching",
             "schema": {
               "type": "string"
             }

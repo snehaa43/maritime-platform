@@ -2,17 +2,17 @@ export const JOBS_COPY = {
   header: {
     brandTitle: 'Maritime Recruitment Platform',
     brandSubtitle: 'Jobs & Crewing Operations',
-    browseJobsLink: 'Browse Jobs',
     myApplicationsLink: 'My Applications',
     myProfileLink: 'My Profile',
     recruiterCompanyLink: 'Company & Verification',
     recruiterJobsLink: 'Recruiter Jobs',
-    accountLink: 'Account & Sessions',
+    recruiterTrackingLink: 'Application Tracking',
   },
   search: {
-    title: 'Verified Maritime Job Board',
+    eyebrow: 'Maritime Careers',
+    title: 'All Maritime Vacancies',
     subtitle:
-      'Search open positions from verified shipping and crewing companies. Apply in one tap using your saved profile.',
+      'Browse all open positions from verified shipping and crewing companies. Apply in one tap using your saved profile.',
     searchPlaceholder: 'Search title, company, or port location',
     rankLabel: 'Rank',
     allRanksOption: 'All ranks',
@@ -31,6 +31,28 @@ export const JOBS_COPY = {
     viewAndApplyCta: 'View & one-tap apply',
     previousPage: 'Previous',
     nextPage: 'Next',
+    viewMatchedLink: 'View vacancies matched to my CV',
+  },
+  matched: {
+    eyebrow: 'Personalized Matches',
+    title: 'Matched Vacancies',
+    subtitle:
+      'Open verified vacancies aligned with the rank, department, and vessel types saved on your CV.',
+    viewAllLink: 'View all vacancies',
+    editCvLink: 'Update My CV',
+    criteriaCardTitle: 'CV Alignment Criteria',
+    criteriaCardSubtitle: 'Automatically matching open positions against your saved seafarer CV.',
+    signInRequiredTitle: 'Sign in to view CV-matched vacancies',
+    signInRequiredMessage:
+      'Sign in with your applicant account so we can align open vacancies with your saved CV.',
+    applicantOnlyTitle: 'Applicant workspace view',
+    applicantOnlyMessage:
+      'Matched vacancies compare open postings against a seafarer applicant CV. Browse all open vacancies below.',
+    incompleteCvTitle: 'Complete your CV to see matched vacancies',
+    incompleteCvMessage:
+      'Save your rank, department, or preferred vessel types on your CV so we can surface vacancies that align with your profile.',
+    emptyMatchedMessage:
+      'No open verified vacancies currently match your saved CV criteria. You can adjust filters, update your CV, or browse all open vacancies.',
   },
   detail: {
     backToSearch: 'Back to all jobs',
@@ -123,5 +145,31 @@ export const JOBS_COPY = {
     saveStageButton: 'Update stage & notes',
     savingButton: 'Updating...',
     updatedSuccess: 'Pipeline stage, notes, and applicant status history updated.',
+  },
+  recruiterTracking: {
+    title: 'Application Tracking',
+    subtitle:
+      'Track how many seafarers and cadets have applied to each of your jobs, monitor pipeline stages, and review applicants.',
+    summaryJobsLabel: 'Posted jobs',
+    summaryOpenJobsSuffix: 'open',
+    summaryApplicantsLabel: 'Total applicants',
+    summaryApplicantsHint: 'Across all company jobs',
+    summaryNewLabel: 'New to review',
+    summaryNewHint: 'Unopened applications',
+    summaryHiredLabel: 'Hired',
+    summaryHiredHint: 'Confirmed offers / hired',
+    filterCardTitle: 'Filter tracked jobs',
+    searchLabel: 'Search job, rank, or port',
+    searchPlaceholder: 'e.g. Chief Officer, Tanker, Mumbai',
+    statusLabel: 'Job status',
+    allStatusesOption: 'All statuses',
+    onlyWithApplicantsLabel: 'Only jobs with applicants',
+    listCardTitle: 'Applicants by Job',
+    listCardSubtitle: 'Live applicant counts and stage breakdown for each posted position.',
+    emptyJobsMessage: 'No posted jobs match the selected tracking filters.',
+    applicantsAppliedLabel: 'applied',
+    noApplicantsYet: 'No candidates have applied to this vacancy yet.',
+    recentApplicantsPrefix: 'Recent candidates:',
+    openPipelineCta: 'Manage applicants',
   },
 } as const;

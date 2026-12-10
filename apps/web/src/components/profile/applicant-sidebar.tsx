@@ -6,7 +6,7 @@ import { PROFILE_COPY } from '../../copy/profile';
 export type ApplicantSidebarKey = 'matched-vacancies' | 'my-applications' | 'my-cv' | 'summary-pdf';
 
 interface ApplicantSidebarProps {
-  active: ApplicantSidebarKey;
+  active?: ApplicantSidebarKey | null;
 }
 
 const baseItem = 'group flex items-start gap-3 rounded-xl px-3 py-3 transition-colors';
@@ -68,7 +68,7 @@ export function ApplicantSidebar({ active }: ApplicantSidebarProps) {
   }> = [
     {
       key: 'matched-vacancies',
-      href: '/jobs',
+      href: '/jobs?matched=1',
       label: PROFILE_COPY.sidebar.matchedVacancies,
       hint: PROFILE_COPY.sidebar.matchedVacanciesHint,
     },

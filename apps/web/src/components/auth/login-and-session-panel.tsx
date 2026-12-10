@@ -10,6 +10,7 @@ import {
   createBrowserApiClient,
   ensureCsrfCookie,
   formatApiErrorMessage,
+  notifyBrowserSessionChanged,
   savePendingOtpState,
 } from '../../lib/auth-client';
 import { DEMO_LOGIN_PRESETS, type DemoPresetAccount } from '../../lib/demo-auth';
@@ -43,9 +44,11 @@ export function LoginAndSessionPanel() {
       const me = await client.getMe();
       setCurrentUser(me.data.user);
       setSessions(me.data.sessions);
+      notifyBrowserSessionChanged(me.data.user);
     } catch {
       setCurrentUser(null);
       setSessions([]);
+      notifyBrowserSessionChanged(null);
     } finally {
       setIsLoadingSession(false);
     }
@@ -60,12 +63,14 @@ export function LoginAndSessionPanel() {
         if (!cancelled) {
           setCurrentUser(me.data.user);
           setSessions(me.data.sessions);
+          notifyBrowserSessionChanged(me.data.user);
         }
       })
       .catch(() => {
         if (!cancelled) {
           setCurrentUser(null);
           setSessions([]);
+          notifyBrowserSessionChanged(null);
         }
       })
       .finally(() => {

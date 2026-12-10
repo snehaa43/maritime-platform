@@ -34,6 +34,7 @@ import {
 } from '../../lib/profile-helpers';
 import { ApplicantHeader } from './applicant-header';
 import { ApplicantSidebar } from './applicant-sidebar';
+import { MaritimePageBanner } from './maritime-page-banner';
 
 type ModeOption = 'SEAFARER' | 'STUDENT';
 
@@ -366,19 +367,11 @@ export function ApplicantProfileWorkspace() {
           <ApplicantSidebar active="my-cv" />
 
           <div className="space-y-6">
-            <div className="relative overflow-hidden rounded-2xl border border-[#133B6A]/20 bg-gradient-to-r from-[#0B2545] via-[#133B6A] to-[#1a4f8a] px-6 py-6 text-white shadow-lg">
-              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#E28E28]/20 blur-2xl" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-200/90">
-                Seafarer workspace
-              </p>
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">
-                My Profile &amp; CV
-              </h1>
-              <p className="mt-1 max-w-2xl text-sm text-slate-200/90">
-                Keep your profile complete so verified recruiters and matched vacancies can find
-                you.
-              </p>
-            </div>
+            <MaritimePageBanner
+              eyebrow="Seafarer workspace"
+              title="My Profile & CV"
+              subtitle="Keep your profile complete so verified recruiters and matched vacancies can find you."
+            />
 
             <Card
               title={PROFILE_COPY.profileForm.cardTitle}

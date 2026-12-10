@@ -1,6 +1,7 @@
 'use client';
 
-import { ApiClientError, createApiClient } from '@maritime/contracts';
+import { useEffect, useState } from 'react';
+import { ApiClientError, type AuthUser, createApiClient } from '@maritime/contracts';
 
 const DEVICE_STORAGE_KEY = 'mp_device_id';
 const PENDING_OTP_STORAGE_KEY = 'mp_pending_otp';
@@ -19,11 +20,22 @@ export interface PendingOtpState {
   };
 }
 
+let cachedCsrfToken: string | undefined;
+let activeRefreshPromise: Promise<boolean> | null = null;
+let cachedSessionUser: AuthUser | null = null;
+let hasResolvedSessionUser = false;
+let activeSessionCheckPromise: Promise<AuthUser | null> | null = null;
+const sessionListeners = new Set<(user: AuthUser | null) => void>();
+
 function readCookie(name: string): string | undefined {
   if (typeof document === 'undefined') return undefined;
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const match = document.cookie.match(new RegExp(`(?:^|; )${escaped}=([^;]*)`));
   return match?.[1] ? decodeURIComponent(match[1]) : undefined;
+}
+
+function getApiBaseUrl(): string {
+  return process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 }
 
 export function getOrCreateDeviceId(): string | undefined {
@@ -36,21 +48,146 @@ export function getOrCreateDeviceId(): string | undefined {
   return existing;
 }
 
-export function createBrowserApiClient() {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
-  return createApiClient({
-    baseUrl,
-    getCsrfToken: () => readCookie('mp_csrf'),
-    getDeviceId: () => getOrCreateDeviceId(),
-  });
+export function notifyBrowserSessionChanged(user: AuthUser | null): void {
+  cachedSessionUser = user;
+  hasResolvedSessionUser = true;
+  for (const listener of sessionListeners) {
+    listener(user);
+  }
 }
 
 export async function ensureCsrfCookie(): Promise<void> {
-  if (readCookie('mp_csrf')) {
+  const existingCookie = readCookie('mp_csrf');
+  if (existingCookie) {
+    cachedCsrfToken = existingCookie;
     return;
   }
-  const client = createBrowserApiClient();
-  await client.getCsrfToken();
+  const client = createApiClient({
+    baseUrl: getApiBaseUrl(),
+    getDeviceId: () => getOrCreateDeviceId(),
+  });
+  const res = await client.getCsrfToken();
+  cachedCsrfToken = res.data.csrfToken;
+}
+
+export async function refreshBrowserSessionOnce(): Promise<boolean> {
+  if (activeRefreshPromise) {
+    return activeRefreshPromise;
+  }
+
+  activeRefreshPromise = (async () => {
+    try {
+      await ensureCsrfCookie();
+      const rawClient = createApiClient({
+        baseUrl: getApiBaseUrl(),
+        getCsrfToken: () => readCookie('mp_csrf') ?? cachedCsrfToken,
+        getDeviceId: () => getOrCreateDeviceId(),
+      });
+      const res = await rawClient.refreshSession();
+      notifyBrowserSessionChanged(res.data.user);
+      return true;
+    } catch {
+      notifyBrowserSessionChanged(null);
+      return false;
+    } finally {
+      activeRefreshPromise = null;
+    }
+  })();
+
+  return activeRefreshPromise;
+}
+
+export function createBrowserApiClient() {
+  return createApiClient({
+    baseUrl: getApiBaseUrl(),
+    getCsrfToken: () => readCookie('mp_csrf') ?? cachedCsrfToken,
+    getDeviceId: () => getOrCreateDeviceId(),
+    onUnauthorized: refreshBrowserSessionOnce,
+  });
+}
+
+export async function fetchWithSessionRefresh(
+  input: string,
+  init: RequestInit = {},
+): Promise<Response> {
+  const response = await fetch(input, {
+    credentials: 'include',
+    ...init,
+  });
+  if (response.status !== 401) {
+    return response;
+  }
+  const refreshed = await refreshBrowserSessionOnce();
+  if (!refreshed) {
+    return response;
+  }
+  return fetch(input, {
+    credentials: 'include',
+    ...init,
+  });
+}
+
+export async function resolveBrowserSessionUser(): Promise<AuthUser | null> {
+  if (activeSessionCheckPromise) {
+    return activeSessionCheckPromise;
+  }
+  activeSessionCheckPromise = (async () => {
+    try {
+      const res = await createBrowserApiClient().getMe();
+      notifyBrowserSessionChanged(res.data.user);
+      return res.data.user;
+    } catch {
+      notifyBrowserSessionChanged(null);
+      return null;
+    } finally {
+      activeSessionCheckPromise = null;
+    }
+  })();
+  return activeSessionCheckPromise;
+}
+
+export function useBrowserSessionUser(): {
+  sessionUser: AuthUser | null;
+  isCheckingSession: boolean;
+} {
+  const [sessionUser, setSessionUser] = useState<AuthUser | null>(() => cachedSessionUser);
+  const [isCheckingSession, setIsCheckingSession] = useState<boolean>(
+    () => !hasResolvedSessionUser,
+  );
+
+  useEffect(() => {
+    let mounted = true;
+    const handleUpdate = (nextUser: AuthUser | null) => {
+      if (mounted) {
+        setSessionUser(nextUser);
+        setIsCheckingSession(false);
+      }
+    };
+    sessionListeners.add(handleUpdate);
+
+    void resolveBrowserSessionUser().then((nextUser) => {
+      if (mounted) {
+        setSessionUser(nextUser);
+        setIsCheckingSession(false);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      sessionListeners.delete(handleUpdate);
+    };
+  }, []);
+
+  return { sessionUser, isCheckingSession };
+}
+
+export function resetAuthClientMemoryForTests(): void {
+  cachedCsrfToken = undefined;
+  activeRefreshPromise = null;
+  cachedSessionUser = null;
+  hasResolvedSessionUser = false;
+  activeSessionCheckPromise = null;
+  sessionListeners.clear();
 }
 
 export function savePendingOtpState(state: PendingOtpState): void {
