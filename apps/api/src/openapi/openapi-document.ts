@@ -11,6 +11,7 @@ export function createOpenApiDocument(app: INestApplication): OpenAPIObject {
     .addTag('Auth', 'Public registration, OTP, password, session, and account linking')
     .addTag('Admin Auth', 'Isolated admin authentication with email OTP, password, and TOTP MFA')
     .addTag('Admin Accounts', 'Admin invites, MFA reset, and account suspension controls')
+    .addTag('Admin Portal', 'MFA-gated audit log, user, and company viewers')
     .addTag('Lookups', 'Database-backed maritime departments, ranks, and vessel types')
     .addTag(
       'Applicant Profile',

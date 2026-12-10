@@ -28,6 +28,83 @@ export type DeleteSeaServiceEnvelope = components['schemas']['DeleteSeaServiceEn
 export type ProfileSummaryEnvelope = components['schemas']['ProfileSummaryEnvelopeDto'];
 export type ProfileSummaryData = components['schemas']['ProfileSummaryDataDto'];
 
+export type AdminLoginStartInput = components['schemas']['ApiAdminLoginStartDto'];
+export type AdminLoginVerifyOtpInput = components['schemas']['ApiAdminLoginVerifyOtpDto'];
+export type AdminTotpVerifyInput = components['schemas']['ApiAdminTotpVerifyDto'];
+export type PaginationMeta = components['schemas']['PaginationMetaDto'];
+export type AdminAuditLogItem = components['schemas']['AdminAuditLogItemDto'];
+export type AdminAuditLogListEnvelope = components['schemas']['AdminAuditLogListEnvelopeDto'];
+export type AdminUserListItem = components['schemas']['AdminUserListItemDto'];
+export type AdminUserListEnvelope = components['schemas']['AdminUserListEnvelopeDto'];
+export type AdminUserDetail = components['schemas']['AdminUserDetailDto'];
+export type AdminUserDetailEnvelope = components['schemas']['AdminUserDetailEnvelopeDto'];
+export type AdminCompanyItem = components['schemas']['AdminCompanyItemDto'];
+export type AdminCompanyListEnvelope = components['schemas']['AdminCompanyListEnvelopeDto'];
+export type AdminCompanyDetailEnvelope = components['schemas']['AdminCompanyDetailEnvelopeDto'];
+
+export interface AdminLoginVerifyOtpEnvelope {
+  success: true;
+  data: {
+    status: 'MFA_SETUP_REQUIRED' | 'MFA_REQUIRED';
+    challengeToken: string;
+    otpauthUri: string | null;
+  };
+}
+
+export interface AdminMfaSessionEnvelope {
+  success: true;
+  data: {
+    user: { id: string; email: string | null; role: AuthUser['role'] };
+    tokens: {
+      sessionId: string;
+      accessToken: string;
+      refreshToken: string;
+      expiresAt: string;
+    };
+    recoveryCodes: string[] | null;
+  };
+}
+
+export interface AdminMeEnvelope {
+  success: true;
+  data: {
+    user: {
+      id: string;
+      email: string | null;
+      role: AuthUser['role'];
+      status: AuthUser['status'];
+      totpEnabledAt: string | null;
+    };
+  };
+}
+
+export interface AdminAuditLogFilters {
+  page?: number;
+  limit?: number;
+  search?: string;
+  actorUserId?: string;
+  action?: string;
+  resource?: string;
+  targetId?: string;
+  from?: string;
+  to?: string;
+}
+
+export interface AdminUserFilters {
+  page?: number;
+  limit?: number;
+  search?: string;
+  role?: string;
+  status?: string;
+}
+
+export interface AdminCompanyFilters {
+  page?: number;
+  limit?: number;
+  search?: string;
+  verificationStatus?: string;
+}
+
 export type StartRegistrationInput = components['schemas']['ApiStartRegistrationOtpDto'];
 export type VerifyRegistrationInput = components['schemas']['ApiVerifyRegistrationOtpDto'];
 export type StartLoginOtpInput = components['schemas']['ApiStartLoginOtpDto'];
@@ -101,6 +178,29 @@ export interface ApiClient {
   deleteMySeaService(seaServiceId: string): Promise<DeleteSeaServiceEnvelope>;
   getMyProfileSummary(): Promise<ProfileSummaryEnvelope>;
   getProfileSummaryPdfUrl(): string;
+  adminStartLogin(input: AdminLoginStartInput): Promise<OtpIssuedEnvelope>;
+  adminVerifyLoginOtp(input: AdminLoginVerifyOtpInput): Promise<AdminLoginVerifyOtpEnvelope>;
+  adminVerifyMfa(input: AdminTotpVerifyInput): Promise<AdminMfaSessionEnvelope>;
+  adminRefreshSession(refreshToken?: string): Promise<AdminMfaSessionEnvelope>;
+  adminLogout(): Promise<{ success: true; data: { loggedOut: boolean } }>;
+  adminGetMe(): Promise<AdminMeEnvelope>;
+  adminListAuditLogs(filters?: AdminAuditLogFilters): Promise<AdminAuditLogListEnvelope>;
+  adminListUsers(filters?: AdminUserFilters): Promise<AdminUserListEnvelope>;
+  adminGetUserDetail(userId: string): Promise<AdminUserDetailEnvelope>;
+  adminListCompanies(filters?: AdminCompanyFilters): Promise<AdminCompanyListEnvelope>;
+  adminGetCompanyDetail(companyId: string): Promise<AdminCompanyDetailEnvelope>;
+}
+
+function buildQueryString(params?: Record<string, string | number | undefined>): string {
+  if (!params) return '';
+  const searchParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== '') {
+      searchParams.set(key, String(value));
+    }
+  }
+  const encoded = searchParams.toString();
+  return encoded ? `?${encoded}` : '';
 }
 
 /**
@@ -248,6 +348,66 @@ export function createApiClient(options: CreateApiClientOptions): ApiClient {
     },
     getProfileSummaryPdfUrl() {
       return `${normalizedBaseUrl}/v1/applicants/me/summary/pdf`;
+    },
+    adminStartLogin(input) {
+      return requestJson<OtpIssuedEnvelope>('POST', '/v1/admin/auth/login/start', input);
+    },
+    adminVerifyLoginOtp(input) {
+      return requestJson<AdminLoginVerifyOtpEnvelope>(
+        'POST',
+        '/v1/admin/auth/login/verify-otp',
+        input,
+      );
+    },
+    adminVerifyMfa(input) {
+      return requestJson<AdminMfaSessionEnvelope>('POST', '/v1/admin/auth/login/verify-mfa', input);
+    },
+    adminRefreshSession(refreshToken) {
+      return requestJson<AdminMfaSessionEnvelope>(
+        'POST',
+        '/v1/admin/auth/refresh',
+        refreshToken ? { refreshToken } : {},
+      );
+    },
+    adminLogout() {
+      return requestJson<{ success: true; data: { loggedOut: boolean } }>(
+        'POST',
+        '/v1/admin/auth/logout',
+        {},
+      );
+    },
+    adminGetMe() {
+      return requestJson<AdminMeEnvelope>('GET', '/v1/admin/auth/me');
+    },
+    adminListAuditLogs(filters) {
+      const qs = buildQueryString(
+        filters as Record<string, string | number | undefined> | undefined,
+      );
+      return requestJson<AdminAuditLogListEnvelope>('GET', `/v1/admin/audit-logs${qs}`);
+    },
+    adminListUsers(filters) {
+      const qs = buildQueryString(
+        filters as Record<string, string | number | undefined> | undefined,
+      );
+      return requestJson<AdminUserListEnvelope>('GET', `/v1/admin/users${qs}`);
+    },
+    adminGetUserDetail(userId) {
+      return requestJson<AdminUserDetailEnvelope>(
+        'GET',
+        `/v1/admin/users/${encodeURIComponent(userId)}`,
+      );
+    },
+    adminListCompanies(filters) {
+      const qs = buildQueryString(
+        filters as Record<string, string | number | undefined> | undefined,
+      );
+      return requestJson<AdminCompanyListEnvelope>('GET', `/v1/admin/companies${qs}`);
+    },
+    adminGetCompanyDetail(companyId) {
+      return requestJson<AdminCompanyDetailEnvelope>(
+        'GET',
+        `/v1/admin/companies/${encodeURIComponent(companyId)}`,
+      );
     },
   };
 }
