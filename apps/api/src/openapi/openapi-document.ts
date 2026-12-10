@@ -22,6 +22,10 @@ export function createOpenApiDocument(app: INestApplication): OpenAPIObject {
       'Applicant Profile',
       'Owner-only applicant profile, sea service, student mode, and PDF export',
     )
+    .addTag('Jobs', 'Public/applicant paginated job search and detail for verified companies')
+    .addTag('Recruiter Jobs', 'Verified-company job posting CRUD and pause/close lifecycle')
+    .addTag('Applicant Applications', 'One-tap apply, application tracker, and withdrawal')
+    .addTag('Recruiter Pipeline', 'Company-scoped applicant pipeline stages, notes, and tags')
     .build();
 
   return SwaggerModule.createDocument(app, config);

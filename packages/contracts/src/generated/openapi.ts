@@ -829,6 +829,195 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search open jobs from verified companies with rank, vessel type, INR salary, join date, duration, and location filters */
+        get: operations["PublicJobsController_searchJobs_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get open verified job posting detail */
+        get: operations["PublicJobsController_getJobDetail_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recruiter/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List jobs posted by the authenticated recruiter company */
+        get: operations["RecruiterJobsController_listCompanyJobs_v1"];
+        put?: never;
+        /** Post a new maritime job (verified company recruiters only) */
+        post: operations["RecruiterJobsController_createJob_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recruiter/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a job posted by the authenticated recruiter company */
+        get: operations["RecruiterJobsController_getCompanyJob_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a job posted by the authenticated recruiter company */
+        patch: operations["RecruiterJobsController_updateCompanyJob_v1"];
+        trace?: never;
+    };
+    "/v1/recruiter/jobs/{jobId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Pause, close, or reopen an owned company job posting */
+        patch: operations["RecruiterJobsController_changeCompanyJobStatus_v1"];
+        trace?: never;
+    };
+    "/v1/jobs/{jobId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** One-tap apply to an open verified job using the applicant profile */
+        post: operations["ApplicantApplicationsController_applyToJob_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applicants/me/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List authenticated applicant job applications with status, viewedAt, and timeline */
+        get: operations["ApplicantApplicationsController_listMyApplications_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applicants/me/applications/{applicationId}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw an active applicant job application */
+        post: operations["ApplicantApplicationsController_withdrawMyApplication_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recruiter/jobs/{jobId}/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List paginated applications for an owned verified-company job */
+        get: operations["RecruiterApplicationsController_listCompanyJobApplications_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recruiter/applications/{applicationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get application detail for own company (automatically transitions NEW -> VIEWED) */
+        get: operations["RecruiterApplicationsController_getCompanyApplicationDetail_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recruiter/applications/{applicationId}/stage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Advance recruiter pipeline stage, update notes/tags, and record mapped applicant status history */
+        patch: operations["RecruiterApplicationsController_updateCompanyApplicationStage_v1"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1591,6 +1780,220 @@ export interface components {
             success: boolean;
             data: components["schemas"]["ProfileSummaryDataDto"];
             meta: components["schemas"]["ResponseMetaDto"];
+        };
+        JobItemDto: {
+            id: string;
+            companyId: string;
+            companyName: string;
+            title: string;
+            rankId: string;
+            rankName: string;
+            departmentName: string;
+            vesselTypeId: string;
+            vesselTypeName: string;
+            location: string;
+            salaryMinPaise: number;
+            salaryMaxPaise: number | null;
+            /** @example INR */
+            salaryCurrency: string;
+            /** @example MONTHLY */
+            salaryPeriod: string;
+            /** @example 2026-07-15 */
+            joinDate: string;
+            durationMonths: number;
+            requiredDocuments: string[];
+            description: string | null;
+            /** @enum {string} */
+            status: "OPEN" | "PAUSED" | "CLOSED";
+            applicationsCount: number;
+            createdAt: string;
+            updatedAt: string;
+        };
+        JobsPaginationDto: {
+            page: number;
+            limit: number;
+            total: number;
+            totalPages: number;
+        };
+        JobListDataDto: {
+            items: components["schemas"]["JobItemDto"][];
+            pagination: components["schemas"]["JobsPaginationDto"];
+        };
+        JobListEnvelopeDto: {
+            data: components["schemas"]["JobListDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        JobDetailEnvelopeDto: {
+            data: components["schemas"]["JobItemDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiCreateJobDto: {
+            /** @example Chief Officer - MR Oil Tanker */
+            title: string;
+            rankId: string;
+            vesselTypeId: string;
+            /** @example Mumbai, India */
+            location: string;
+            /**
+             * @description Monthly INR minimum in paise
+             * @example 55000000
+             */
+            salaryMinPaise: number;
+            /**
+             * @description Monthly INR maximum in paise
+             * @example 65000000
+             */
+            salaryMaxPaise?: number;
+            /** @example 2026-07-15 */
+            joinDate: string;
+            /** @example 6 */
+            durationMonths: number;
+            /**
+             * @example [
+             *       "Passport",
+             *       "CDC",
+             *       "COC",
+             *       "STCW COP"
+             *     ]
+             */
+            requiredDocuments: string[];
+            description?: string;
+        };
+        ApiUpdateJobDto: {
+            title?: string;
+            rankId?: string;
+            vesselTypeId?: string;
+            location?: string;
+            salaryMinPaise?: number;
+            salaryMaxPaise?: number | null;
+            joinDate?: string;
+            durationMonths?: number;
+            requiredDocuments?: string[];
+            description?: string | null;
+        };
+        ApiChangeJobStatusDto: {
+            /**
+             * @example PAUSED
+             * @enum {string}
+             */
+            status: "OPEN" | "PAUSED" | "CLOSED";
+        };
+        ApiCreateApplicationDto: {
+            /**
+             * @example [
+             *       "Passport",
+             *       "CDC",
+             *       "COC"
+             *     ]
+             */
+            attachedDocumentLabels: string[];
+        };
+        ApplicationHistoryItemDto: {
+            id: string;
+            /** @enum {string} */
+            recruiterStage: "NEW" | "VIEWED" | "SHORTLISTED" | "INTERVIEW" | "OFFERED" | "HIRED" | "REJECTED";
+            /** @enum {string} */
+            applicantStatus: "SENT" | "VIEWED" | "SHORTLISTED" | "HIRED" | "REJECTED" | "WITHDRAWN";
+            note: string | null;
+            createdAt: string;
+        };
+        ApplicantApplicationItemDto: {
+            id: string;
+            jobId: string;
+            jobTitle: string;
+            companyName: string;
+            rankName: string;
+            vesselTypeName: string;
+            location: string;
+            salaryMinPaise: number;
+            salaryMaxPaise: number | null;
+            joinDate: string;
+            durationMonths: number;
+            /** @enum {string} */
+            applicantStatus: "SENT" | "VIEWED" | "SHORTLISTED" | "HIRED" | "REJECTED" | "WITHDRAWN";
+            viewed: boolean;
+            viewedAt: string | null;
+            withdrawnAt: string | null;
+            attachedDocumentLabels: string[];
+            statusHistory: components["schemas"]["ApplicationHistoryItemDto"][];
+            createdAt: string;
+            updatedAt: string;
+        };
+        ApplicantApplicationDetailEnvelopeDto: {
+            data: components["schemas"]["ApplicantApplicationItemDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApplicantApplicationListEnvelopeDto: {
+            data: components["schemas"]["ApplicantApplicationItemDto"][];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        RecruiterApplicantSummaryDto: {
+            userId: string;
+            fullName: string;
+            isStudent: boolean;
+            headline: string | null;
+            rankName: string | null;
+            nationality: string | null;
+            expectedSalaryPaise: number | null;
+            availabilityDate: string | null;
+            yearsOfExperience: number | null;
+            contactEmail: string | null;
+            contactPhone: string | null;
+        };
+        RecruiterApplicationSeaServiceSummaryDto: {
+            vesselName: string;
+            vesselTypeName: string;
+            rankName: string;
+            companyName: string;
+            fromDate: string;
+            toDate: string | null;
+        };
+        RecruiterApplicationItemDto: {
+            id: string;
+            jobId: string;
+            jobTitle: string;
+            /** @enum {string} */
+            recruiterStage: "NEW" | "VIEWED" | "SHORTLISTED" | "INTERVIEW" | "OFFERED" | "HIRED" | "REJECTED";
+            /** @enum {string} */
+            applicantStatus: "SENT" | "VIEWED" | "SHORTLISTED" | "HIRED" | "REJECTED" | "WITHDRAWN";
+            attachedDocumentLabels: string[];
+            recruiterNotes: string | null;
+            tags: string[];
+            viewedAt: string | null;
+            withdrawnAt: string | null;
+            applicant: components["schemas"]["RecruiterApplicantSummaryDto"];
+            seaServices: components["schemas"]["RecruiterApplicationSeaServiceSummaryDto"][];
+            statusHistory: components["schemas"]["ApplicationHistoryItemDto"][];
+            createdAt: string;
+            updatedAt: string;
+        };
+        ApplicationsPaginationDto: {
+            page: number;
+            limit: number;
+            total: number;
+            totalPages: number;
+        };
+        RecruiterApplicationListDataDto: {
+            items: components["schemas"]["RecruiterApplicationItemDto"][];
+            pagination: components["schemas"]["ApplicationsPaginationDto"];
+        };
+        RecruiterApplicationListEnvelopeDto: {
+            data: components["schemas"]["RecruiterApplicationListDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        RecruiterApplicationDetailEnvelopeDto: {
+            data: components["schemas"]["RecruiterApplicationItemDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiUpdateApplicationStageDto: {
+            /**
+             * @example INTERVIEW
+             * @enum {string}
+             */
+            stage: "NEW" | "VIEWED" | "SHORTLISTED" | "INTERVIEW" | "OFFERED" | "HIRED" | "REJECTED";
+            notes?: string | null;
+            tags?: string[];
+            historyNote?: string;
         };
     };
     responses: never;
@@ -2707,6 +3110,307 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    PublicJobsController_searchJobs_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                rankId?: string;
+                vesselTypeId?: string;
+                minSalaryPaise?: number;
+                maxSalaryPaise?: number;
+                joinFrom?: string;
+                joinTo?: string;
+                maxDurationMonths?: number;
+                location?: string;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobListEnvelopeDto"];
+                };
+            };
+        };
+    };
+    PublicJobsController_getJobDetail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    RecruiterJobsController_listCompanyJobs_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobListEnvelopeDto"];
+                };
+            };
+        };
+    };
+    RecruiterJobsController_createJob_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiCreateJobDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    RecruiterJobsController_getCompanyJob_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    RecruiterJobsController_updateCompanyJob_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiUpdateJobDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    RecruiterJobsController_changeCompanyJobStatus_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiChangeJobStatusDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ApplicantApplicationsController_applyToJob_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiCreateApplicationDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicantApplicationDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ApplicantApplicationsController_listMyApplications_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicantApplicationListEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ApplicantApplicationsController_withdrawMyApplication_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicantApplicationDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    RecruiterApplicationsController_listCompanyJobApplications_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                stage?: "NEW" | "VIEWED" | "SHORTLISTED" | "INTERVIEW" | "OFFERED" | "HIRED" | "REJECTED";
+            };
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecruiterApplicationListEnvelopeDto"];
+                };
+            };
+        };
+    };
+    RecruiterApplicationsController_getCompanyApplicationDetail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecruiterApplicationDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    RecruiterApplicationsController_updateCompanyApplicationStage_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiUpdateApplicationStageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecruiterApplicationDetailEnvelopeDto"];
+                };
             };
         };
     };

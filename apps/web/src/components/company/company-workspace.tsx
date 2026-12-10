@@ -206,6 +206,12 @@ export function CompanyWorkspace() {
           <Link href="/company" className="rounded-md bg-white/15 px-3 py-1.5 text-white">
             {COMPANY_COPY.header.companyLink}
           </Link>
+          <Link
+            href="/recruiter/jobs"
+            className="rounded-md px-3 py-1.5 text-slate-300 hover:text-white"
+          >
+            {COMPANY_COPY.header.jobsLink}
+          </Link>
           <Link href="/login" className="rounded-md px-3 py-1.5 text-slate-300 hover:text-white">
             {COMPANY_COPY.header.accountLink}
           </Link>

@@ -1,5 +1,5 @@
-// Phase 0 + Phase 1 (Auth) + Phase 2 (Applicant Profile) + Phase 3 (Admin Portal) + Phase 4 (Companies & Verification) Schema
-// Business models from Phase 5+ (Job, Application, Quota, Billing, Vault) are excluded until their phase.
+// Phase 0–5 Schema (Auth, Applicant Profile, Admin Portal, Companies & Verification, Jobs & Applications)
+// Business models from Phase 6+ (Candidate Search, Quota, Billing, Vault) are excluded until their phase.
 
 generator client {
   provider     = "prisma-client"
@@ -60,6 +60,31 @@ enum CompanyVerificationStatus {
 enum CompanyMemberRole {
   COMPANY_ADMIN
   RECRUITER
+}
+
+enum JobStatus {
+  OPEN
+  PAUSED
+  CLOSED
+}
+
+enum RecruiterApplicationStage {
+  NEW
+  VIEWED
+  SHORTLISTED
+  INTERVIEW
+  OFFERED
+  HIRED
+  REJECTED
+}
+
+enum ApplicantApplicationStatus {
+  SENT
+  VIEWED
+  SHORTLISTED
+  HIRED
+  REJECTED
+  WITHDRAWN
 }
 
 /// Phase 0 infrastructure table used to verify Prisma migrations, seeding,
@@ -132,8 +157,11 @@ model User {
   auditLogs           AuditLog[]             @relation("AuditActor")
   applicantProfile    ApplicantProfile?
   companyMembership   CompanyMember?
-  sentCompanyInvites  RecruiterInvite[]      @relation("RecruiterInvitedBy")
-  uploadedCompanyDocs CompanyRegistrationDoc[] @relation("CompanyDocUploader")
+  sentCompanyInvites        RecruiterInvite[]          @relation("RecruiterInvitedBy")
+  uploadedCompanyDocs       CompanyRegistrationDoc[]   @relation("CompanyDocUploader")
+  createdJobs               Job[]                      @relation("JobCreatedBy")
+  applications              Application[]              @relation("ApplicantApplications")
+  applicationStatusChanges  ApplicationStatusHistory[] @relation("ApplicationStatusChangedBy")
 
   @@index([status])
   @@index([role])
@@ -279,6 +307,7 @@ model Rank {
   updatedAt         DateTime           @updatedAt @map("updated_at")
   applicantProfiles ApplicantProfile[]
   seaServices       SeaService[]
+  jobs              Job[]
 
   @@index([departmentId, isActive, sortOrder])
   @@map("ranks")
@@ -295,6 +324,7 @@ model VesselType {
   updatedAt           DateTime                     @updatedAt @map("updated_at")
   profileVesselTypes  ApplicantProfileVesselType[]
   seaServices         SeaService[]
+  jobs                Job[]
 
   @@index([isActive, sortOrder])
   @@map("vessel_types")
@@ -386,6 +416,7 @@ model Company {
   members            CompanyMember[]
   documents          CompanyRegistrationDoc[]
   invites            RecruiterInvite[]
+  jobs               Job[]
 
   @@index([verificationStatus, createdAt])
   @@index([legalName])
@@ -440,4 +471,75 @@ model RecruiterInvite {
   @@index([companyId, acceptedAt])
   @@index([email])
   @@map("recruiter_invites")
+}
+
+model Job {
+  id                String        @id @default(cuid())
+  companyId         String        @map("company_id")
+  company           Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdByUserId   String        @map("created_by_user_id")
+  createdBy         User          @relation("JobCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  title             String
+  rankId            String        @map("rank_id")
+  rank              Rank          @relation(fields: [rankId], references: [id], onDelete: Restrict)
+  vesselTypeId      String        @map("vessel_type_id")
+  vesselType        VesselType    @relation(fields: [vesselTypeId], references: [id], onDelete: Restrict)
+  location          String
+  salaryMinPaise    Int           @map("salary_min_paise")
+  salaryMaxPaise    Int?          @map("salary_max_paise")
+  salaryCurrency    String        @default("INR") @map("salary_currency")
+  salaryPeriod      String        @default("MONTHLY") @map("salary_period")
+  joinDate          DateTime      @map("join_date") @db.Date
+  durationMonths    Int           @map("duration_months")
+  requiredDocuments String[]      @map("required_documents")
+  description       String?
+  status            JobStatus     @default(OPEN)
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  applications      Application[]
+
+  @@index([status, joinDate])
+  @@index([companyId, status])
+  @@index([rankId])
+  @@index([vesselTypeId])
+  @@index([location])
+  @@map("jobs")
+}
+
+model Application {
+  id                     String                     @id @default(cuid())
+  jobId                  String                     @map("job_id")
+  job                    Job                        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  applicantUserId        String                     @map("applicant_user_id")
+  applicant              User                       @relation("ApplicantApplications", fields: [applicantUserId], references: [id], onDelete: Cascade)
+  recruiterStage         RecruiterApplicationStage  @default(NEW) @map("recruiter_stage")
+  applicantStatus        ApplicantApplicationStatus @default(SENT) @map("applicant_status")
+  attachedDocumentLabels String[]                   @map("attached_document_labels")
+  recruiterNotes         String?                    @map("recruiter_notes")
+  tags                   String[]
+  viewedAt               DateTime?                  @map("viewed_at")
+  withdrawnAt            DateTime?                  @map("withdrawn_at")
+  createdAt              DateTime                   @default(now()) @map("created_at")
+  updatedAt              DateTime                   @updatedAt @map("updated_at")
+  statusHistory          ApplicationStatusHistory[]
+
+  @@unique([jobId, applicantUserId])
+  @@index([jobId, recruiterStage, createdAt])
+  @@index([applicantUserId, applicantStatus, createdAt])
+  @@map("applications")
+}
+
+model ApplicationStatusHistory {
+  id              String                     @id @default(cuid())
+  applicationId   String                     @map("application_id")
+  application     Application                @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  recruiterStage  RecruiterApplicationStage  @map("recruiter_stage")
+  applicantStatus ApplicantApplicationStatus @map("applicant_status")
+  changedByUserId String?                    @map("changed_by_user_id")
+  changedBy       User?                      @relation("ApplicationStatusChangedBy", fields: [changedByUserId], references: [id], onDelete: SetNull)
+  note            String?
+  createdAt       DateTime                   @default(now()) @map("created_at")
+
+  @@index([applicationId, createdAt])
+  @@map("application_status_history")
 }

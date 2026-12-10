@@ -3,6 +3,7 @@ export const COMPANY_COPY = {
     brandTitle: 'Maritime Recruitment Platform',
     brandSubtitle: 'Employer & Crewing Portal',
     companyLink: 'Company & Verification',
+    jobsLink: 'Recruiter Jobs',
     accountLink: 'Account & Sessions',
   },
   authRequired: {

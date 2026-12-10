@@ -1,8 +1,13 @@
 # `@maritime/admin`
 
-Architecturally separate Next.js (App Router) admin portal foundation.
+Architecturally separate Next.js (App Router) internal admin portal implementing:
 
-> **Phase 0 Status:** Structural non-UI foundation only. Admin authentication (MFA/RBAC) belongs to Phase 1/3, and visual design belongs to the design-supplied update.
+- `/login`: 3-step admin authentication (Password -> Email OTP -> TOTP MFA / recovery code) with isolated admin cookies and 15-minute idle session timeout.
+- `/`: Admin overview with quick links to verification, users, companies, and audit logs.
+- `/verification`: Company verification queue with signed registration document links and mandatory-reason approve/reject actions.
+- `/users`, `/users/[userId]`: Paginated user directory and detail view.
+- `/companies`, `/companies/[companyId]`: Paginated company directory and detail view.
+- `/audit-logs`: Immutable, append-only audit log viewer with filters and server-side pagination.
 
 ## Scripts
 

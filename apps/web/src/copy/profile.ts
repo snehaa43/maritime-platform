@@ -4,6 +4,8 @@ export const PROFILE_COPY = {
     brandSubtitle: 'Seafarer & Cadet Portal',
     profileLink: 'My Profile',
     summaryLink: 'Summary & PDF',
+    jobsLink: 'Browse Jobs',
+    applicationsLink: 'My Applications',
     accountLink: 'Account & Sessions',
   },
   authRequired: {

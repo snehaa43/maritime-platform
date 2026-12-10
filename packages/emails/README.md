@@ -1,5 +1,8 @@
 # `@maritime/emails`
 
-Email template package structure for the Maritime Recruitment Platform.
+Versioned email template builders for transactional authentication and recruitment workflows:
 
-> **Phase 0 Note:** Resend integration and transactional templates (OTP, verification, application updates, invoices) are intentionally deferred to Phase 1+ per the PRD.
+- `email-otp`: 6-digit OTP verification emails (`REGISTER`, `LOGIN`, `LINK_IDENTIFIER`, `ADMIN_LOGIN`)
+- `admin-invite`: Super Admin administrator invitation template
+- `recruiter-invite`: Company Admin to Recruiter email invitation template
+- `system-notice`: Phase 0 verification/diagnostic notice template

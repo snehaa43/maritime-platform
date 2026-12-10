@@ -1752,6 +1752,600 @@
           "Applicant Profile"
         ]
       }
+    },
+    "/v1/jobs": {
+      "get": {
+        "operationId": "PublicJobsController_searchJobs_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "rankId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vesselTypeId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minSalaryPaise",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxSalaryPaise",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "joinFrom",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "joinTo",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxDurationMonths",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "location",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobListEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Search open jobs from verified companies with rank, vessel type, INR salary, join date, duration, and location filters",
+        "tags": [
+          "Jobs"
+        ]
+      }
+    },
+    "/v1/jobs/{jobId}": {
+      "get": {
+        "operationId": "PublicJobsController_getJobDetail_v1",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get open verified job posting detail",
+        "tags": [
+          "Jobs"
+        ]
+      }
+    },
+    "/v1/recruiter/jobs": {
+      "post": {
+        "operationId": "RecruiterJobsController_createJob_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiCreateJobDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Post a new maritime job (verified company recruiters only)",
+        "tags": [
+          "Recruiter Jobs"
+        ]
+      },
+      "get": {
+        "operationId": "RecruiterJobsController_listCompanyJobs_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobListEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List jobs posted by the authenticated recruiter company",
+        "tags": [
+          "Recruiter Jobs"
+        ]
+      }
+    },
+    "/v1/recruiter/jobs/{jobId}": {
+      "get": {
+        "operationId": "RecruiterJobsController_getCompanyJob_v1",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a job posted by the authenticated recruiter company",
+        "tags": [
+          "Recruiter Jobs"
+        ]
+      },
+      "patch": {
+        "operationId": "RecruiterJobsController_updateCompanyJob_v1",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiUpdateJobDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a job posted by the authenticated recruiter company",
+        "tags": [
+          "Recruiter Jobs"
+        ]
+      }
+    },
+    "/v1/recruiter/jobs/{jobId}/status": {
+      "patch": {
+        "operationId": "RecruiterJobsController_changeCompanyJobStatus_v1",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiChangeJobStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Pause, close, or reopen an owned company job posting",
+        "tags": [
+          "Recruiter Jobs"
+        ]
+      }
+    },
+    "/v1/jobs/{jobId}/apply": {
+      "post": {
+        "operationId": "ApplicantApplicationsController_applyToJob_v1",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiCreateApplicationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicantApplicationDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "One-tap apply to an open verified job using the applicant profile",
+        "tags": [
+          "Applicant Applications"
+        ]
+      }
+    },
+    "/v1/applicants/me/applications": {
+      "get": {
+        "operationId": "ApplicantApplicationsController_listMyApplications_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicantApplicationListEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List authenticated applicant job applications with status, viewedAt, and timeline",
+        "tags": [
+          "Applicant Applications"
+        ]
+      }
+    },
+    "/v1/applicants/me/applications/{applicationId}/withdraw": {
+      "post": {
+        "operationId": "ApplicantApplicationsController_withdrawMyApplication_v1",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicantApplicationDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Withdraw an active applicant job application",
+        "tags": [
+          "Applicant Applications"
+        ]
+      }
+    },
+    "/v1/recruiter/jobs/{jobId}/applications": {
+      "get": {
+        "operationId": "RecruiterApplicationsController_listCompanyJobApplications_v1",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "stage",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "VIEWED",
+                "SHORTLISTED",
+                "INTERVIEW",
+                "OFFERED",
+                "HIRED",
+                "REJECTED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecruiterApplicationListEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List paginated applications for an owned verified-company job",
+        "tags": [
+          "Recruiter Pipeline"
+        ]
+      }
+    },
+    "/v1/recruiter/applications/{applicationId}": {
+      "get": {
+        "operationId": "RecruiterApplicationsController_getCompanyApplicationDetail_v1",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecruiterApplicationDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get application detail for own company (automatically transitions NEW -> VIEWED)",
+        "tags": [
+          "Recruiter Pipeline"
+        ]
+      }
+    },
+    "/v1/recruiter/applications/{applicationId}/stage": {
+      "patch": {
+        "operationId": "RecruiterApplicationsController_updateCompanyApplicationStage_v1",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiUpdateApplicationStageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecruiterApplicationDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Advance recruiter pipeline stage, update notes/tags, and record mapped applicant status history",
+        "tags": [
+          "Recruiter Pipeline"
+        ]
+      }
     }
   },
   "info": {
@@ -1796,6 +2390,22 @@
     {
       "name": "Applicant Profile",
       "description": "Owner-only applicant profile, sea service, student mode, and PDF export"
+    },
+    {
+      "name": "Jobs",
+      "description": "Public/applicant paginated job search and detail for verified companies"
+    },
+    {
+      "name": "Recruiter Jobs",
+      "description": "Verified-company job posting CRUD and pause/close lifecycle"
+    },
+    {
+      "name": "Applicant Applications",
+      "description": "One-tap apply, application tracker, and withdrawal"
+    },
+    {
+      "name": "Recruiter Pipeline",
+      "description": "Company-scoped applicant pipeline stages, notes, and tags"
     }
   ],
   "servers": [],
@@ -4378,6 +4988,796 @@
           "success",
           "data",
           "meta"
+        ]
+      },
+      "JobItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "rankId": {
+            "type": "string"
+          },
+          "rankName": {
+            "type": "string"
+          },
+          "departmentName": {
+            "type": "string"
+          },
+          "vesselTypeId": {
+            "type": "string"
+          },
+          "vesselTypeName": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "salaryMinPaise": {
+            "type": "number"
+          },
+          "salaryMaxPaise": {
+            "type": "number",
+            "nullable": true
+          },
+          "salaryCurrency": {
+            "type": "string",
+            "example": "INR"
+          },
+          "salaryPeriod": {
+            "type": "string",
+            "example": "MONTHLY"
+          },
+          "joinDate": {
+            "type": "string",
+            "example": "2026-07-15"
+          },
+          "durationMonths": {
+            "type": "number"
+          },
+          "requiredDocuments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "PAUSED",
+              "CLOSED"
+            ]
+          },
+          "applicationsCount": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "companyId",
+          "companyName",
+          "title",
+          "rankId",
+          "rankName",
+          "departmentName",
+          "vesselTypeId",
+          "vesselTypeName",
+          "location",
+          "salaryMinPaise",
+          "salaryMaxPaise",
+          "salaryCurrency",
+          "salaryPeriod",
+          "joinDate",
+          "durationMonths",
+          "requiredDocuments",
+          "description",
+          "status",
+          "applicationsCount",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "JobsPaginationDto": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "totalPages": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "page",
+          "limit",
+          "total",
+          "totalPages"
+        ]
+      },
+      "JobListDataDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JobItemDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/JobsPaginationDto"
+          }
+        },
+        "required": [
+          "items",
+          "pagination"
+        ]
+      },
+      "JobListEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/JobListDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "JobDetailEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/JobItemDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "ApiCreateJobDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Chief Officer - MR Oil Tanker"
+          },
+          "rankId": {
+            "type": "string"
+          },
+          "vesselTypeId": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string",
+            "example": "Mumbai, India"
+          },
+          "salaryMinPaise": {
+            "type": "number",
+            "example": 55000000,
+            "description": "Monthly INR minimum in paise"
+          },
+          "salaryMaxPaise": {
+            "type": "number",
+            "example": 65000000,
+            "description": "Monthly INR maximum in paise"
+          },
+          "joinDate": {
+            "type": "string",
+            "example": "2026-07-15"
+          },
+          "durationMonths": {
+            "type": "number",
+            "example": 6
+          },
+          "requiredDocuments": {
+            "example": [
+              "Passport",
+              "CDC",
+              "COC",
+              "STCW COP"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "rankId",
+          "vesselTypeId",
+          "location",
+          "salaryMinPaise",
+          "joinDate",
+          "durationMonths",
+          "requiredDocuments"
+        ]
+      },
+      "ApiUpdateJobDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "rankId": {
+            "type": "string"
+          },
+          "vesselTypeId": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "salaryMinPaise": {
+            "type": "number"
+          },
+          "salaryMaxPaise": {
+            "type": "number",
+            "nullable": true
+          },
+          "joinDate": {
+            "type": "string"
+          },
+          "durationMonths": {
+            "type": "number"
+          },
+          "requiredDocuments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ApiChangeJobStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "PAUSED",
+              "CLOSED"
+            ],
+            "example": "PAUSED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "ApiCreateApplicationDto": {
+        "type": "object",
+        "properties": {
+          "attachedDocumentLabels": {
+            "example": [
+              "Passport",
+              "CDC",
+              "COC"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "attachedDocumentLabels"
+        ]
+      },
+      "ApplicationHistoryItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "recruiterStage": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "VIEWED",
+              "SHORTLISTED",
+              "INTERVIEW",
+              "OFFERED",
+              "HIRED",
+              "REJECTED"
+            ]
+          },
+          "applicantStatus": {
+            "type": "string",
+            "enum": [
+              "SENT",
+              "VIEWED",
+              "SHORTLISTED",
+              "HIRED",
+              "REJECTED",
+              "WITHDRAWN"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "recruiterStage",
+          "applicantStatus",
+          "note",
+          "createdAt"
+        ]
+      },
+      "ApplicantApplicationItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "jobTitle": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "rankName": {
+            "type": "string"
+          },
+          "vesselTypeName": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "salaryMinPaise": {
+            "type": "number"
+          },
+          "salaryMaxPaise": {
+            "type": "number",
+            "nullable": true
+          },
+          "joinDate": {
+            "type": "string"
+          },
+          "durationMonths": {
+            "type": "number"
+          },
+          "applicantStatus": {
+            "type": "string",
+            "enum": [
+              "SENT",
+              "VIEWED",
+              "SHORTLISTED",
+              "HIRED",
+              "REJECTED",
+              "WITHDRAWN"
+            ]
+          },
+          "viewed": {
+            "type": "boolean"
+          },
+          "viewedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "withdrawnAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "attachedDocumentLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "statusHistory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationHistoryItemDto"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "jobId",
+          "jobTitle",
+          "companyName",
+          "rankName",
+          "vesselTypeName",
+          "location",
+          "salaryMinPaise",
+          "salaryMaxPaise",
+          "joinDate",
+          "durationMonths",
+          "applicantStatus",
+          "viewed",
+          "viewedAt",
+          "withdrawnAt",
+          "attachedDocumentLabels",
+          "statusHistory",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ApplicantApplicationDetailEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ApplicantApplicationItemDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "ApplicantApplicationListEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicantApplicationItemDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "RecruiterApplicantSummaryDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "isStudent": {
+            "type": "boolean"
+          },
+          "headline": {
+            "type": "string",
+            "nullable": true
+          },
+          "rankName": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationality": {
+            "type": "string",
+            "nullable": true
+          },
+          "expectedSalaryPaise": {
+            "type": "number",
+            "nullable": true
+          },
+          "availabilityDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "yearsOfExperience": {
+            "type": "number",
+            "nullable": true
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactPhone": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "userId",
+          "fullName",
+          "isStudent",
+          "headline",
+          "rankName",
+          "nationality",
+          "expectedSalaryPaise",
+          "availabilityDate",
+          "yearsOfExperience",
+          "contactEmail",
+          "contactPhone"
+        ]
+      },
+      "RecruiterApplicationSeaServiceSummaryDto": {
+        "type": "object",
+        "properties": {
+          "vesselName": {
+            "type": "string"
+          },
+          "vesselTypeName": {
+            "type": "string"
+          },
+          "rankName": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "fromDate": {
+            "type": "string"
+          },
+          "toDate": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "vesselName",
+          "vesselTypeName",
+          "rankName",
+          "companyName",
+          "fromDate",
+          "toDate"
+        ]
+      },
+      "RecruiterApplicationItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "jobTitle": {
+            "type": "string"
+          },
+          "recruiterStage": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "VIEWED",
+              "SHORTLISTED",
+              "INTERVIEW",
+              "OFFERED",
+              "HIRED",
+              "REJECTED"
+            ]
+          },
+          "applicantStatus": {
+            "type": "string",
+            "enum": [
+              "SENT",
+              "VIEWED",
+              "SHORTLISTED",
+              "HIRED",
+              "REJECTED",
+              "WITHDRAWN"
+            ]
+          },
+          "attachedDocumentLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recruiterNotes": {
+            "type": "string",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "viewedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "withdrawnAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "applicant": {
+            "$ref": "#/components/schemas/RecruiterApplicantSummaryDto"
+          },
+          "seaServices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecruiterApplicationSeaServiceSummaryDto"
+            }
+          },
+          "statusHistory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationHistoryItemDto"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "jobId",
+          "jobTitle",
+          "recruiterStage",
+          "applicantStatus",
+          "attachedDocumentLabels",
+          "recruiterNotes",
+          "tags",
+          "viewedAt",
+          "withdrawnAt",
+          "applicant",
+          "seaServices",
+          "statusHistory",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ApplicationsPaginationDto": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "totalPages": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "page",
+          "limit",
+          "total",
+          "totalPages"
+        ]
+      },
+      "RecruiterApplicationListDataDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecruiterApplicationItemDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/ApplicationsPaginationDto"
+          }
+        },
+        "required": [
+          "items",
+          "pagination"
+        ]
+      },
+      "RecruiterApplicationListEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RecruiterApplicationListDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "RecruiterApplicationDetailEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RecruiterApplicationItemDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "ApiUpdateApplicationStageDto": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "VIEWED",
+              "SHORTLISTED",
+              "INTERVIEW",
+              "OFFERED",
+              "HIRED",
+              "REJECTED"
+            ],
+            "example": "INTERVIEW"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "historyNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage"
         ]
       }
     }
