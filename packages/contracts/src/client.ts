@@ -12,6 +12,22 @@ export type ActiveSession = components['schemas']['ActiveSessionDto'];
 export type MeEnvelope = components['schemas']['MeEnvelopeDto'];
 export type LogoutEnvelope = components['schemas']['LogoutEnvelopeDto'];
 
+export type ProfileLookupsEnvelope = components['schemas']['ProfileLookupsEnvelopeDto'];
+export type DepartmentLookup = components['schemas']['DepartmentLookupDto'];
+export type RankLookup = components['schemas']['RankLookupDto'];
+export type VesselTypeLookup = components['schemas']['VesselTypeLookupDto'];
+export type ApplicantProfileEnvelope = components['schemas']['ApplicantProfileEnvelopeDto'];
+export type ApplicantProfile = components['schemas']['ApplicantProfileDto'];
+export type UpsertApplicantProfileInput = components['schemas']['ApiUpsertApplicantProfileDto'];
+export type SeaServiceItem = components['schemas']['SeaServiceItemDto'];
+export type SeaServiceListEnvelope = components['schemas']['SeaServiceListEnvelopeDto'];
+export type SeaServiceSingleEnvelope = components['schemas']['SeaServiceSingleEnvelopeDto'];
+export type CreateSeaServiceInput = components['schemas']['ApiCreateSeaServiceDto'];
+export type UpdateSeaServiceInput = components['schemas']['ApiUpdateSeaServiceDto'];
+export type DeleteSeaServiceEnvelope = components['schemas']['DeleteSeaServiceEnvelopeDto'];
+export type ProfileSummaryEnvelope = components['schemas']['ProfileSummaryEnvelopeDto'];
+export type ProfileSummaryData = components['schemas']['ProfileSummaryDataDto'];
+
 export type StartRegistrationInput = components['schemas']['ApiStartRegistrationOtpDto'];
 export type VerifyRegistrationInput = components['schemas']['ApiVerifyRegistrationOtpDto'];
 export type StartLoginOtpInput = components['schemas']['ApiStartLoginOtpDto'];
@@ -73,6 +89,18 @@ export interface ApiClient {
     input: VerifyLinkIdentifierInput,
   ): Promise<{ success: true; data: { user: AuthUser } }>;
   setPassword(input: SetPasswordInput): Promise<{ success: true; data: { user: AuthUser } }>;
+  getProfileOptions(): Promise<ProfileLookupsEnvelope>;
+  getMyProfile(): Promise<ApplicantProfileEnvelope>;
+  upsertMyProfile(input: UpsertApplicantProfileInput): Promise<ApplicantProfileEnvelope>;
+  listMySeaServices(): Promise<SeaServiceListEnvelope>;
+  createMySeaService(input: CreateSeaServiceInput): Promise<SeaServiceSingleEnvelope>;
+  updateMySeaService(
+    seaServiceId: string,
+    input: UpdateSeaServiceInput,
+  ): Promise<SeaServiceSingleEnvelope>;
+  deleteMySeaService(seaServiceId: string): Promise<DeleteSeaServiceEnvelope>;
+  getMyProfileSummary(): Promise<ProfileSummaryEnvelope>;
+  getProfileSummaryPdfUrl(): string;
 }
 
 /**
@@ -83,8 +111,8 @@ export function createApiClient(options: CreateApiClientOptions): ApiClient {
   const fetchFn = options.fetchImpl ?? globalThis.fetch;
 
   async function requestJson<TResponse>(
-    method: 'GET' | 'POST',
-    path: keyof paths,
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
+    path: string,
     body?: unknown,
   ): Promise<TResponse> {
     const headers: Record<string, string> = {
@@ -186,6 +214,40 @@ export function createApiClient(options: CreateApiClientOptions): ApiClient {
         '/v1/auth/password',
         input,
       );
+    },
+    getProfileOptions() {
+      return requestJson<ProfileLookupsEnvelope>('GET', '/v1/lookups/profile-options');
+    },
+    getMyProfile() {
+      return requestJson<ApplicantProfileEnvelope>('GET', '/v1/applicants/me/profile');
+    },
+    upsertMyProfile(input) {
+      return requestJson<ApplicantProfileEnvelope>('PUT', '/v1/applicants/me/profile', input);
+    },
+    listMySeaServices() {
+      return requestJson<SeaServiceListEnvelope>('GET', '/v1/applicants/me/sea-services');
+    },
+    createMySeaService(input) {
+      return requestJson<SeaServiceSingleEnvelope>('POST', '/v1/applicants/me/sea-services', input);
+    },
+    updateMySeaService(seaServiceId, input) {
+      return requestJson<SeaServiceSingleEnvelope>(
+        'PATCH',
+        `/v1/applicants/me/sea-services/${encodeURIComponent(seaServiceId)}`,
+        input,
+      );
+    },
+    deleteMySeaService(seaServiceId) {
+      return requestJson<DeleteSeaServiceEnvelope>(
+        'DELETE',
+        `/v1/applicants/me/sea-services/${encodeURIComponent(seaServiceId)}`,
+      );
+    },
+    getMyProfileSummary() {
+      return requestJson<ProfileSummaryEnvelope>('GET', '/v1/applicants/me/summary');
+    },
+    getProfileSummaryPdfUrl() {
+      return `${normalizedBaseUrl}/v1/applicants/me/summary/pdf`;
     },
   };
 }

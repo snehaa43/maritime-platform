@@ -1,5 +1,5 @@
-// Phase 0 + Phase 1 (Auth & Accounts) Schema
-// Business models from Phase 2+ (ApplicantProfile, Company, Job, Application, etc.) are intentionally excluded.
+// Phase 0 + Phase 1 (Auth) + Phase 2 (Applicant Profile) Schema
+// Business models from Phase 4+ (Company, Job, Application, Quota, Billing, Vault) are excluded until their phase.
 
 generator client {
   provider     = "prisma-client"
@@ -119,6 +119,7 @@ model User {
   recoveryCodes       AdminMfaRecoveryCode[]
   sentAdminInvites    AdminInvite[]          @relation("AdminInvitedBy")
   auditLogs           AuditLog[]             @relation("AuditActor")
+  applicantProfile    ApplicantProfile?
 
   @@index([status])
   @@index([role])
@@ -234,4 +235,124 @@ model AuditLog {
   @@index([resource, targetId])
   @@index([action, createdAt])
   @@map("audit_logs")
+}
+
+model Department {
+  id                String             @id @default(cuid())
+  code              String             @unique
+  name              String             @unique
+  sortOrder         Int                @default(0) @map("sort_order")
+  isActive          Boolean            @default(true) @map("is_active")
+  createdAt         DateTime           @default(now()) @map("created_at")
+  updatedAt         DateTime           @updatedAt @map("updated_at")
+  ranks             Rank[]
+  applicantProfiles ApplicantProfile[]
+
+  @@index([isActive, sortOrder])
+  @@map("departments")
+}
+
+model Rank {
+  id                String             @id @default(cuid())
+  code              String             @unique
+  name              String             @unique
+  departmentId      String             @map("department_id")
+  department        Department         @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  isCadetOrStudent  Boolean            @default(false) @map("is_cadet_or_student")
+  sortOrder         Int                @default(0) @map("sort_order")
+  isActive          Boolean            @default(true) @map("is_active")
+  createdAt         DateTime           @default(now()) @map("created_at")
+  updatedAt         DateTime           @updatedAt @map("updated_at")
+  applicantProfiles ApplicantProfile[]
+  seaServices       SeaService[]
+
+  @@index([departmentId, isActive, sortOrder])
+  @@map("ranks")
+}
+
+model VesselType {
+  id                  String                       @id @default(cuid())
+  code                String                       @unique
+  name                String                       @unique
+  category            String
+  sortOrder           Int                          @default(0) @map("sort_order")
+  isActive            Boolean                      @default(true) @map("is_active")
+  createdAt           DateTime                     @default(now()) @map("created_at")
+  updatedAt           DateTime                     @updatedAt @map("updated_at")
+  profileVesselTypes  ApplicantProfileVesselType[]
+  seaServices         SeaService[]
+
+  @@index([isActive, sortOrder])
+  @@map("vessel_types")
+}
+
+model ApplicantProfile {
+  id                     String                       @id @default(cuid())
+  userId                 String                       @unique @map("user_id")
+  user                   User                         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isStudent              Boolean                      @default(false) @map("is_student")
+  fullName               String                       @map("full_name")
+  dateOfBirth            DateTime?                    @map("date_of_birth") @db.Date
+  nationality            String
+  languages              String[]
+  city                   String?
+  stateOrRegion          String?                      @map("state_or_region")
+  country                String?
+  contactEmail           String?                      @map("contact_email")
+  contactPhone           String?                      @map("contact_phone")
+  headline               String?
+  departmentId           String?                      @map("department_id")
+  department             Department?                  @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  rankId                 String?                      @map("rank_id")
+  rank                   Rank?                        @relation(fields: [rankId], references: [id], onDelete: Restrict)
+  availabilityDate       DateTime?                    @map("availability_date") @db.Date
+  expectedSalaryPaise    Int?                         @map("expected_salary_paise")
+  expectedSalaryCurrency String                       @default("INR") @map("expected_salary_currency")
+  expectedSalaryPeriod   String                       @default("MONTHLY") @map("expected_salary_period")
+  yearsOfExperience      Int?                         @map("years_of_experience")
+  instituteName          String?                      @map("institute_name")
+  courseName             String?                      @map("course_name")
+  expectedGraduationDate DateTime?                    @map("expected_graduation_date") @db.Date
+  createdAt              DateTime                     @default(now()) @map("created_at")
+  updatedAt              DateTime                     @updatedAt @map("updated_at")
+  vesselTypes            ApplicantProfileVesselType[]
+  seaServices            SeaService[]
+
+  @@index([departmentId])
+  @@index([rankId])
+  @@index([isStudent])
+  @@index([nationality])
+  @@map("applicant_profiles")
+}
+
+model ApplicantProfileVesselType {
+  profileId    String           @map("profile_id")
+  vesselTypeId String           @map("vessel_type_id")
+  profile      ApplicantProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  vesselType   VesselType       @relation(fields: [vesselTypeId], references: [id], onDelete: Restrict)
+
+  @@id([profileId, vesselTypeId])
+  @@index([vesselTypeId])
+  @@map("applicant_profile_vessel_types")
+}
+
+model SeaService {
+  id           String           @id @default(cuid())
+  profileId    String           @map("profile_id")
+  profile      ApplicantProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  vesselName   String           @map("vessel_name")
+  vesselTypeId String           @map("vessel_type_id")
+  vesselType   VesselType       @relation(fields: [vesselTypeId], references: [id], onDelete: Restrict)
+  rankId       String           @map("rank_id")
+  rank         Rank             @relation(fields: [rankId], references: [id], onDelete: Restrict)
+  companyName  String           @map("company_name")
+  fromDate     DateTime         @map("from_date") @db.Date
+  toDate       DateTime?        @map("to_date") @db.Date
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  @@index([profileId, fromDate])
+  @@index([vesselTypeId])
+  @@index([rankId])
+  @@map("sea_services")
 }
