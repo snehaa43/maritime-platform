@@ -5,9 +5,11 @@ import { AdminAuthModule } from './admin-auth/admin-auth.module';
 import { AuthModule } from './auth/auth.module';
 import { GlobalHttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor';
+import { CompaniesModule } from './companies/companies.module';
 import { HealthModule } from './health/health.module';
 import { LookupsModule } from './lookups/lookups.module';
 import { ProfilesModule } from './profiles/profiles.module';
+import { StorageModule } from './storage/storage.module';
 
 /**
  * Feature modules included in the API surface.
@@ -18,6 +20,8 @@ export const API_FEATURE_MODULES = [
   AuthModule,
   AdminAuthModule,
   AdminModule,
+  StorageModule,
+  CompaniesModule,
   LookupsModule,
   ProfilesModule,
 ] as const;

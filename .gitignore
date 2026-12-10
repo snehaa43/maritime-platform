@@ -39,3 +39,6 @@ packages/db/src/generated/
 
 # Next.js generated types
 **/next-env.d.ts
+
+# Local private file uploads (Phase 4+)
+.storage/

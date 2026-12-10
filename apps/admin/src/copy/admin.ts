@@ -5,6 +5,7 @@ export const ADMIN_COPY = {
     navOverview: 'Overview',
     navUsers: 'Users',
     navCompanies: 'Companies',
+    navVerification: 'Verification Queue',
     navAuditLogs: 'Audit Logs',
     signOutButton: 'Sign out',
     sessionExpiredTitle: 'Administrator authentication required',
@@ -90,6 +91,19 @@ export const ADMIN_COPY = {
     toLabel: 'To date',
     applyFiltersButton: 'Search logs',
     emptyMessage: 'No audit events matched the selected filters.',
+  },
+  verification: {
+    pageTitle: 'Company Verification Queue',
+    subtitle:
+      'Restricted to Verification Officer and Super Admin. Every decision requires a reason and writes to the immutable audit log.',
+    statusFilterLabel: 'Queue status',
+    reasonLabel: 'Decision reason (mandatory)',
+    reasonPlaceholder: 'Enter verification notes or rejection reason...',
+    approveButton: 'Approve company',
+    rejectButton: 'Reject company',
+    extraProofFlag: 'Free/mismatched domain — extra proof required',
+    emptyMessage: 'No companies in this verification status.',
+    decisionSuccess: 'Verification decision recorded in the audit log.',
   },
   pagination: {
     previousButton: 'Previous',

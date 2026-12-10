@@ -14,7 +14,7 @@ export function AdminShell({
   activePath,
   children,
 }: {
-  activePath: '/' | '/users' | '/companies' | '/audit-logs';
+  activePath: '/' | '/users' | '/companies' | '/verification' | '/audit-logs';
   children: (adminUser: AdminUserIdentity) => ReactNode;
 }) {
   const router = useRouter();
@@ -79,6 +79,9 @@ export function AdminShell({
               </Link>
               <Link href="/companies" className={navClass('/companies')}>
                 {ADMIN_COPY.portal.navCompanies}
+              </Link>
+              <Link href="/verification" className={navClass('/verification')}>
+                {ADMIN_COPY.portal.navVerification}
               </Link>
               <Link href="/audit-logs" className={navClass('/audit-logs')}>
                 {ADMIN_COPY.portal.navAuditLogs}

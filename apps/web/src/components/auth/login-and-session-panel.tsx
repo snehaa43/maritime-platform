@@ -277,6 +277,15 @@ export function LoginAndSessionPanel() {
           </div>
         ) : null}
 
+        {currentUser.role === 'RECRUITER' || currentUser.role === 'COMPANY_ADMIN' ? (
+          <Link
+            href="/company"
+            className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#0B2545] px-3 text-xs font-semibold text-white hover:bg-[#133B6A]"
+          >
+            {AUTH_COPY.account.manageCompanyLink}
+          </Link>
+        ) : null}
+
         {missingChannel ? (
           <div className="space-y-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3.5">
             <h3 className="text-xs font-semibold text-[#0F172A]">

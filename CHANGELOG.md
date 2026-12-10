@@ -4,6 +4,13 @@ All notable changes to this project follow [Conventional Commits](https://www.co
 
 ## [Unreleased]
 
+### Phase 4 – Companies and Verification
+
+- `feat(company)`: add `CompanyMember`, `CompanyMemberRole`, `CompanyRegistrationDoc`, `RecruiterInvite`, and extended `Company` verification columns + migration `20261210150000_phase4_companies_verification`.
+- `feat(storage)`: add `StorageModule` (`StorageProvider` interface, `LocalDiskStorageAdapter` with HMAC signed download URLs, `S3CompatibleStorageAdapter` SigV4 presigner, and `FakeStorageProvider`) ([ADR 0003](./docs/adr/0003-storage-provider-interface.md)).
+- `feat(company)`: add `CompaniesModule` (onboarding, corporate-domain match / free-email flagging, magic-byte validated document uploads, email recruiter invitations, `VerifiedCompanyGuard`) + `AdminModule` verification queue endpoints (`/v1/admin/verification/companies*`).
+- `feat(company)`: add `recruiter-invite` template in `@maritime/emails`, Phase 4 DTOs/env schemas in `@maritime/validation`, updated `@maritime/contracts`, `apps/web` `/company` workspace, and `apps/admin` `/verification` queue.
+
 ### Phase 3 – Admin Portal Foundation
 
 - `feat(admin)`: add `Company` & `CompanyVerificationStatus` Prisma schema + migration `20261210140000_phase3_admin_portal_companies`.

@@ -554,6 +554,176 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/verification/companies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List company verification queue with signed registration document URLs */
+        get: operations["AdminController_listVerificationQueue_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/verification/companies/{companyId}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve or reject a company with a mandatory audit-logged reason */
+        post: operations["AdminController_decideCompanyVerification_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/storage/signed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download private object from local development disk storage using HMAC signed token */
+        get: operations["StorageController_downloadSigned_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onboard a new company (creates PENDING verification record and promotes creator to COMPANY_ADMIN) */
+        post: operations["CompaniesController_createCompany_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get caller company profile, verification status, docs, and members */
+        get: operations["CompaniesController_getMyCompany_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/me/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload private registration proof document (PDF, JPEG, or PNG up to 10 MB) */
+        post: operations["CompaniesController_uploadDocument_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/me/resubmit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resubmit a rejected company back to PENDING verification queue */
+        post: operations["CompaniesController_resubmit_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/me/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Invite a recruiter or company admin by email */
+        post: operations["CompaniesController_inviteRecruiter_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/invites/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept a recruiter email invitation token */
+        post: operations["CompaniesController_acceptInvite_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/me/verified-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Verified-company guard check endpoint (blocks unverified companies) */
+        get: operations["CompaniesController_getVerifiedStatus_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/lookups/profile-options": {
         parameters: {
             query?: never;
@@ -1037,6 +1207,154 @@ export interface components {
             /** @example true */
             success: boolean;
             data: components["schemas"]["AdminCompanyItemDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        CompanyDocumentViewDto: {
+            id: string;
+            fileName: string;
+            mimeType: string;
+            sizeBytes: number;
+            signedUrl: string;
+            createdAt: string;
+        };
+        AdminVerificationCompanyDto: {
+            id: string;
+            legalName: string;
+            registrationNumber: string;
+            website: string;
+            businessEmail: string;
+            /** @enum {string} */
+            verificationStatus: "PENDING" | "VERIFIED" | "REJECTED";
+            requiresExtraProof: boolean;
+            verifiedAt: string | null;
+            rejectionReason: string | null;
+            createdAt: string;
+            documents: components["schemas"]["CompanyDocumentViewDto"][];
+        };
+        AdminVerificationQueueDataDto: {
+            items: components["schemas"]["AdminVerificationCompanyDto"][];
+        };
+        AdminVerificationQueueEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["AdminVerificationQueueDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiVerifyCompanyDecisionDto: {
+            /**
+             * @example APPROVE
+             * @enum {string}
+             */
+            decision: "APPROVE" | "REJECT";
+            /** @example Corporate registration certificate verified. */
+            reason: string;
+        };
+        ApiCreateCompanyDto: {
+            /** @example Pacific Shipping Lines Pvt Ltd */
+            legalName: string;
+            /** @example CIN-U61100MH2020PTC123456 */
+            registrationNumber: string;
+            /** @example https://pacificshipping.example.com */
+            website: string;
+            /** @example crewing@pacificshipping.example.com */
+            businessEmail: string;
+        };
+        CompanyMemberViewDto: {
+            id: string;
+            userId: string;
+            email: string | null;
+            /** @enum {string} */
+            memberRole: "COMPANY_ADMIN" | "RECRUITER";
+            createdAt: string;
+        };
+        CompanyPendingInviteViewDto: {
+            id: string;
+            email: string;
+            /** @enum {string} */
+            memberRole: "COMPANY_ADMIN" | "RECRUITER";
+            expiresAt: string;
+        };
+        CompanyViewDto: {
+            id: string;
+            legalName: string;
+            registrationNumber: string;
+            website: string;
+            businessEmail: string;
+            /** @enum {string} */
+            verificationStatus: "PENDING" | "VERIFIED" | "REJECTED";
+            requiresExtraProof: boolean;
+            verifiedAt: string | null;
+            rejectionReason: string | null;
+            createdAt: string;
+            /** @enum {string} */
+            myMemberRole?: "COMPANY_ADMIN" | "RECRUITER";
+            documents: components["schemas"]["CompanyDocumentViewDto"][];
+            members: components["schemas"]["CompanyMemberViewDto"][];
+            pendingInvites: components["schemas"]["CompanyPendingInviteViewDto"][];
+        };
+        MyCompanyResponseDataDto: {
+            company: components["schemas"]["CompanyViewDto"] | null;
+        };
+        MyCompanyEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["MyCompanyResponseDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiUploadCompanyDocDto: {
+            /** @example incorporation-certificate.pdf */
+            fileName: string;
+            /**
+             * @example application/pdf
+             * @enum {string}
+             */
+            mimeType: "application/pdf" | "image/jpeg" | "image/png";
+            /** @description Base64 encoded file payload (max 10 MB decoded) */
+            contentBase64: string;
+        };
+        CompanyDocumentEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["CompanyDocumentViewDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiInviteRecruiterDto: {
+            /** @example recruiter2@pacificshipping.example.com */
+            email: string;
+            /**
+             * @example RECRUITER
+             * @enum {string}
+             */
+            memberRole: "COMPANY_ADMIN" | "RECRUITER";
+        };
+        RecruiterInviteCreatedDataDto: {
+            inviteId: string;
+            email: string;
+            /** @enum {string} */
+            memberRole: "COMPANY_ADMIN" | "RECRUITER";
+            expiresAt: string;
+        };
+        RecruiterInviteCreatedEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["RecruiterInviteCreatedDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiAcceptRecruiterInviteDto: {
+            token: string;
+        };
+        VerifiedCompanyProbeDataDto: {
+            /** @example true */
+            verified: boolean;
+            companyId: string;
+            legalName: string;
+            /** @enum {string} */
+            memberRole: "COMPANY_ADMIN" | "RECRUITER";
+        };
+        VerifiedCompanyProbeEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["VerifiedCompanyProbeDataDto"];
             meta: components["schemas"]["ResponseMetaDto"];
         };
         DepartmentLookupDto: {
@@ -1988,6 +2306,221 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminCompanyDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AdminController_listVerificationQueue_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminVerificationQueueEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AdminController_decideCompanyVerification_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                companyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiVerifyCompanyDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCompanyDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    StorageController_downloadSigned_v1: {
+        parameters: {
+            query: {
+                key: string;
+                expires: string;
+                filename: string;
+                sig: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CompaniesController_createCompany_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiCreateCompanyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyCompanyEnvelopeDto"];
+                };
+            };
+        };
+    };
+    CompaniesController_getMyCompany_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyCompanyEnvelopeDto"];
+                };
+            };
+        };
+    };
+    CompaniesController_uploadDocument_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiUploadCompanyDocDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyDocumentEnvelopeDto"];
+                };
+            };
+        };
+    };
+    CompaniesController_resubmit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyCompanyEnvelopeDto"];
+                };
+            };
+        };
+    };
+    CompaniesController_inviteRecruiter_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiInviteRecruiterDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecruiterInviteCreatedEnvelopeDto"];
+                };
+            };
+        };
+    };
+    CompaniesController_acceptInvite_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiAcceptRecruiterInviteDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyCompanyEnvelopeDto"];
+                };
+            };
+        };
+    };
+    CompaniesController_getVerifiedStatus_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerifiedCompanyProbeEnvelopeDto"];
                 };
             };
         };

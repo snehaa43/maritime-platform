@@ -1,7 +1,7 @@
 # Implementation Status
 
 > **Last Audited:** 2026-12-10
-> **Current Scope:** Phases 0–2 implemented; continuing sequentially through Phases 3–5.
+> **Current Scope:** Phases 0–4 implemented; continuing sequentially to Phase 5.
 
 ---
 
@@ -42,6 +42,25 @@
 | §5             | Single-page profile summary (`whereTheyApplied: []` until Phase 5) & PDF export                            | Implemented (API + build verified)                                   | [apps/api/src/profiles/profile-pdf.service.ts](../apps/api/src/profiles/profile-pdf.service.ts), [apps/web/src/components/profile/profile-summary-view.tsx](../apps/web/src/components/profile/profile-summary-view.tsx) | `profile-pdf.service.spec.ts` & `phase2-profile.e2e-spec.ts` (`%PDF-1.4`) passed; `apps/web` `next build` & `profile-helpers.spec.ts` passed |
 | §5, §16        | Applicant web screens (`/profile`, `/profile/summary`) with resource-file copy & `@maritime/ui` primitives | Implemented (Build + unit verified; live browser check pending Neon) | [apps/web/src/app/profile/page.tsx](../apps/web/src/app/profile/page.tsx), [apps/web/src/app/profile/summary/page.tsx](../apps/web/src/app/profile/summary/page.tsx), [packages/ui/src](../packages/ui/src)              | `apps/web` Jest (5 suites, 9/9 passed) & `next build` passed                                                                                 |
 
+### Phase 3 – Admin Portal Foundation
+
+| PRD Ref | Feature                                                                                           | Status                                                              | Location                                                                                                                                                                                                             | Verification Evidence                                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| §7, §14 | `Company` & `CompanyVerificationStatus` schema + indexed search columns                           | Partial (Schema + E2E verified; Neon migration pending)             | [packages/db/prisma/schema.prisma](../packages/db/prisma/schema.prisma), [20261210140000_phase3_admin_portal_companies](../packages/db/prisma/migrations/20261210140000_phase3_admin_portal_companies/migration.sql) | `prisma generate` + `phase3-admin.e2e-spec.ts` passed; live `db:migrate:deploy` pending (`P1001`)                      |
+| §7      | Isolated `apps/admin` MFA login, admin cookies (`mp_admin_access`), & 15-min idle session timeout | Implemented (Build + E2E verified; live browser check pending Neon) | [apps/admin/src/app/login/page.tsx](../apps/admin/src/app/login/page.tsx), [apps/api/src/admin/admin.controller.ts](../apps/api/src/admin/admin.controller.ts)                                                       | `phase3-admin.e2e-spec.ts` rejects unauthenticated/non-MFA/public role requests (`401`/`403`)                          |
+| §7, §14 | Append-only `AuditLog` viewer (`GET /v1/admin/audit-logs`, paginated & filtered)                  | Implemented (API E2E + UI build verified)                           | [apps/api/src/admin/admin.service.ts](../apps/api/src/admin/admin.service.ts), [apps/admin/src/app/audit-logs/page.tsx](../apps/admin/src/app/audit-logs/page.tsx)                                                   | `phase3-admin.e2e-spec.ts` checks `SUPER_ADMIN`/`SUPPORT_AGENT` allow & `VERIFICATION_OFFICER` deny + `AuditLog` write |
+| §7      | Paginated admin User & Company directory (`GET /v1/admin/users*`, `GET /v1/admin/companies*`)     | Implemented (API E2E + UI build verified)                           | [apps/admin/src/app/users/page.tsx](../apps/admin/src/app/users/page.tsx), [apps/admin/src/app/companies/page.tsx](../apps/admin/src/app/companies/page.tsx)                                                         | `admin-dtos.spec.ts`, `admin-copy.spec.ts`, `phase3-admin.e2e-spec.ts`, & `apps/admin` `next build` passed             |
+
+### Phase 4 – Companies and Verification
+
+| PRD Ref  | Feature                                                                                              | Status                                                                    | Location                                                                                                                                                                                                                                                                 | Verification Evidence                                                                                                           |
+| -------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| §6, §14  | Company onboarding (`Company`, `CompanyMember`), domain mismatch check, & free-email proof flagging  | Partial (Code + E2E verified; Neon migration pending)                     | [apps/api/src/companies/companies.service.ts](../apps/api/src/companies/companies.service.ts), [packages/db/prisma/migrations/20261210150000_phase4_companies_verification](../packages/db/prisma/migrations/20261210150000_phase4_companies_verification/migration.sql) | `company-dtos.spec.ts` & `phase4-companies.e2e-spec.ts` verify `PENDING` creation, `400 DOMAIN_MISMATCH`, & free-email flagging |
+| §6, §11  | Recruiter email invitations (`RecruiterInvite`) & `recruiter-invite` email template                  | Implemented (API E2E + template unit verified)                            | [apps/api/src/companies/companies.service.ts](../apps/api/src/companies/companies.service.ts), [packages/emails/src/templates/recruiter-invite.ts](../packages/emails/src/templates/recruiter-invite.ts)                                                                 | `recruiter-invite.spec.ts` (4/4 in `@maritime/emails`) & `phase4-companies.e2e-spec.ts` (blocks `APPLICANT` invites with `403`) |
+| §12, §13 | Minimal `StorageProvider` interface (local disk HMAC signed URL + S3/R2 SigV4 + fake for tests)      | Implemented (Unit + E2E verified)                                         | [apps/api/src/storage](../apps/api/src/storage), [docs/adr/0003-storage-provider-interface.md](./adr/0003-storage-provider-interface.md)                                                                                                                                 | `storage-adapters.spec.ts` & `phase4-companies.e2e-spec.ts` (PDF/JPEG/PNG + magic-byte + `10 MB` cap)                           |
+| §6, §7   | Reusable `VerifiedCompanyGuard` & Admin verification queue (`/verification`, approve/reject + audit) | Implemented (API E2E + UI build verified)                                 | [apps/api/src/companies/guards/verified-company.guard.ts](../apps/api/src/companies/guards/verified-company.guard.ts), [apps/admin/src/app/verification/page.tsx](../apps/admin/src/app/verification/page.tsx)                                                           | `phase4-companies.e2e-spec.ts` verifies unverified `403`, Verification Officer approve/reject + audit log, post-verify `200`    |
+| §6, §16  | Recruiter company workspace (`apps/web` `/company`)                                                  | Implemented (Build + copy unit verified; live browser check pending Neon) | [apps/web/src/app/company/page.tsx](../apps/web/src/app/company/page.tsx), [apps/web/src/components/company/company-workspace.tsx](../apps/web/src/components/company/company-workspace.tsx)                                                                             | `apps/web` Jest (`company-copy.spec.ts`, 6 suites, 10/10 passed) & `next build` passed                                          |
+
 ---
 
 ## B. Partially Implemented / Known Issues
@@ -54,15 +73,15 @@
 | §17      | Phase 1 Neon + Redis Integration Test Run (`apps/api/test/phase1-auth.integration-spec.ts`)                           | Failed in latest audit run             | Latest baseline run (`2026-12-10T12:46Z`) failed with `getaddrinfo ENOTFOUND ep-green-hall-beg2t2te-pooler.c-9.us-east-2.aws.neon.tech` (`pnpm --filter @maritime/db migrate:status` also failed with `P1001`). A seeded-phone collision (`+919876543210` / `+919876543211`) noticed in an earlier run was resolved in `phase1-auth.integration-spec.ts`, and tests must be re-run once Neon network/DNS connectivity is restored. |
 | §13      | Stale README phase notes (`apps/admin/README.md`, `packages/ui/README.md`, `packages/emails/README.md`)               | Partial (Docs only)                    | Still carry "Phase 0 Status" wording from initial foundation commit.                                                                                                                                                                                                                                                                                                                                                               |
 
-### Latest Verification Run (2026-12-10 — End of Phase 2)
+### Latest Verification Run (2026-12-10 — End of Phase 4)
 
 - `pnpm contracts:generate`: **Passed** (`apps/api/openapi.json` & `packages/contracts/src/generated/openapi.ts` generated)
 - `pnpm format:check`: **Passed**
 - `pnpm lint`: **Passed** (9/9 workspace packages)
 - `pnpm typecheck`: **Passed** (9/9 workspace packages)
-- `pnpm test`: **Passed** (14/14 Turbo tasks; `ui` 1/1, `emails` 3/3, `contracts` 3/3, `db` 1/1, `validation` 14/14, `admin` 3/3, `web` 9/9, `api` 16/16)
-- `pnpm --filter @maritime/api test:e2e`: **Passed** (2 suites, 6/6 tests — `health.e2e-spec.ts` + `phase2-profile.e2e-spec.ts`)
-- `pnpm build`: **Passed** (8/8 buildable packages including `apps/web` and `apps/admin`, unsandboxed loopback)
+- `pnpm exec turbo run test --force --output-logs=new-only`: **Passed** (14/14 Turbo tasks; `contracts` 3/3, `emails` 4/4, `validation` 19/19, `ui` 1/1, `db` 1/1, `admin` 5/5, `web` 10/10, `api` 18/18 — total 30 suites, 61 tests)
+- `pnpm --filter @maritime/api test:e2e`: **Passed** (4 suites, 9/9 tests — `health.e2e-spec.ts` + `phase2-profile.e2e-spec.ts` + `phase3-admin.e2e-spec.ts` + `phase4-companies.e2e-spec.ts`)
+- `pnpm build`: **Passed** (8/8 buildable packages including `apps/web` `/company` and `apps/admin` `/verification`, unsandboxed loopback)
 - `pnpm --filter @maritime/db migrate:status`: **Failed** (`P1001: Can't reach database server at ep-green-hall-beg2t2te.c-9.us-east-2.aws.neon.tech:5432`)
 - `pnpm --filter @maritime/api test:integration`: Blocked on Neon host connectivity (`ENOTFOUND`)
 
@@ -72,8 +91,6 @@
 
 ### In Current Prototype Scope (Not Yet Built)
 
-- **Phase 3 – Admin portal foundation** (`PRD §7, §14, §18`): `apps/admin` MFA login UI + cookie isolation integration, RBAC-gated audit log viewer API/UI, paginated user list/detail & company list/detail API/UI.
-- **Phase 4 – Companies and verification** (`PRD §6, §10, §14, §18`): `Company`, `CompanyMember`, domain mismatch / free-email proof flagging, Resend recruiter invites, verification queue in `apps/admin` (approve/reject with reason + audit log), reusable `VerifiedCompanyGuard`, minimal `StorageProvider` interface (local-disk + S3/R2 signed URL + fake) for company registration docs.
 - **Phase 5 – Jobs and applications** (`PRD §5, §6, §14, §18`): `Job` (with `location` field), `Application` + `ApplicationStatusHistory`, verified-company job CRUD + pause/close, indexed paginated applicant job search, one-tap apply + withdraw, applicant tracker (with viewed visibility), recruiter pipeline + notes + tags + status mapping ADR, E2E flow test.
 
 ### Explicitly Out of Prototype Scope (Future Work — Phases 6–11 & Excluded Features)

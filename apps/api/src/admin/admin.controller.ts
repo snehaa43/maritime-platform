@@ -1,6 +1,16 @@
-import { Controller, Get, Param, Query, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Post,
+  Query,
+  Req,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { UserRole } from '@maritime/db';
+import { CompanyVerificationStatus, UserRole } from '@maritime/db';
 import { AdminRoute } from '../auth/decorators/admin-route.decorator';
 import {
   type AuthenticatedPrincipal,
@@ -10,6 +20,10 @@ import {
 import { RequirePermissions } from '../auth/decorators/permissions.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { extractClientIp, extractDeviceId } from '../auth/utils/request-context';
+import {
+  AdminVerificationQueueEnvelopeDto,
+  ApiVerifyCompanyDecisionDto,
+} from '../companies/dto/company-swagger.dto';
 import { AdminService } from './admin.service';
 import {
   AdminAuditLogListDataDto,
@@ -112,5 +126,40 @@ export class AdminController {
     @Req() req: AuthenticatedRequest,
   ) {
     return this.adminService.getCompanyDetail(actor, companyId, this.getRequestContext(req));
+  }
+
+  @Get('verification/companies')
+  @Roles(UserRole.SUPER_ADMIN, UserRole.VERIFICATION_OFFICER)
+  @RequirePermissions({ action: 'manage', resource: 'admin:verification' })
+  @ApiOperation({
+    summary: 'List company verification queue with signed registration document URLs',
+  })
+  @ApiOkResponse({ type: AdminVerificationQueueEnvelopeDto })
+  listVerificationQueue(
+    @CurrentUser() actor: AuthenticatedPrincipal,
+    @Query('status') status: CompanyVerificationStatus | undefined,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    return this.adminService.listVerificationQueue(actor, status, this.getRequestContext(req));
+  }
+
+  @Post('verification/companies/:companyId/decision')
+  @Roles(UserRole.SUPER_ADMIN, UserRole.VERIFICATION_OFFICER)
+  @RequirePermissions({ action: 'manage', resource: 'admin:verification' })
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Approve or reject a company with a mandatory audit-logged reason' })
+  @ApiOkResponse({ type: AdminCompanyDetailEnvelopeDto })
+  decideCompanyVerification(
+    @CurrentUser() actor: AuthenticatedPrincipal,
+    @Param('companyId') companyId: string,
+    @Body() dto: ApiVerifyCompanyDecisionDto,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    return this.adminService.decideCompanyVerification(
+      actor,
+      companyId,
+      dto,
+      this.getRequestContext(req),
+    );
   }
 }
