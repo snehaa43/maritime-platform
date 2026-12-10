@@ -1480,6 +1480,26 @@
         ]
       }
     },
+    "/v1/companies/public": {
+      "get": {
+        "operationId": "CompaniesController_listPublicCompanies_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List verified companies employing candidates on the platform",
+        "tags": [
+          "Companies"
+        ]
+      }
+    },
     "/v1/lookups/profile-options": {
       "get": {
         "operationId": "LookupsController_getProfileOptions_v1",

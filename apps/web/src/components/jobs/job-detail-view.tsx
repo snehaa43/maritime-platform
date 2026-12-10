@@ -73,10 +73,10 @@ export function JobDetailView({ jobId }: { jobId: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="maritime-page-bg min-h-screen">
       <ApplicantHeader activePath="/jobs" />
 
-      <main className="mx-auto max-w-3xl space-y-6 p-6">
+      <main className="portal-main relative mx-auto max-w-3xl space-y-6 px-6 py-8">
         <div>
           <Link href="/jobs" className="text-xs font-semibold text-[#0B2545] hover:underline">
             &larr; {JOBS_COPY.detail.backToSearch}

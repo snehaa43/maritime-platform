@@ -14,7 +14,7 @@ import {
   loadPendingOtpState,
   savePendingOtpState,
 } from '../../lib/auth-client';
-import { DEMO_DEV_OTP_CODE } from '../../lib/demo-auth';
+import { DEMO_DEV_OTP_CODE, getPostAuthRoute } from '../../lib/demo-auth';
 import { isDemoAuthEnabled } from '../../lib/env';
 
 const emptySubscribe = () => () => {};
@@ -26,19 +26,19 @@ export function VerifyOtpForm() {
     () => true,
     () => false,
   );
+  const showDemoControls = isDemoAuthEnabled();
   const [overridePending, setOverridePending] = useState<PendingOtpState | null | undefined>(
     undefined,
   );
   const pending =
     overridePending !== undefined ? overridePending : isHydrated ? loadPendingOtpState() : null;
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(() => (showDemoControls ? DEMO_DEV_OTP_CODE : ''));
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const cooldown = secondsLeft ?? pending?.resendCooldownSeconds ?? 0;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
-  const showDemoControls = isDemoAuthEnabled();
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -88,22 +88,21 @@ export function VerifyOtpForm() {
           ? { email: currentPending.target }
           : { phone: currentPending.target };
 
-      if (currentPending.purpose === 'register') {
-        await client.verifyRegistration({
-          channel: currentPending.channel,
-          ...identifierPayload,
-          code: code.trim(),
-        });
-      } else {
-        await client.verifyLoginOtp({
-          channel: currentPending.channel,
-          ...identifierPayload,
-          code: code.trim(),
-        });
-      }
+      const sessionRes =
+        currentPending.purpose === 'register'
+          ? await client.verifyRegistration({
+              channel: currentPending.channel,
+              ...identifierPayload,
+              code: code.trim(),
+            })
+          : await client.verifyLoginOtp({
+              channel: currentPending.channel,
+              ...identifierPayload,
+              code: code.trim(),
+            });
 
       clearPendingOtpState();
-      router.push('/login');
+      router.push(getPostAuthRoute(sessionRes.data.user.role, currentPending.purpose));
     } catch (error) {
       setErrorMessage(formatApiErrorMessage(error));
     } finally {

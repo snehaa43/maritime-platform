@@ -14,7 +14,7 @@ export interface ButtonProps extends Omit<AriaButtonProps, 'className' | 'childr
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-[#0B2545] text-white hover:bg-[#133B6A] pressed:bg-[#071A33] disabled:bg-slate-300 disabled:text-slate-500',
+    'bg-[#0B2545] text-white shadow-[0_2px_8px_rgba(11,37,69,0.25)] hover:bg-[#133B6A] pressed:bg-[#071A33] disabled:bg-slate-300 disabled:text-slate-500 disabled:shadow-none',
   secondary:
     'bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1] hover:bg-slate-200 pressed:bg-slate-300 disabled:opacity-50',
   ghost:

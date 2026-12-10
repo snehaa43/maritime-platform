@@ -15,16 +15,14 @@ import {
 import { DEMO_LOGIN_PRESETS, type DemoPresetAccount } from '../../lib/demo-auth';
 import { isDemoAuthEnabled } from '../../lib/env';
 
-type LoginMode = 'EMAIL_OTP' | 'PHONE_OTP' | 'PASSWORD';
+type LoginMode = 'EMAIL_OTP' | 'PHONE_OTP';
 type ChannelOption = 'EMAIL' | 'PHONE';
 
 export function LoginAndSessionPanel() {
   const router = useRouter();
   const [loginMode, setLoginMode] = useState<LoginMode>('EMAIL_OTP');
-  const [passwordChannel, setPasswordChannel] = useState<ChannelOption>('EMAIL');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
 
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [sessions, setSessions] = useState<ActiveSession[]>([]);
@@ -90,17 +88,6 @@ export function LoginAndSessionPanel() {
     try {
       await ensureCsrfCookie();
       const client = createBrowserApiClient();
-
-      if (loginMode === 'PASSWORD') {
-        const target = passwordChannel === 'EMAIL' ? email.trim() : phone.trim();
-        await client.loginWithPassword({
-          channel: passwordChannel,
-          ...(passwordChannel === 'EMAIL' ? { email: target } : { phone: target }),
-          password,
-        });
-        await refreshAccountState();
-        return;
-      }
 
       const channel: ChannelOption = loginMode === 'EMAIL_OTP' ? 'EMAIL' : 'PHONE';
       const target = channel === 'EMAIL' ? email.trim() : phone.trim();
@@ -228,7 +215,12 @@ export function LoginAndSessionPanel() {
     return (
       <div className="space-y-5 p-6">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-          <h2 className="text-lg font-semibold text-[#0F172A]">{AUTH_COPY.account.heading}</h2>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#64748B]">
+              Account
+            </p>
+            <h2 className="text-lg font-semibold text-[#0F172A]">My Profile</h2>
+          </div>
           <span className="rounded-full bg-[#0B2545] px-2.5 py-1 text-[11px] font-semibold text-white">
             {currentUser.role}
           </span>
@@ -285,6 +277,12 @@ export function LoginAndSessionPanel() {
               className="inline-flex h-10 items-center justify-center rounded-lg border border-[#CBD5E1] bg-slate-50 px-3 text-xs font-semibold text-[#0F172A] hover:bg-slate-100"
             >
               {AUTH_COPY.account.myApplicationsLink}
+            </Link>
+            <Link
+              href="/employers"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#CBD5E1] bg-slate-50 px-3 text-xs font-semibold text-[#0F172A] hover:bg-slate-100"
+            >
+              Employers
             </Link>
           </div>
         ) : null}
@@ -439,8 +437,7 @@ export function LoginAndSessionPanel() {
     );
   }
 
-  const activeChannel: ChannelOption =
-    loginMode === 'EMAIL_OTP' ? 'EMAIL' : loginMode === 'PHONE_OTP' ? 'PHONE' : passwordChannel;
+  const activeChannel: ChannelOption = loginMode === 'EMAIL_OTP' ? 'EMAIL' : 'PHONE';
   const showDemoControls = isDemoAuthEnabled();
 
   function handleApplyDemoPreset(presetId: DemoPresetAccount['id']): void {
@@ -449,24 +446,10 @@ export function LoginAndSessionPanel() {
     setEmail(preset.email);
     setPhone(preset.phone ?? '');
 
-    if (preset.password && loginMode === 'PASSWORD') {
-      setPassword(preset.password);
-      return;
-    }
-
-    if (!preset.password && loginMode === 'PASSWORD') {
+    if (loginMode === 'PHONE_OTP' && preset.phone) {
+      setPhone(preset.phone);
+    } else if (loginMode === 'PHONE_OTP' && !preset.phone) {
       setLoginMode('EMAIL_OTP');
-      setPassword('');
-      return;
-    }
-
-    if (preset.password && !preset.phone && loginMode === 'PHONE_OTP') {
-      setLoginMode('EMAIL_OTP');
-      return;
-    }
-
-    if (preset.password && loginMode === 'EMAIL_OTP') {
-      setPassword(preset.password);
     }
   }
 
@@ -477,7 +460,6 @@ export function LoginAndSessionPanel() {
         options={[
           { value: 'EMAIL_OTP', label: AUTH_COPY.login.emailOtpTab },
           { value: 'PHONE_OTP', label: AUTH_COPY.login.phoneOtpTab },
-          { value: 'PASSWORD', label: AUTH_COPY.login.passwordTab },
         ]}
         value={loginMode}
         onChange={setLoginMode}
@@ -489,28 +471,15 @@ export function LoginAndSessionPanel() {
         }}
         className="space-y-4 p-6"
       >
-        <h2 className="text-lg font-semibold text-[#0F172A]">{AUTH_COPY.login.pageTitle}</h2>
-
-        {loginMode === 'PASSWORD' ? (
-          <div className="grid grid-cols-2 gap-2">
-            <Button
-              type="button"
-              size="md"
-              variant={passwordChannel === 'EMAIL' ? 'primary' : 'secondary'}
-              onPress={() => setPasswordChannel('EMAIL')}
-            >
-              {AUTH_COPY.login.passwordEmailChannel}
-            </Button>
-            <Button
-              type="button"
-              size="md"
-              variant={passwordChannel === 'PHONE' ? 'primary' : 'secondary'}
-              onPress={() => setPasswordChannel('PHONE')}
-            >
-              {AUTH_COPY.login.passwordPhoneChannel}
-            </Button>
-          </div>
-        ) : null}
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#64748B]">
+            Account
+          </p>
+          <h2 className="text-lg font-semibold text-[#0F172A]">My Profile</h2>
+          <p className="mt-1 text-xs text-[#64748B]">
+            Sign in with OTP to access your account and profile.
+          </p>
+        </div>
 
         {activeChannel === 'EMAIL' ? (
           <TextField
@@ -540,19 +509,6 @@ export function LoginAndSessionPanel() {
             onChange={setPhone}
           />
         )}
-
-        {loginMode === 'PASSWORD' ? (
-          <TextField
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            isRequired
-            label={AUTH_COPY.login.passwordLabel}
-            placeholder={AUTH_COPY.login.passwordPlaceholder}
-            value={password}
-            onChange={setPassword}
-          />
-        ) : null}
 
         {errorMessage ? <AlertBanner tone="error">{errorMessage}</AlertBanner> : null}
 
@@ -592,13 +548,7 @@ export function LoginAndSessionPanel() {
         ) : null}
 
         <Button type="submit" className="w-full" isLoading={isSubmitting}>
-          {loginMode === 'PASSWORD'
-            ? isSubmitting
-              ? AUTH_COPY.login.signingInButton
-              : AUTH_COPY.login.passwordSignInButton
-            : isSubmitting
-              ? AUTH_COPY.login.sendingOtpButton
-              : AUTH_COPY.login.sendOtpButton}
+          {isSubmitting ? AUTH_COPY.login.sendingOtpButton : AUTH_COPY.login.sendOtpButton}
         </Button>
 
         <p className="text-center text-xs text-[#475569]">

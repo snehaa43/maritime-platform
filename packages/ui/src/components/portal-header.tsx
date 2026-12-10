@@ -18,20 +18,40 @@ export function PortalHeader({
 }: PortalHeaderProps) {
   return (
     <header
-      className={cn('border-b border-slate-800 bg-[#081C34] text-white print:hidden', className)}
+      className={cn(
+        'relative overflow-hidden border-b border-[#1d3f66] text-white print:hidden',
+        className,
+      )}
+      style={{
+        background: 'linear-gradient(120deg, #071A33 0%, #0B2545 45%, #133B6A 100%)',
+      }}
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 85% 20%, rgba(226,142,40,0.35), transparent 35%), radial-gradient(circle at 10% 80%, rgba(147,197,253,0.18), transparent 30%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#E28E28]/70 to-transparent"
+      />
+      <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E28E28] text-xs font-bold text-[#081C34]">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E28E28] text-xs font-bold text-[#081C34] shadow-[0_0_0_3px_rgba(226,142,40,0.15)]">
             MR
           </span>
           <div>
             <p className="text-sm font-semibold tracking-tight text-white">{brandTitle}</p>
-            {brandSubtitle ? <p className="text-[11px] text-slate-300">{brandSubtitle}</p> : null}
+            {brandSubtitle ? (
+              <p className="text-[11px] tracking-wide text-slate-300/90">{brandSubtitle}</p>
+            ) : null}
           </div>
         </div>
         {nav ? (
-          <nav className="flex flex-wrap items-center gap-3 text-xs font-medium">{nav}</nav>
+          <nav className="flex flex-wrap items-center gap-2 text-xs font-medium">{nav}</nav>
         ) : null}
         {rightSlot ? <div className="flex items-center gap-3">{rightSlot}</div> : null}
       </div>

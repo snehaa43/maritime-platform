@@ -6,6 +6,7 @@ import {
   type AuthenticatedRequest,
   CurrentUser,
 } from '../auth/decorators/current-user.decorator';
+import { Public } from '../auth/decorators/public.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { extractClientIp, extractDeviceId } from '../auth/utils/request-context';
 import { CompaniesService } from './companies.service';
@@ -131,5 +132,12 @@ export class CompaniesController {
       legalName: req.companyContext!.legalName,
       memberRole: req.companyContext!.memberRole,
     };
+  }
+
+  @Public()
+  @Get('public')
+  @ApiOperation({ summary: 'List verified companies employing candidates on the platform' })
+  listPublicCompanies() {
+    return this.companiesService.listPublicCompanies();
   }
 }

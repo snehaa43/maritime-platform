@@ -44,3 +44,13 @@ export function createDummySignupValues(
     password: role === 'RECRUITER' ? 'Recruiter@123' : 'Seafarer@123',
   };
 }
+
+export function getPostAuthRoute(role: string, _purpose: 'register' | 'login' = 'login'): string {
+  if (role === 'RECRUITER' || role === 'COMPANY_ADMIN') {
+    return '/company';
+  }
+  if (role === 'APPLICANT') {
+    return '/profile';
+  }
+  return '/login';
+}

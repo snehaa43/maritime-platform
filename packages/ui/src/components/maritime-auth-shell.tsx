@@ -11,6 +11,7 @@ export interface MaritimeAuthShellProps {
   headlineAccent: string;
   subtitle: string;
   stats?: readonly MaritimeStatItem[];
+  topBar?: ReactNode;
   children: ReactNode;
 }
 
@@ -23,6 +24,7 @@ export function MaritimeAuthShell({
   headlineAccent,
   subtitle,
   stats,
+  topBar,
   children,
 }: MaritimeAuthShellProps) {
   return (
@@ -56,43 +58,49 @@ export function MaritimeAuthShell({
         </g>
       </svg>
 
-      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-4 py-12 sm:px-8 lg:px-12">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <section className="space-y-6 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#071A33]/75 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-slate-200 uppercase">
-              <span className="h-2 w-2 rounded-full bg-[#34D399]" aria-hidden="true" />
-              <span>{badgeText}</span>
-            </div>
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 sm:px-8 lg:px-12">
+        {topBar ? <div className="pt-6 sm:pt-8">{topBar}</div> : null}
 
-            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-              {headlinePrimary} <span className="text-[#E28E28]">{headlineAccent}</span>
-            </h1>
+        <main
+          className={`flex flex-1 flex-col justify-center ${topBar ? 'py-10 sm:py-12' : 'py-12'}`}
+        >
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <section className="space-y-6 lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#071A33]/75 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-slate-200 uppercase">
+                <span className="h-2 w-2 rounded-full bg-[#34D399]" aria-hidden="true" />
+                <span>{badgeText}</span>
+              </div>
 
-            <p className="max-w-lg text-sm leading-relaxed text-slate-200/90 sm:text-base">
-              {subtitle}
-            </p>
+              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+                {headlinePrimary} <span className="text-[#E28E28]">{headlineAccent}</span>
+              </h1>
 
-            {stats && stats.length > 0 ? (
-              <dl className="grid max-w-md grid-cols-3 gap-6 pt-2">
-                {stats.map((item) => (
-                  <div key={item.label} className="space-y-1">
-                    <dt className="text-[11px] font-medium tracking-wider text-slate-300 uppercase">
-                      {item.label}
-                    </dt>
-                    <dd className="text-xl font-semibold text-white sm:text-2xl">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-          </section>
+              <p className="max-w-lg text-sm leading-relaxed text-slate-200/90 sm:text-base">
+                {subtitle}
+              </p>
 
-          <section className="lg:col-span-6 lg:flex lg:justify-end">
-            <div className="w-full max-w-md rounded-xl bg-white text-[#0F172A] shadow-2xl">
-              {children}
-            </div>
-          </section>
-        </div>
-      </main>
+              {stats && stats.length > 0 ? (
+                <dl className="grid max-w-md grid-cols-3 gap-6 pt-2">
+                  {stats.map((item) => (
+                    <div key={item.label} className="space-y-1">
+                      <dt className="text-[11px] font-medium tracking-wider text-slate-300 uppercase">
+                        {item.label}
+                      </dt>
+                      <dd className="text-xl font-semibold text-white sm:text-2xl">{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+            </section>
+
+            <section className="lg:col-span-6 lg:flex lg:justify-end">
+              <div className="w-full max-w-md rounded-xl bg-white text-[#0F172A] shadow-2xl">
+                {children}
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

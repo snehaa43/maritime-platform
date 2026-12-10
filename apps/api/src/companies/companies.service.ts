@@ -511,4 +511,34 @@ export class CompaniesService {
 
     return this.getMyCompany(user.id);
   }
+
+  async listPublicCompanies() {
+    const companies = await this.prismaService.db.company.findMany({
+      where: { verificationStatus: CompanyVerificationStatus.VERIFIED },
+      orderBy: [{ legalName: 'asc' }],
+      select: {
+        id: true,
+        legalName: true,
+        website: true,
+        businessEmail: true,
+        verificationStatus: true,
+        createdAt: true,
+        _count: {
+          select: {
+            jobs: { where: { status: 'OPEN' } },
+          },
+        },
+      },
+    });
+
+    return companies.map((company) => ({
+      id: company.id,
+      legalName: company.legalName,
+      website: company.website,
+      businessEmail: company.businessEmail,
+      verificationStatus: company.verificationStatus,
+      openJobsCount: company._count.jobs,
+      createdAt: company.createdAt.toISOString(),
+    }));
+  }
 }

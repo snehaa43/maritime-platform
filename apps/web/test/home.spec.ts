@@ -1,4 +1,9 @@
 import { UI_PACKAGE_METADATA } from '@maritime/ui';
+
+jest.mock('next/font/google', () => ({
+  Playfair_Display: () => ({ className: 'font-brand' }),
+}));
+
 import HomePage from '../src/app/page';
 
 describe('Web HomePage (smoke)', () => {

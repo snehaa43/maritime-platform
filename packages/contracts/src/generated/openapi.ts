@@ -724,6 +724,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/companies/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List verified companies employing candidates on the platform */
+        get: operations["CompaniesController_listPublicCompanies_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/lookups/profile-options": {
         parameters: {
             query?: never;
@@ -2925,6 +2942,23 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["VerifiedCompanyProbeEnvelopeDto"];
                 };
+            };
+        };
+    };
+    CompaniesController_listPublicCompanies_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

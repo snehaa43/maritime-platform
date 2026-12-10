@@ -63,10 +63,20 @@ export function ApplicantApplicationsView() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="maritime-page-bg min-h-screen">
       <ApplicantHeader activePath="/applications" />
 
-      <main className="mx-auto max-w-4xl space-y-6 p-6">
+      <main className="portal-main relative mx-auto max-w-4xl space-y-6 px-6 py-8">
+        <div className="relative overflow-hidden rounded-2xl border border-[#133B6A]/20 bg-gradient-to-r from-[#0B2545] via-[#133B6A] to-[#1a4f8a] px-6 py-6 text-white shadow-lg">
+          <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#E28E28]/20 blur-2xl" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-200/90">
+            Your journey
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">
+            {JOBS_COPY.tracker.title}
+          </h1>
+          <p className="mt-1 max-w-2xl text-sm text-slate-200/90">{JOBS_COPY.tracker.subtitle}</p>
+        </div>
         {isLoading ? (
           <Card title={JOBS_COPY.tracker.title}>
             <p className="text-sm text-[#64748B]">Loading applications...</p>

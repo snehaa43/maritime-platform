@@ -69,10 +69,10 @@ export function ProfileSummaryView() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="maritime-page-bg min-h-screen">
       <ApplicantHeader activePath="/profile/summary" />
 
-      <main className="mx-auto max-w-4xl space-y-6 p-6">
+      <main className="portal-main relative mx-auto max-w-4xl space-y-6 px-6 py-8">
         {isLoading ? (
           <Card title={PROFILE_COPY.summary.cardTitle}>
             <p className="text-sm text-[#64748B]">...</p>

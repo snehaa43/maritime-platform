@@ -3,6 +3,7 @@ import {
   DEMO_DEV_OTP_CODE,
   DEMO_LOGIN_PRESETS,
   createDummySignupValues,
+  getPostAuthRoute,
 } from '../src/lib/demo-auth';
 
 describe('demo-auth presets', () => {
@@ -32,5 +33,12 @@ describe('demo-auth presets', () => {
     expect(recruiter.email).toBe('recruiter.new.535353@example.com');
     expect(parseAndValidatePhone(recruiter.phone, ['91'])?.e164).toBe('+919876535353');
     expect(isPasswordCompliant(recruiter.password)).toBe(true);
+  });
+
+  it('routes verified users to their respective portal page by role and auth purpose', () => {
+    expect(getPostAuthRoute('APPLICANT', 'register')).toBe('/profile');
+    expect(getPostAuthRoute('APPLICANT', 'login')).toBe('/profile');
+    expect(getPostAuthRoute('RECRUITER', 'register')).toBe('/company');
+    expect(getPostAuthRoute('COMPANY_ADMIN', 'login')).toBe('/company');
   });
 });

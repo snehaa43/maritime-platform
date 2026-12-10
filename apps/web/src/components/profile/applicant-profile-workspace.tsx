@@ -33,6 +33,7 @@ import {
   rupeesInputToPaise,
 } from '../../lib/profile-helpers';
 import { ApplicantHeader } from './applicant-header';
+import { ApplicantSidebar } from './applicant-sidebar';
 
 type ModeOption = 'SEAFARER' | 'STUDENT';
 
@@ -305,18 +306,20 @@ export function ApplicantProfileWorkspace() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="maritime-page-bg min-h-screen">
         <ApplicantHeader activePath="/profile" />
-        <main className="mx-auto max-w-4xl p-6 text-sm text-[#475569]">...</main>
+        <main className="portal-main relative mx-auto max-w-4xl px-6 py-10 text-sm text-[#64748B]">
+          Loading...
+        </main>
       </div>
     );
   }
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="maritime-page-bg min-h-screen">
         <ApplicantHeader activePath="/profile" />
-        <main className="mx-auto max-w-xl p-6">
+        <main className="portal-main relative mx-auto max-w-xl px-6 py-10">
           <Card title={PROFILE_COPY.authRequired.title}>
             <div className="space-y-4">
               <p className="text-sm text-[#475569]">{PROFILE_COPY.authRequired.message}</p>
@@ -335,9 +338,9 @@ export function ApplicantProfileWorkspace() {
 
   if (user.role !== 'APPLICANT') {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="maritime-page-bg min-h-screen">
         <ApplicantHeader activePath="/profile" />
-        <main className="mx-auto max-w-xl p-6">
+        <main className="portal-main relative mx-auto max-w-xl px-6 py-10">
           <Card title={PROFILE_COPY.roleRestricted.title}>
             <div className="space-y-4">
               <p className="text-sm text-[#475569]">{PROFILE_COPY.roleRestricted.message}</p>
@@ -355,367 +358,387 @@ export function ApplicantProfileWorkspace() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="maritime-page-bg min-h-screen">
       <ApplicantHeader activePath="/profile" />
 
-      <main className="mx-auto max-w-4xl space-y-6 p-6">
-        <Card
-          title={PROFILE_COPY.profileForm.cardTitle}
-          subtitle={PROFILE_COPY.profileForm.cardSubtitle}
-          actions={
-            savedProfile ? (
-              <Link
-                href="/profile/summary"
-                className="inline-flex h-9 items-center rounded-lg border border-[#CBD5E1] bg-slate-50 px-3 text-xs font-semibold text-[#0B2545] hover:bg-slate-100"
-              >
-                {PROFILE_COPY.profileForm.viewSummaryCta}
-              </Link>
-            ) : null
-          }
-        >
-          <div className="mb-5 overflow-hidden rounded-xl border border-slate-200">
-            <SegmentedTabs
-              ariaLabel="Profile mode"
-              options={[
-                { value: 'SEAFARER', label: PROFILE_COPY.profileForm.seafarerModeTab },
-                { value: 'STUDENT', label: PROFILE_COPY.profileForm.studentModeTab },
-              ]}
-              value={mode}
-              onChange={setMode}
-            />
-          </div>
+      <main className="portal-main relative mx-auto max-w-6xl px-6 py-8">
+        <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+          <ApplicantSidebar active="my-cv" />
 
-          <AlertBanner tone="info" className="mb-5">
-            {PROFILE_COPY.profileForm.visibilityNotice}
-          </AlertBanner>
-
-          <form
-            onSubmit={(event) => {
-              void handleProfileSubmit(event);
-            }}
-            className="space-y-5"
-          >
-            <div className="grid gap-4 md:grid-cols-2">
-              <TextField
-                name="fullName"
-                isRequired
-                label={PROFILE_COPY.profileForm.fullNameLabel}
-                placeholder={PROFILE_COPY.profileForm.fullNamePlaceholder}
-                value={fullName}
-                onChange={setFullName}
-              />
-              <TextField
-                name="nationality"
-                isRequired
-                label={PROFILE_COPY.profileForm.nationalityLabel}
-                placeholder={PROFILE_COPY.profileForm.nationalityPlaceholder}
-                value={nationality}
-                onChange={setNationality}
-              />
-              <TextField
-                name="dateOfBirth"
-                type="date"
-                label={PROFILE_COPY.profileForm.dobLabel}
-                value={dateOfBirth}
-                onChange={setDateOfBirth}
-              />
-              <TextField
-                name="languages"
-                isRequired
-                label={PROFILE_COPY.profileForm.languagesLabel}
-                placeholder={PROFILE_COPY.profileForm.languagesPlaceholder}
-                value={languagesInput}
-                onChange={setLanguagesInput}
-              />
-              <TextField
-                name="contactEmail"
-                type="email"
-                label={PROFILE_COPY.profileForm.contactEmailLabel}
-                value={contactEmail}
-                onChange={setContactEmail}
-              />
-              <TextField
-                name="contactPhone"
-                type="tel"
-                label={PROFILE_COPY.profileForm.contactPhoneLabel}
-                value={contactPhone}
-                onChange={setContactPhone}
-              />
+          <div className="space-y-6">
+            <div className="relative overflow-hidden rounded-2xl border border-[#133B6A]/20 bg-gradient-to-r from-[#0B2545] via-[#133B6A] to-[#1a4f8a] px-6 py-6 text-white shadow-lg">
+              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#E28E28]/20 blur-2xl" />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-200/90">
+                Seafarer workspace
+              </p>
+              <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">
+                My Profile &amp; CV
+              </h1>
+              <p className="mt-1 max-w-2xl text-sm text-slate-200/90">
+                Keep your profile complete so verified recruiters and matched vacancies can find
+                you.
+              </p>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-3">
-              <TextField
-                name="city"
-                label={PROFILE_COPY.profileForm.cityLabel}
-                value={city}
-                onChange={setCity}
-              />
-              <TextField
-                name="stateOrRegion"
-                label={PROFILE_COPY.profileForm.stateLabel}
-                value={stateOrRegion}
-                onChange={setStateOrRegion}
-              />
-              <TextField
-                name="country"
-                label={PROFILE_COPY.profileForm.countryLabel}
-                value={country}
-                onChange={setCountry}
-              />
-            </div>
-
-            <TextAreaField
-              name="headline"
-              label={PROFILE_COPY.profileForm.headlineLabel}
-              placeholder={PROFILE_COPY.profileForm.headlinePlaceholder}
-              value={headline}
-              onChange={setHeadline}
-              rows={2}
-            />
-
-            {mode === 'STUDENT' ? (
-              <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 md:grid-cols-2">
-                <TextField
-                  name="instituteName"
-                  isRequired
-                  label={PROFILE_COPY.profileForm.instituteLabel}
-                  placeholder={PROFILE_COPY.profileForm.institutePlaceholder}
-                  value={instituteName}
-                  onChange={setInstituteName}
-                />
-                <TextField
-                  name="courseName"
-                  isRequired
-                  label={PROFILE_COPY.profileForm.courseLabel}
-                  placeholder={PROFILE_COPY.profileForm.coursePlaceholder}
-                  value={courseName}
-                  onChange={setCourseName}
-                />
-                <TextField
-                  name="expectedGraduationDate"
-                  type="date"
-                  isRequired
-                  label={PROFILE_COPY.profileForm.graduationLabel}
-                  value={expectedGraduationDate}
-                  onChange={setExpectedGraduationDate}
-                />
-                <TextField
-                  name="availabilityDate"
-                  type="date"
-                  label={PROFILE_COPY.profileForm.availabilityLabel}
-                  value={availabilityDate}
-                  onChange={setAvailabilityDate}
+            <Card
+              title={PROFILE_COPY.profileForm.cardTitle}
+              subtitle={PROFILE_COPY.profileForm.cardSubtitle}
+              actions={
+                savedProfile ? (
+                  <Link
+                    href="/profile/summary"
+                    className="inline-flex h-9 items-center rounded-lg border border-[#CBD5E1] bg-slate-50 px-3 text-xs font-semibold text-[#0B2545] hover:bg-slate-100"
+                  >
+                    {PROFILE_COPY.profileForm.viewSummaryCta}
+                  </Link>
+                ) : null
+              }
+            >
+              <div className="mb-5 overflow-hidden rounded-xl border border-slate-200">
+                <SegmentedTabs
+                  ariaLabel="Profile mode"
+                  options={[
+                    { value: 'SEAFARER', label: PROFILE_COPY.profileForm.seafarerModeTab },
+                    { value: 'STUDENT', label: PROFILE_COPY.profileForm.studentModeTab },
+                  ]}
+                  value={mode}
+                  onChange={setMode}
                 />
               </div>
-            ) : (
-              <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <div className="grid gap-4 md:grid-cols-2">
-                  <SelectField
-                    name="departmentId"
-                    isRequired
-                    label={PROFILE_COPY.profileForm.departmentLabel}
-                    placeholder={PROFILE_COPY.profileForm.departmentPlaceholder}
-                    value={departmentId}
-                    onChange={handleDepartmentChange}
-                    options={departments.map((d) => ({ value: d.id, label: d.name }))}
-                  />
-                  <SelectField
-                    name="rankId"
-                    isRequired
-                    label={PROFILE_COPY.profileForm.rankLabel}
-                    placeholder={PROFILE_COPY.profileForm.rankPlaceholder}
-                    value={rankId}
-                    onChange={setRankId}
-                    options={filteredRanks.map((r) => ({ value: r.id, label: r.name }))}
-                  />
-                  <TextField
-                    name="availabilityDate"
-                    type="date"
-                    label={PROFILE_COPY.profileForm.availabilityLabel}
-                    value={availabilityDate}
-                    onChange={setAvailabilityDate}
-                  />
-                  <TextField
-                    name="salaryRupees"
-                    type="number"
-                    label={PROFILE_COPY.profileForm.salaryLabel}
-                    description={PROFILE_COPY.profileForm.salaryHint}
-                    value={salaryRupees}
-                    onChange={setSalaryRupees}
-                  />
-                  <TextField
-                    name="yearsOfExperience"
-                    type="number"
-                    label={PROFILE_COPY.profileForm.experienceLabel}
-                    value={yearsOfExperience}
-                    onChange={setYearsOfExperience}
-                  />
-                </div>
 
-                <div className="space-y-2">
-                  <p className="text-xs font-semibold text-[#0F172A]">
-                    {PROFILE_COPY.profileForm.vesselTypesLabel}
-                  </p>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {vesselTypes.map((vt) => (
-                      <CheckboxField
-                        key={vt.id}
-                        isSelected={selectedVesselTypeIds.includes(vt.id)}
-                        onChange={(checked) => toggleVesselType(vt.id, checked)}
-                      >
-                        {vt.name}
-                      </CheckboxField>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
+              <AlertBanner tone="info" className="mb-5">
+                {PROFILE_COPY.profileForm.visibilityNotice}
+              </AlertBanner>
 
-            {profileError ? <AlertBanner tone="error">{profileError}</AlertBanner> : null}
-            {profileSuccess ? <AlertBanner tone="success">{profileSuccess}</AlertBanner> : null}
-
-            <div className="flex justify-end">
-              <Button type="submit" isLoading={profileSaving}>
-                {profileSaving
-                  ? PROFILE_COPY.profileForm.savingButton
-                  : PROFILE_COPY.profileForm.saveButton}
-              </Button>
-            </div>
-          </form>
-        </Card>
-
-        <Card
-          title={PROFILE_COPY.seaService.cardTitle}
-          subtitle={PROFILE_COPY.seaService.cardSubtitle}
-        >
-          {!savedProfile ? (
-            <AlertBanner tone="info">{PROFILE_COPY.seaService.requiresProfileNote}</AlertBanner>
-          ) : (
-            <div className="space-y-6">
               <form
                 onSubmit={(event) => {
-                  void handleSeaServiceSubmit(event);
+                  void handleProfileSubmit(event);
                 }}
-                className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4"
+                className="space-y-5"
               >
                 <div className="grid gap-4 md:grid-cols-2">
                   <TextField
-                    name="vesselName"
+                    name="fullName"
                     isRequired
-                    label={PROFILE_COPY.seaService.vesselNameLabel}
-                    placeholder={PROFILE_COPY.seaService.vesselNamePlaceholder}
-                    value={vesselName}
-                    onChange={setVesselName}
+                    label={PROFILE_COPY.profileForm.fullNameLabel}
+                    placeholder={PROFILE_COPY.profileForm.fullNamePlaceholder}
+                    value={fullName}
+                    onChange={setFullName}
                   />
                   <TextField
-                    name="companyName"
+                    name="nationality"
                     isRequired
-                    label={PROFILE_COPY.seaService.companyLabel}
-                    placeholder={PROFILE_COPY.seaService.companyPlaceholder}
-                    value={companyName}
-                    onChange={setCompanyName}
-                  />
-                  <SelectField
-                    name="seaVesselTypeId"
-                    isRequired
-                    label={PROFILE_COPY.seaService.vesselTypeLabel}
-                    placeholder={PROFILE_COPY.seaService.vesselTypePlaceholder}
-                    value={seaVesselTypeId}
-                    onChange={setSeaVesselTypeId}
-                    options={vesselTypes.map((vt) => ({ value: vt.id, label: vt.name }))}
-                  />
-                  <SelectField
-                    name="seaRankId"
-                    isRequired
-                    label={PROFILE_COPY.seaService.rankLabel}
-                    placeholder={PROFILE_COPY.seaService.rankPlaceholder}
-                    value={seaRankId}
-                    onChange={setSeaRankId}
-                    options={ranks.map((r) => ({ value: r.id, label: r.name }))}
+                    label={PROFILE_COPY.profileForm.nationalityLabel}
+                    placeholder={PROFILE_COPY.profileForm.nationalityPlaceholder}
+                    value={nationality}
+                    onChange={setNationality}
                   />
                   <TextField
-                    name="fromDate"
+                    name="dateOfBirth"
                     type="date"
-                    isRequired
-                    label={PROFILE_COPY.seaService.fromDateLabel}
-                    value={fromDate}
-                    onChange={setFromDate}
+                    label={PROFILE_COPY.profileForm.dobLabel}
+                    value={dateOfBirth}
+                    onChange={setDateOfBirth}
                   />
                   <TextField
-                    name="toDate"
-                    type="date"
-                    label={PROFILE_COPY.seaService.toDateLabel}
-                    value={toDate}
-                    onChange={setToDate}
+                    name="languages"
+                    isRequired
+                    label={PROFILE_COPY.profileForm.languagesLabel}
+                    placeholder={PROFILE_COPY.profileForm.languagesPlaceholder}
+                    value={languagesInput}
+                    onChange={setLanguagesInput}
+                  />
+                  <TextField
+                    name="contactEmail"
+                    type="email"
+                    label={PROFILE_COPY.profileForm.contactEmailLabel}
+                    value={contactEmail}
+                    onChange={setContactEmail}
+                  />
+                  <TextField
+                    name="contactPhone"
+                    type="tel"
+                    label={PROFILE_COPY.profileForm.contactPhoneLabel}
+                    value={contactPhone}
+                    onChange={setContactPhone}
                   />
                 </div>
 
-                {seaError ? <AlertBanner tone="error">{seaError}</AlertBanner> : null}
-                {seaSuccess ? <AlertBanner tone="success">{seaSuccess}</AlertBanner> : null}
+                <div className="grid gap-4 md:grid-cols-3">
+                  <TextField
+                    name="city"
+                    label={PROFILE_COPY.profileForm.cityLabel}
+                    value={city}
+                    onChange={setCity}
+                  />
+                  <TextField
+                    name="stateOrRegion"
+                    label={PROFILE_COPY.profileForm.stateLabel}
+                    value={stateOrRegion}
+                    onChange={setStateOrRegion}
+                  />
+                  <TextField
+                    name="country"
+                    label={PROFILE_COPY.profileForm.countryLabel}
+                    value={country}
+                    onChange={setCountry}
+                  />
+                </div>
 
-                <div className="flex flex-wrap justify-end gap-2">
-                  {editingSeaId ? (
-                    <Button type="button" variant="secondary" onPress={resetSeaServiceForm}>
-                      {PROFILE_COPY.seaService.cancelEditButton}
-                    </Button>
-                  ) : null}
-                  <Button type="submit" isLoading={seaSaving}>
-                    {editingSeaId
-                      ? PROFILE_COPY.seaService.updateButton
-                      : PROFILE_COPY.seaService.addButton}
+                <TextAreaField
+                  name="headline"
+                  label={PROFILE_COPY.profileForm.headlineLabel}
+                  placeholder={PROFILE_COPY.profileForm.headlinePlaceholder}
+                  value={headline}
+                  onChange={setHeadline}
+                  rows={2}
+                />
+
+                {mode === 'STUDENT' ? (
+                  <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 md:grid-cols-2">
+                    <TextField
+                      name="instituteName"
+                      isRequired
+                      label={PROFILE_COPY.profileForm.instituteLabel}
+                      placeholder={PROFILE_COPY.profileForm.institutePlaceholder}
+                      value={instituteName}
+                      onChange={setInstituteName}
+                    />
+                    <TextField
+                      name="courseName"
+                      isRequired
+                      label={PROFILE_COPY.profileForm.courseLabel}
+                      placeholder={PROFILE_COPY.profileForm.coursePlaceholder}
+                      value={courseName}
+                      onChange={setCourseName}
+                    />
+                    <TextField
+                      name="expectedGraduationDate"
+                      type="date"
+                      isRequired
+                      label={PROFILE_COPY.profileForm.graduationLabel}
+                      value={expectedGraduationDate}
+                      onChange={setExpectedGraduationDate}
+                    />
+                    <TextField
+                      name="availabilityDate"
+                      type="date"
+                      label={PROFILE_COPY.profileForm.availabilityLabel}
+                      value={availabilityDate}
+                      onChange={setAvailabilityDate}
+                    />
+                  </div>
+                ) : (
+                  <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <SelectField
+                        name="departmentId"
+                        isRequired
+                        label={PROFILE_COPY.profileForm.departmentLabel}
+                        placeholder={PROFILE_COPY.profileForm.departmentPlaceholder}
+                        value={departmentId}
+                        onChange={handleDepartmentChange}
+                        options={departments.map((d) => ({ value: d.id, label: d.name }))}
+                      />
+                      <SelectField
+                        name="rankId"
+                        isRequired
+                        label={PROFILE_COPY.profileForm.rankLabel}
+                        placeholder={PROFILE_COPY.profileForm.rankPlaceholder}
+                        value={rankId}
+                        onChange={setRankId}
+                        options={filteredRanks.map((r) => ({ value: r.id, label: r.name }))}
+                      />
+                      <TextField
+                        name="availabilityDate"
+                        type="date"
+                        label={PROFILE_COPY.profileForm.availabilityLabel}
+                        value={availabilityDate}
+                        onChange={setAvailabilityDate}
+                      />
+                      <TextField
+                        name="salaryRupees"
+                        type="number"
+                        label={PROFILE_COPY.profileForm.salaryLabel}
+                        description={PROFILE_COPY.profileForm.salaryHint}
+                        value={salaryRupees}
+                        onChange={setSalaryRupees}
+                      />
+                      <TextField
+                        name="yearsOfExperience"
+                        type="number"
+                        label={PROFILE_COPY.profileForm.experienceLabel}
+                        value={yearsOfExperience}
+                        onChange={setYearsOfExperience}
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="text-xs font-semibold text-[#0F172A]">
+                        {PROFILE_COPY.profileForm.vesselTypesLabel}
+                      </p>
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {vesselTypes.map((vt) => (
+                          <CheckboxField
+                            key={vt.id}
+                            isSelected={selectedVesselTypeIds.includes(vt.id)}
+                            onChange={(checked) => toggleVesselType(vt.id, checked)}
+                          >
+                            {vt.name}
+                          </CheckboxField>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {profileError ? <AlertBanner tone="error">{profileError}</AlertBanner> : null}
+                {profileSuccess ? <AlertBanner tone="success">{profileSuccess}</AlertBanner> : null}
+
+                <div className="flex justify-end">
+                  <Button type="submit" isLoading={profileSaving}>
+                    {profileSaving
+                      ? PROFILE_COPY.profileForm.savingButton
+                      : PROFILE_COPY.profileForm.saveButton}
                   </Button>
                 </div>
               </form>
+            </Card>
 
-              {seaServices.length === 0 ? (
-                <p className="text-sm text-[#64748B]">{PROFILE_COPY.seaService.emptyMessage}</p>
+            <Card
+              title={PROFILE_COPY.seaService.cardTitle}
+              subtitle={PROFILE_COPY.seaService.cardSubtitle}
+            >
+              {!savedProfile ? (
+                <AlertBanner tone="info">{PROFILE_COPY.seaService.requiresProfileNote}</AlertBanner>
               ) : (
-                <ul className="space-y-2.5">
-                  {seaServices.map((item) => (
-                    <li
-                      key={item.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3"
-                    >
-                      <div className="space-y-0.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-semibold text-[#0F172A]">
-                            {item.vesselName}
-                          </span>
-                          <Badge tone="navy">{item.rankName}</Badge>
-                          <Badge tone="neutral">{item.vesselTypeName}</Badge>
-                        </div>
-                        <p className="text-xs text-[#475569]">
-                          {item.companyName} · {item.fromDate} –{' '}
-                          {item.toDate ?? PROFILE_COPY.seaService.presentLabel}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Button
-                          type="button"
-                          size="md"
-                          variant="secondary"
-                          onPress={() => startEditSeaService(item)}
-                        >
-                          {PROFILE_COPY.seaService.editButton}
+                <div className="space-y-6">
+                  <form
+                    onSubmit={(event) => {
+                      void handleSeaServiceSubmit(event);
+                    }}
+                    className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4"
+                  >
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <TextField
+                        name="vesselName"
+                        isRequired
+                        label={PROFILE_COPY.seaService.vesselNameLabel}
+                        placeholder={PROFILE_COPY.seaService.vesselNamePlaceholder}
+                        value={vesselName}
+                        onChange={setVesselName}
+                      />
+                      <TextField
+                        name="companyName"
+                        isRequired
+                        label={PROFILE_COPY.seaService.companyLabel}
+                        placeholder={PROFILE_COPY.seaService.companyPlaceholder}
+                        value={companyName}
+                        onChange={setCompanyName}
+                      />
+                      <SelectField
+                        name="seaVesselTypeId"
+                        isRequired
+                        label={PROFILE_COPY.seaService.vesselTypeLabel}
+                        placeholder={PROFILE_COPY.seaService.vesselTypePlaceholder}
+                        value={seaVesselTypeId}
+                        onChange={setSeaVesselTypeId}
+                        options={vesselTypes.map((vt) => ({ value: vt.id, label: vt.name }))}
+                      />
+                      <SelectField
+                        name="seaRankId"
+                        isRequired
+                        label={PROFILE_COPY.seaService.rankLabel}
+                        placeholder={PROFILE_COPY.seaService.rankPlaceholder}
+                        value={seaRankId}
+                        onChange={setSeaRankId}
+                        options={ranks.map((r) => ({ value: r.id, label: r.name }))}
+                      />
+                      <TextField
+                        name="fromDate"
+                        type="date"
+                        isRequired
+                        label={PROFILE_COPY.seaService.fromDateLabel}
+                        value={fromDate}
+                        onChange={setFromDate}
+                      />
+                      <TextField
+                        name="toDate"
+                        type="date"
+                        label={PROFILE_COPY.seaService.toDateLabel}
+                        value={toDate}
+                        onChange={setToDate}
+                      />
+                    </div>
+
+                    {seaError ? <AlertBanner tone="error">{seaError}</AlertBanner> : null}
+                    {seaSuccess ? <AlertBanner tone="success">{seaSuccess}</AlertBanner> : null}
+
+                    <div className="flex flex-wrap justify-end gap-2">
+                      {editingSeaId ? (
+                        <Button type="button" variant="secondary" onPress={resetSeaServiceForm}>
+                          {PROFILE_COPY.seaService.cancelEditButton}
                         </Button>
-                        <Button
-                          type="button"
-                          size="md"
-                          variant="danger"
-                          onPress={() => {
-                            void handleDeleteSeaService(item.id);
-                          }}
+                      ) : null}
+                      <Button type="submit" isLoading={seaSaving}>
+                        {editingSeaId
+                          ? PROFILE_COPY.seaService.updateButton
+                          : PROFILE_COPY.seaService.addButton}
+                      </Button>
+                    </div>
+                  </form>
+
+                  {seaServices.length === 0 ? (
+                    <p className="text-sm text-[#64748B]">{PROFILE_COPY.seaService.emptyMessage}</p>
+                  ) : (
+                    <ul className="space-y-2.5">
+                      {seaServices.map((item) => (
+                        <li
+                          key={item.id}
+                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3"
                         >
-                          {PROFILE_COPY.seaService.deleteButton}
-                        </Button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                          <div className="space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-sm font-semibold text-[#0F172A]">
+                                {item.vesselName}
+                              </span>
+                              <Badge tone="navy">{item.rankName}</Badge>
+                              <Badge tone="neutral">{item.vesselTypeName}</Badge>
+                            </div>
+                            <p className="text-xs text-[#475569]">
+                              {item.companyName} · {item.fromDate} –{' '}
+                              {item.toDate ?? PROFILE_COPY.seaService.presentLabel}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              type="button"
+                              size="md"
+                              variant="secondary"
+                              onPress={() => startEditSeaService(item)}
+                            >
+                              {PROFILE_COPY.seaService.editButton}
+                            </Button>
+                            <Button
+                              type="button"
+                              size="md"
+                              variant="danger"
+                              onPress={() => {
+                                void handleDeleteSeaService(item.id);
+                              }}
+                            >
+                              {PROFILE_COPY.seaService.deleteButton}
+                            </Button>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               )}
-            </div>
-          )}
-        </Card>
+            </Card>
+          </div>
+        </div>
       </main>
     </div>
   );

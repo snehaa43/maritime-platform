@@ -203,16 +203,22 @@ export function CompanyWorkspace() {
       brandSubtitle={COMPANY_COPY.header.brandSubtitle}
       nav={
         <>
-          <Link href="/company" className="rounded-md bg-white/15 px-3 py-1.5 text-white">
+          <Link
+            href="/company"
+            className="rounded-full bg-white/15 px-3.5 py-1.5 text-white ring-1 ring-white/20 shadow-sm"
+          >
             {COMPANY_COPY.header.companyLink}
           </Link>
           <Link
             href="/recruiter/jobs"
-            className="rounded-md px-3 py-1.5 text-slate-300 hover:text-white"
+            className="rounded-full px-3.5 py-1.5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
           >
             {COMPANY_COPY.header.jobsLink}
           </Link>
-          <Link href="/login" className="rounded-md px-3 py-1.5 text-slate-300 hover:text-white">
+          <Link
+            href="/login"
+            className="rounded-full px-3.5 py-1.5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+          >
             {COMPANY_COPY.header.accountLink}
           </Link>
         </>
@@ -222,18 +228,20 @@ export function CompanyWorkspace() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="maritime-page-bg min-h-screen">
         {header}
-        <main className="mx-auto max-w-4xl p-6 text-sm text-[#64748B]">...</main>
+        <main className="portal-main relative mx-auto max-w-4xl px-6 py-10 text-sm text-[#64748B]">
+          Loading...
+        </main>
       </div>
     );
   }
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="maritime-page-bg min-h-screen">
         {header}
-        <main className="mx-auto max-w-xl p-6">
+        <main className="portal-main relative mx-auto max-w-xl px-6 py-10">
           <Card title={COMPANY_COPY.authRequired.title}>
             <p className="mb-4 text-sm text-[#475569]">{COMPANY_COPY.authRequired.message}</p>
             <Link
@@ -250,9 +258,9 @@ export function CompanyWorkspace() {
 
   if (user.role !== 'RECRUITER' && user.role !== 'COMPANY_ADMIN') {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="maritime-page-bg min-h-screen">
         {header}
-        <main className="mx-auto max-w-xl p-6">
+        <main className="portal-main relative mx-auto max-w-xl px-6 py-10">
           <Card title={COMPANY_COPY.roleRestricted.title}>
             <p className="mb-4 text-sm text-[#475569]">{COMPANY_COPY.roleRestricted.message}</p>
             <Link
@@ -268,9 +276,9 @@ export function CompanyWorkspace() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="maritime-page-bg min-h-screen">
       {header}
-      <main className="mx-auto max-w-4xl space-y-6 p-6">
+      <main className="portal-main relative mx-auto max-w-4xl space-y-6 px-6 py-8">
         {errorMessage ? <AlertBanner tone="error">{errorMessage}</AlertBanner> : null}
         {statusMessage ? <AlertBanner tone="success">{statusMessage}</AlertBanner> : null}
 

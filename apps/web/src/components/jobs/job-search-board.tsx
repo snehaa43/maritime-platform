@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useState } from 'react';
 import type { JobItem, ProfileLookupsEnvelope } from '@maritime/contracts';
 import { AlertBanner, Badge, Button, Card, SelectField, TextField } from '@maritime/ui';
@@ -10,6 +11,9 @@ import { formatJobSalaryRange, jobStatusTone, parseRupeesToPaise } from '../../l
 import { ApplicantHeader } from '../profile/applicant-header';
 
 export function JobSearchBoard() {
+  const searchParams = useSearchParams();
+  const initialSearch = searchParams.get('search') ?? '';
+
   const [lookups, setLookups] = useState<ProfileLookupsEnvelope['data'] | null>(null);
   const [jobs, setJobs] = useState<JobItem[]>([]);
   const [page, setPage] = useState(1);
@@ -18,7 +22,7 @@ export function JobSearchBoard() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(initialSearch);
   const [rankId, setRankId] = useState('');
   const [vesselTypeId, setVesselTypeId] = useState('');
   const [location, setLocation] = useState('');
@@ -61,7 +65,10 @@ export function JobSearchBoard() {
   useEffect(() => {
     let active = true;
     const client = createBrowserApiClient();
-    Promise.all([client.getProfileOptions(), client.searchJobs({ page: 1, limit: 12 })])
+    Promise.all([
+      client.getProfileOptions(),
+      client.searchJobs({ page: 1, limit: 12, search: initialSearch.trim() || undefined }),
+    ])
       .then(([lookupRes, jobsRes]) => {
         if (!active) return;
         setLookups(lookupRes.data);
@@ -80,7 +87,7 @@ export function JobSearchBoard() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialSearch]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
@@ -100,11 +107,25 @@ export function JobSearchBoard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="maritime-page-bg min-h-screen">
       <ApplicantHeader activePath="/jobs" />
 
-      <main className="mx-auto max-w-5xl space-y-6 p-6">
-        <Card title={JOBS_COPY.search.title} subtitle={JOBS_COPY.search.subtitle}>
+      <main className="portal-main relative mx-auto max-w-5xl space-y-6 px-6 py-8">
+        <div className="relative overflow-hidden rounded-2xl border border-[#133B6A]/20 bg-gradient-to-r from-[#0B2545] via-[#133B6A] to-[#1a4f8a] px-6 py-6 text-white shadow-lg">
+          <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#E28E28]/20 blur-2xl" />
+          <div className="pointer-events-none absolute bottom-0 right-24 h-24 w-24 rounded-full bg-sky-300/10 blur-xl" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-200/90">
+            Maritime Careers
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">
+            {JOBS_COPY.search.title}
+          </h1>
+          <p className="mt-1 max-w-2xl text-sm text-slate-200/90">{JOBS_COPY.search.subtitle}</p>
+        </div>
+        <Card
+          title="Search filters"
+          subtitle="Refine by rank, vessel, location, and joining window."
+        >
           <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-3">
             <TextField
               label="Keyword"

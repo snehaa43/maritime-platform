@@ -58,6 +58,20 @@ export type AdminVerificationCompany = components['schemas']['AdminVerificationC
 export type AdminVerificationQueueEnvelope =
   components['schemas']['AdminVerificationQueueEnvelopeDto'];
 
+export interface PublicCompanyItem {
+  id: string;
+  legalName: string;
+  website: string;
+  businessEmail: string;
+  verificationStatus: 'PENDING' | 'VERIFIED' | 'REJECTED';
+  openJobsCount: number;
+  createdAt: string;
+}
+
+export interface PublicCompanyListEnvelope {
+  data: PublicCompanyItem[];
+}
+
 export type JobItem = components['schemas']['JobItemDto'];
 export type JobListEnvelope = components['schemas']['JobListEnvelopeDto'];
 export type JobDetailEnvelope = components['schemas']['JobDetailEnvelopeDto'];
@@ -253,6 +267,7 @@ export interface ApiClient {
   inviteRecruiter(input: InviteRecruiterInput): Promise<RecruiterInviteCreatedEnvelope>;
   acceptRecruiterInvite(input: AcceptRecruiterInviteInput): Promise<MyCompanyEnvelope>;
   getVerifiedCompanyStatus(): Promise<VerifiedCompanyProbeEnvelope>;
+  listPublicCompanies(): Promise<PublicCompanyListEnvelope>;
   adminListVerificationQueue(status?: string): Promise<AdminVerificationQueueEnvelope>;
   adminDecideCompanyVerification(
     companyId: string,
@@ -520,6 +535,9 @@ export function createApiClient(options: CreateApiClientOptions): ApiClient {
     },
     getVerifiedCompanyStatus() {
       return requestJson<VerifiedCompanyProbeEnvelope>('GET', '/v1/companies/me/verified-status');
+    },
+    listPublicCompanies() {
+      return requestJson<PublicCompanyListEnvelope>('GET', '/v1/companies/public');
     },
     adminListVerificationQueue(status) {
       const qs = buildQueryString(status ? { status } : undefined);
