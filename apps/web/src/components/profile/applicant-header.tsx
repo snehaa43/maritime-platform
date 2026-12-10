@@ -4,7 +4,11 @@ import Link from 'next/link';
 import { PortalHeader } from '@maritime/ui';
 import { PROFILE_COPY } from '../../copy/profile';
 
-export function ApplicantHeader({ activePath }: { activePath: '/profile' | '/profile/summary' }) {
+export function ApplicantHeader({
+  activePath,
+}: {
+  activePath: '/profile' | '/profile/summary' | '/jobs' | '/applications';
+}) {
   const linkClass = (path: string) =>
     path === activePath
       ? 'rounded-md bg-white/15 px-3 py-1.5 text-white'
@@ -16,6 +20,12 @@ export function ApplicantHeader({ activePath }: { activePath: '/profile' | '/pro
       brandSubtitle={PROFILE_COPY.header.brandSubtitle}
       nav={
         <>
+          <Link href="/jobs" className={linkClass('/jobs')}>
+            {PROFILE_COPY.header.jobsLink}
+          </Link>
+          <Link href="/applications" className={linkClass('/applications')}>
+            {PROFILE_COPY.header.applicationsLink}
+          </Link>
           <Link href="/profile" className={linkClass('/profile')}>
             {PROFILE_COPY.header.profileLink}
           </Link>

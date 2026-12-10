@@ -1,6 +1,10 @@
 # `@maritime/web`
 
-Next.js (App Router) web application for the applicant and recruiter portals (Phase 1 Auth & Accounts: `/`, `/register`, `/verify-otp`, `/login`).
+Next.js (App Router) web application for applicant and recruiter portals (Phases 1–5):
+
+- Auth & sessions: `/`, `/register`, `/verify-otp`, `/login`
+- Applicant workspace: `/profile`, `/profile/summary`, `/jobs`, `/jobs/[jobId]`, `/applications`
+- Recruiter workspace: `/company`, `/recruiter/jobs`, `/recruiter/jobs/[jobId]/applications`
 
 ## Environment Variables
 

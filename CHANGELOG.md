@@ -4,6 +4,12 @@ All notable changes to this project follow [Conventional Commits](https://www.co
 
 ## [Unreleased]
 
+### Phase 5 – Jobs and Applications
+
+- `feat(jobs)`: add `JobStatus`, `RecruiterApplicationStage`, `ApplicantApplicationStatus`, `Job` (with indexed `location` field per [ADR 0004](./docs/adr/0004-job-location-and-status-mapping.md)), `Application`, and `ApplicationStatusHistory` + migration `20261210160000_phase5_jobs_applications`.
+- `feat(jobs)`: add `JobsModule` (paginated verified-job search `/v1/jobs*` and `VerifiedCompanyGuard`-protected recruiter job CRUD + pause/close lifecycle `/v1/recruiter/jobs*`) and `ApplicationsModule` (one-tap apply, applicant tracker with viewed status & withdrawal, auto `NEW -> VIEWED` recruiter inspection, stage/notes/tags pipeline, and `ProfilesService` applied-jobs integration).
+- `feat(jobs)`: add Phase 5 validation DTOs & stage mapping helper in `@maritime/validation`, updated OpenAPI/@maritime/contracts, `apps/web` `/jobs`, `/jobs/[jobId]`, `/applications`, `/recruiter/jobs`, `/recruiter/jobs/[jobId]/applications`, and final Phase 0–5 documentation suite.
+
 ### Phase 4 – Companies and Verification
 
 - `feat(company)`: add `CompanyMember`, `CompanyMemberRole`, `CompanyRegistrationDoc`, `RecruiterInvite`, and extended `Company` verification columns + migration `20261210150000_phase4_companies_verification`.

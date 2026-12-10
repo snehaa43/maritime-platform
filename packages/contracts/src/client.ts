@@ -58,6 +58,47 @@ export type AdminVerificationCompany = components['schemas']['AdminVerificationC
 export type AdminVerificationQueueEnvelope =
   components['schemas']['AdminVerificationQueueEnvelopeDto'];
 
+export type JobItem = components['schemas']['JobItemDto'];
+export type JobListEnvelope = components['schemas']['JobListEnvelopeDto'];
+export type JobDetailEnvelope = components['schemas']['JobDetailEnvelopeDto'];
+export type CreateJobInput = components['schemas']['ApiCreateJobDto'];
+export type UpdateJobInput = components['schemas']['ApiUpdateJobDto'];
+export type ChangeJobStatusInput = components['schemas']['ApiChangeJobStatusDto'];
+
+export type ApplicantApplicationItem = components['schemas']['ApplicantApplicationItemDto'];
+export type ApplicantApplicationListEnvelope =
+  components['schemas']['ApplicantApplicationListEnvelopeDto'];
+export type ApplicantApplicationDetailEnvelope =
+  components['schemas']['ApplicantApplicationDetailEnvelopeDto'];
+export type CreateApplicationInput = components['schemas']['ApiCreateApplicationDto'];
+
+export type RecruiterApplicationItem = components['schemas']['RecruiterApplicationItemDto'];
+export type RecruiterApplicationListEnvelope =
+  components['schemas']['RecruiterApplicationListEnvelopeDto'];
+export type RecruiterApplicationDetailEnvelope =
+  components['schemas']['RecruiterApplicationDetailEnvelopeDto'];
+export type UpdateApplicationStageInput = components['schemas']['ApiUpdateApplicationStageDto'];
+
+export interface JobSearchFilters {
+  page?: number;
+  limit?: number;
+  rankId?: string;
+  vesselTypeId?: string;
+  minSalaryPaise?: number;
+  maxSalaryPaise?: number;
+  joinFrom?: string;
+  joinTo?: string;
+  maxDurationMonths?: number;
+  location?: string;
+  search?: string;
+}
+
+export interface RecruiterApplicationsFilters {
+  page?: number;
+  limit?: number;
+  stage?: string;
+}
+
 export interface AdminLoginVerifyOtpEnvelope {
   success: true;
   data: {
@@ -217,6 +258,28 @@ export interface ApiClient {
     companyId: string,
     input: VerifyCompanyDecisionInput,
   ): Promise<AdminCompanyDetailEnvelope>;
+  searchJobs(filters?: JobSearchFilters): Promise<JobListEnvelope>;
+  getPublicJobDetail(jobId: string): Promise<JobDetailEnvelope>;
+  createRecruiterJob(input: CreateJobInput): Promise<JobDetailEnvelope>;
+  listRecruiterJobs(filters?: { page?: number; limit?: number }): Promise<JobListEnvelope>;
+  getRecruiterJob(jobId: string): Promise<JobDetailEnvelope>;
+  updateRecruiterJob(jobId: string, input: UpdateJobInput): Promise<JobDetailEnvelope>;
+  changeRecruiterJobStatus(jobId: string, input: ChangeJobStatusInput): Promise<JobDetailEnvelope>;
+  applyToJob(
+    jobId: string,
+    input: CreateApplicationInput,
+  ): Promise<ApplicantApplicationDetailEnvelope>;
+  listMyApplications(): Promise<ApplicantApplicationListEnvelope>;
+  withdrawMyApplication(applicationId: string): Promise<ApplicantApplicationDetailEnvelope>;
+  listCompanyJobApplications(
+    jobId: string,
+    filters?: RecruiterApplicationsFilters,
+  ): Promise<RecruiterApplicationListEnvelope>;
+  getCompanyApplicationDetail(applicationId: string): Promise<RecruiterApplicationDetailEnvelope>;
+  updateCompanyApplicationStage(
+    applicationId: string,
+    input: UpdateApplicationStageInput,
+  ): Promise<RecruiterApplicationDetailEnvelope>;
 }
 
 function buildQueryString(params?: Record<string, string | number | undefined>): string {
@@ -469,6 +532,81 @@ export function createApiClient(options: CreateApiClientOptions): ApiClient {
       return requestJson<AdminCompanyDetailEnvelope>(
         'POST',
         `/v1/admin/verification/companies/${encodeURIComponent(companyId)}/decision`,
+        input,
+      );
+    },
+    searchJobs(filters) {
+      const qs = buildQueryString(
+        filters as Record<string, string | number | undefined> | undefined,
+      );
+      return requestJson<JobListEnvelope>('GET', `/v1/jobs${qs}`);
+    },
+    getPublicJobDetail(jobId) {
+      return requestJson<JobDetailEnvelope>('GET', `/v1/jobs/${encodeURIComponent(jobId)}`);
+    },
+    createRecruiterJob(input) {
+      return requestJson<JobDetailEnvelope>('POST', '/v1/recruiter/jobs', input);
+    },
+    listRecruiterJobs(filters) {
+      const qs = buildQueryString(filters);
+      return requestJson<JobListEnvelope>('GET', `/v1/recruiter/jobs${qs}`);
+    },
+    getRecruiterJob(jobId) {
+      return requestJson<JobDetailEnvelope>(
+        'GET',
+        `/v1/recruiter/jobs/${encodeURIComponent(jobId)}`,
+      );
+    },
+    updateRecruiterJob(jobId, input) {
+      return requestJson<JobDetailEnvelope>(
+        'PATCH',
+        `/v1/recruiter/jobs/${encodeURIComponent(jobId)}`,
+        input,
+      );
+    },
+    changeRecruiterJobStatus(jobId, input) {
+      return requestJson<JobDetailEnvelope>(
+        'PATCH',
+        `/v1/recruiter/jobs/${encodeURIComponent(jobId)}/status`,
+        input,
+      );
+    },
+    applyToJob(jobId, input) {
+      return requestJson<ApplicantApplicationDetailEnvelope>(
+        'POST',
+        `/v1/jobs/${encodeURIComponent(jobId)}/apply`,
+        input,
+      );
+    },
+    listMyApplications() {
+      return requestJson<ApplicantApplicationListEnvelope>('GET', '/v1/applicants/me/applications');
+    },
+    withdrawMyApplication(applicationId) {
+      return requestJson<ApplicantApplicationDetailEnvelope>(
+        'POST',
+        `/v1/applicants/me/applications/${encodeURIComponent(applicationId)}/withdraw`,
+        {},
+      );
+    },
+    listCompanyJobApplications(jobId, filters) {
+      const qs = buildQueryString(
+        filters as Record<string, string | number | undefined> | undefined,
+      );
+      return requestJson<RecruiterApplicationListEnvelope>(
+        'GET',
+        `/v1/recruiter/jobs/${encodeURIComponent(jobId)}/applications${qs}`,
+      );
+    },
+    getCompanyApplicationDetail(applicationId) {
+      return requestJson<RecruiterApplicationDetailEnvelope>(
+        'GET',
+        `/v1/recruiter/applications/${encodeURIComponent(applicationId)}`,
+      );
+    },
+    updateCompanyApplicationStage(applicationId, input) {
+      return requestJson<RecruiterApplicationDetailEnvelope>(
+        'PATCH',
+        `/v1/recruiter/applications/${encodeURIComponent(applicationId)}/stage`,
         input,
       );
     },

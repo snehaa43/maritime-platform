@@ -1,5 +1,7 @@
 # `@maritime/ui`
 
-Shared UI foundation for `apps/web` and `apps/admin`.
+Shared UI primitive library for `apps/web` and `apps/admin`, built with `react-aria-components`, `tailwindcss-react-aria-components`, and shared design tokens (`tokens.css`):
 
-> **Phase 0 Status (Non-UI Foundation):** Awaiting supplied design files, tokens, and assets before initializing BoardUI (MIT free-tier) components and shared design tokens.
+- `AlertBanner`, `Badge`, `Button`, `Card`
+- `CheckboxField`, `SelectField`, `TextAreaField`, `TextField`
+- `SegmentedTabs`, `PortalHeader`, `MaritimeAuthShell`

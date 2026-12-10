@@ -461,6 +461,24 @@ export class ProfilesService {
       });
     }
 
+    const applications = this.prismaService.db.application
+      ? await this.prismaService.db.application.findMany({
+          where: { applicantUserId: userId },
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+          select: {
+            id: true,
+            applicantStatus: true,
+            createdAt: true,
+            job: {
+              select: {
+                title: true,
+                company: { select: { legalName: true } },
+              },
+            },
+          },
+        })
+      : [];
+
     const locationParts = [profile.city, profile.stateOrRegion, profile.country].filter(
       (part): part is string => Boolean(part && part.trim().length > 0),
     );
@@ -500,8 +518,13 @@ export class ProfilesService {
         fromDate: ss.fromDate,
         toDate: ss.toDate,
       })),
-      // Populated automatically in Phase 5 once jobs & applications exist
-      whereTheyApplied: [],
+      whereTheyApplied: applications.map((app) => ({
+        applicationId: app.id,
+        jobTitle: app.job.title,
+        companyName: app.job.company.legalName,
+        status: app.applicantStatus,
+        appliedAt: app.createdAt.toISOString(),
+      })),
     };
   }
 

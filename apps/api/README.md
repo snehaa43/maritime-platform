@@ -1,8 +1,10 @@
 # `@maritime/api`
 
-Modular NestJS REST API for the Maritime Recruitment Platform.
+Modular NestJS REST API for the Maritime Recruitment Platform (Phases 0–5).
 
-## Phase 0 & Phase 1 Endpoints
+See [docs/api.md](../../docs/api.md) for the complete OpenAPI-generated endpoint index across all modules (`Health`, `Auth`, `Admin Auth`, `Admin Accounts`, `Admin Portal`, `Lookups`, `Applicant Profile`, `Companies`, `Storage`, `Jobs`, `Recruiter Jobs`, `Applicant Applications`, `Recruiter Pipeline`).
+
+## Core Endpoint Groups
 
 ### Health
 

@@ -274,16 +274,36 @@ export function LoginAndSessionPanel() {
             >
               {AUTH_COPY.account.viewSummaryLink}
             </Link>
+            <Link
+              href="/jobs"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#CBD5E1] bg-slate-50 px-3 text-xs font-semibold text-[#0F172A] hover:bg-slate-100"
+            >
+              {AUTH_COPY.account.browseJobsLink}
+            </Link>
+            <Link
+              href="/applications"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#CBD5E1] bg-slate-50 px-3 text-xs font-semibold text-[#0F172A] hover:bg-slate-100"
+            >
+              {AUTH_COPY.account.myApplicationsLink}
+            </Link>
           </div>
         ) : null}
 
         {currentUser.role === 'RECRUITER' || currentUser.role === 'COMPANY_ADMIN' ? (
-          <Link
-            href="/company"
-            className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#0B2545] px-3 text-xs font-semibold text-white hover:bg-[#133B6A]"
-          >
-            {AUTH_COPY.account.manageCompanyLink}
-          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              href="/company"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-[#0B2545] px-3 text-xs font-semibold text-white hover:bg-[#133B6A]"
+            >
+              {AUTH_COPY.account.manageCompanyLink}
+            </Link>
+            <Link
+              href="/recruiter/jobs"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#CBD5E1] bg-slate-50 px-3 text-xs font-semibold text-[#0F172A] hover:bg-slate-100"
+            >
+              {AUTH_COPY.account.recruiterJobsLink}
+            </Link>
+          </div>
         ) : null}
 
         {missingChannel ? (
