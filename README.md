@@ -1,6 +1,6 @@
 # Maritime Recruitment Platform
 
-Monorepo foundation for the Maritime Recruitment Platform (Phase 0).
+Monorepo for the Maritime Recruitment Platform (Phase 0 Foundation + Phase 1 Auth and Accounts).
 
 ## Repository Structure
 
@@ -39,6 +39,8 @@ pnpm bootstrap
 ```bash
 pnpm db:migrate:deploy && pnpm db:seed
 ```
+
+To also seed non-production dummy accounts and enable local OTP testing (`123456`) without Resend or Message Central credentials, see the [Local Development Dummy Auth Runbook](./docs/runbooks/dev-dummy-auth.md).
 
 4. Start all apps in development:
 

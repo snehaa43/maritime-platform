@@ -14,6 +14,10 @@ Phase 0 operational procedures for local setup, database migrations, and CI chec
    pnpm dev
    ```
 
+## Runbooks
+
+- [Local Development Dummy Auth & Seeded Accounts](./dev-dummy-auth.md) — Seeded non-production accounts, `DEV_AUTH_DUMMY_MODE` OTP fallback (`123456`), web quick-fill controls, and switching to Resend / Message Central.
+
 ## CI Failure Troubleshooting
 
 - **OpenAPI drift check fails:** Run `pnpm contracts:generate` locally and commit updated `apps/api/openapi.json` and `packages/contracts/src/generated/openapi.ts`.

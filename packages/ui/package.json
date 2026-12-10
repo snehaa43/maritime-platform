@@ -2,7 +2,7 @@
   "name": "@maritime/ui",
   "version": "0.1.0",
   "private": true,
-  "description": "Shared UI foundation (awaiting supplied design files and BoardUI MIT initialization)",
+  "description": "Shared UI design tokens and BoardUI (MIT) React Aria components",
   "license": "UNLICENSED",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -10,7 +10,8 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./styles.css": "./src/styles/tokens.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -19,17 +20,24 @@
     "test": "jest",
     "clean": "rm -rf dist coverage"
   },
+  "dependencies": {
+    "react-aria-components": "^1.10.0",
+    "tailwind-merge": "^3.3.0"
+  },
   "devDependencies": {
     "@maritime/config": "workspace:*",
     "@types/jest": "^29.5.14",
     "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
     "eslint": "^9.39.0",
     "jest": "^29.7.0",
     "react": "^19.1.0",
+    "react-dom": "^19.1.0",
     "ts-jest": "^29.2.5",
     "typescript": "^5.8.3"
   },
   "peerDependencies": {
-    "react": "^19.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

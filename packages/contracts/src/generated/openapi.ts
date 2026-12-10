@@ -44,6 +44,431 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/auth/csrf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Issue a double-submit CSRF cookie and token for web clients */
+        get: operations["AuthController_issueCsrfToken_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/register/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start public registration by sending email or phone OTP */
+        post: operations["AuthController_startRegistration_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/register/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify registration OTP, create account, and issue session */
+        post: operations["AuthController_verifyRegistration_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/login/otp/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start public sign-in by sending email or phone OTP */
+        post: operations["AuthController_startLoginOtp_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/login/otp/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify public sign-in OTP and issue session */
+        post: operations["AuthController_verifyLoginOtp_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/login/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign in with identifier and optional password (for users who set one) */
+        post: operations["AuthController_loginWithPassword_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotate refresh token and issue a fresh access + refresh pair */
+        post: operations["AuthController_refreshSession_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign out current device or a specified device session */
+        post: operations["AuthController_logout_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/logout-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign out across all active devices */
+        post: operations["AuthController_logoutAll_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get authenticated account identity and active sessions */
+        get: operations["AuthController_getMe_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/link/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send OTP to link a second email or phone identifier */
+        post: operations["AuthController_startLinkIdentifier_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/link/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify OTP and link second email or phone to current account */
+        post: operations["AuthController_verifyLinkIdentifier_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Set or update optional account password */
+        post: operations["AuthController_setPassword_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/auth/login/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin login step 1: verify email + password and dispatch email OTP */
+        post: operations["AdminAuthController_startLogin_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/auth/login/verify-otp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin login step 2: verify email OTP and begin/check TOTP MFA */
+        post: operations["AdminAuthController_verifyLoginOtp_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/auth/login/verify-mfa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin login step 3: verify TOTP or recovery code and issue admin session */
+        post: operations["AdminAuthController_verifyMfa_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotate admin refresh token */
+        post: operations["AdminAuthController_refresh_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign out current admin session */
+        post: operations["AdminAuthController_logout_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get authenticated admin identity */
+        get: operations["AdminAuthController_getAdminMe_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/accounts/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create and email an admin invitation (Super Admin only) */
+        post: operations["AdminAccountsController_createInvite_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/accounts/invites/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept an admin invitation token and set password */
+        post: operations["AdminAccountsController_acceptInvite_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/accounts/{userId}/mfa/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reset TOTP MFA for another admin (Super Admin only) */
+        post: operations["AdminAccountsController_resetAdminMfa_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/accounts/{userId}/suspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suspend an account and force-revoke all active sessions */
+        post: operations["AdminAccountsController_suspendUser_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/accounts/{userId}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reactivate a suspended user account */
+        post: operations["AdminAccountsController_reactivateUser_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/accounts/{userId}/force-signout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Force sign-out across all sessions for a user */
+        post: operations["AdminAccountsController_forceSignOut_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -77,6 +502,235 @@ export interface components {
             success: boolean;
             data: components["schemas"]["HealthStatusDto"];
             meta: components["schemas"]["ResponseMetaDto"];
+        };
+        CsrfTokenDto: {
+            csrfToken: string;
+        };
+        CsrfEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["CsrfTokenDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiStartRegistrationOtpDto: {
+            /**
+             * @example EMAIL
+             * @enum {string}
+             */
+            channel: "EMAIL" | "PHONE";
+            /** @example seafarer@example.com */
+            email?: string;
+            /** @example +919876543210 */
+            phone?: string;
+            /**
+             * @example APPLICANT
+             * @enum {string}
+             */
+            role: "APPLICANT" | "RECRUITER";
+            /** @example Sea@123 */
+            password?: string;
+            /** @example true */
+            acceptTerms: boolean;
+            /** @example true */
+            acceptRecruiterVisibility: boolean;
+            /** @example 2026-12-v1 */
+            consentVersion?: string;
+        };
+        OtpIssuedDto: {
+            otpId: string;
+            /** @enum {string} */
+            channel: "EMAIL" | "PHONE";
+            /** @example se***@example.com */
+            maskedTarget: string;
+            expiresAt: string;
+            /** @example 60 */
+            resendCooldownSeconds: number;
+        };
+        OtpIssuedEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["OtpIssuedDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiVerifyRegistrationOtpDto: {
+            /**
+             * @example EMAIL
+             * @enum {string}
+             */
+            channel: "EMAIL" | "PHONE";
+            /** @example seafarer@example.com */
+            email?: string;
+            /** @example +919876543210 */
+            phone?: string;
+            /** @example 123456 */
+            code: string;
+        };
+        AuthUserDto: {
+            id: string;
+            /** @enum {string} */
+            role: "APPLICANT" | "RECRUITER" | "COMPANY_ADMIN" | "SUPER_ADMIN" | "VERIFICATION_OFFICER" | "SUPPORT_AGENT" | "FINANCE";
+            email: string | null;
+            phone: string | null;
+            emailVerifiedAt: string | null;
+            phoneVerifiedAt: string | null;
+            hasPassword: boolean;
+            /** @enum {string} */
+            status: "ACTIVE" | "SUSPENDED";
+        };
+        AuthTokensDto: {
+            sessionId: string;
+            accessToken: string;
+            refreshToken: string;
+            expiresAt: string;
+        };
+        AuthSessionPayloadDto: {
+            user: components["schemas"]["AuthUserDto"];
+            tokens: components["schemas"]["AuthTokensDto"];
+        };
+        AuthSessionEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["AuthSessionPayloadDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiStartLoginOtpDto: {
+            /**
+             * @example EMAIL
+             * @enum {string}
+             */
+            channel: "EMAIL" | "PHONE";
+            /** @example seafarer@example.com */
+            email?: string;
+            /** @example +919876543210 */
+            phone?: string;
+        };
+        ApiVerifyLoginOtpDto: {
+            /**
+             * @example EMAIL
+             * @enum {string}
+             */
+            channel: "EMAIL" | "PHONE";
+            /** @example seafarer@example.com */
+            email?: string;
+            /** @example +919876543210 */
+            phone?: string;
+            /** @example 123456 */
+            code: string;
+        };
+        ApiLoginWithPasswordDto: {
+            /**
+             * @example EMAIL
+             * @enum {string}
+             */
+            channel: "EMAIL" | "PHONE";
+            /** @example seafarer@example.com */
+            email?: string;
+            /** @example +919876543210 */
+            phone?: string;
+            /** @example Sea@123 */
+            password: string;
+        };
+        ApiRefreshSessionDto: {
+            refreshToken?: string;
+        };
+        ApiLogoutDeviceDto: {
+            sessionId?: string;
+        };
+        LogoutResultDto: {
+            /** @example true */
+            loggedOut: boolean;
+            revokedCount?: number;
+        };
+        LogoutEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["LogoutResultDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ActiveSessionDto: {
+            id: string;
+            deviceId: string;
+            deviceName: string | null;
+            ipAddress: string | null;
+            isAdminSession: boolean;
+            lastActivityAt: string;
+            expiresAt: string;
+            createdAt: string;
+        };
+        MePayloadDto: {
+            user: components["schemas"]["AuthUserDto"];
+            sessions: components["schemas"]["ActiveSessionDto"][];
+        };
+        MeEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["MePayloadDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiStartLinkIdentifierDto: {
+            /**
+             * @example PHONE
+             * @enum {string}
+             */
+            channel: "EMAIL" | "PHONE";
+            /** @example seafarer@example.com */
+            email?: string;
+            /** @example +919876543210 */
+            phone?: string;
+        };
+        ApiVerifyLinkIdentifierDto: {
+            /**
+             * @example PHONE
+             * @enum {string}
+             */
+            channel: "EMAIL" | "PHONE";
+            /** @example seafarer@example.com */
+            email?: string;
+            /** @example +919876543210 */
+            phone?: string;
+            /** @example 123456 */
+            code: string;
+        };
+        ApiSetPasswordDto: {
+            /** @example Sea@123 */
+            password: string;
+        };
+        ApiAdminLoginStartDto: {
+            /** @example admin@maritime.example */
+            email: string;
+            /** @example Admin@123 */
+            password: string;
+        };
+        ApiAdminLoginVerifyOtpDto: {
+            /** @example admin@maritime.example */
+            email: string;
+            /** @example 123456 */
+            code: string;
+        };
+        ApiAdminTotpVerifyDto: {
+            challengeToken: string;
+            /** @example 123456 */
+            totpCode?: string;
+            /** @example ABCD-1234 */
+            recoveryCode?: string;
+        };
+        ApiCreateAdminInviteDto: {
+            /** @example verifier@maritime.example */
+            email: string;
+            /**
+             * @example VERIFICATION_OFFICER
+             * @enum {string}
+             */
+            role: "SUPER_ADMIN" | "VERIFICATION_OFFICER" | "SUPPORT_AGENT" | "FINANCE";
+        };
+        ApiAcceptAdminInviteDto: {
+            token: string;
+            /** @example Admin@123 */
+            password: string;
+        };
+        ApiReasonBodyDto: {
+            /** @example Security policy violation */
+            reason: string;
         };
     };
     responses: never;
@@ -134,6 +788,541 @@ export interface operations {
             };
             /** @description Database connectivity check failed. */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_issueCsrfToken_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsrfEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_startRegistration_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiStartRegistrationOtpDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OtpIssuedEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_verifyRegistration_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiVerifyRegistrationOtpDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthSessionEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_startLoginOtp_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiStartLoginOtpDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OtpIssuedEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_verifyLoginOtp_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiVerifyLoginOtpDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthSessionEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_loginWithPassword_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiLoginWithPasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthSessionEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_refreshSession_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiRefreshSessionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthSessionEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_logout_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiLogoutDeviceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogoutEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_logoutAll_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogoutEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_getMe_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_startLinkIdentifier_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiStartLinkIdentifierDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OtpIssuedEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AuthController_verifyLinkIdentifier_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiVerifyLinkIdentifierDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_setPassword_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiSetPasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthController_startLogin_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiAdminLoginStartDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthController_verifyLoginOtp_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiAdminLoginVerifyOtpDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthController_verifyMfa_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiAdminTotpVerifyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthController_refresh_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiRefreshSessionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthController_logout_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAuthController_getAdminMe_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAccountsController_createInvite_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiCreateAdminInviteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAccountsController_acceptInvite_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiAcceptAdminInviteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAccountsController_resetAdminMfa_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiReasonBodyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAccountsController_suspendUser_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiReasonBodyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAccountsController_reactivateUser_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiReasonBodyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminAccountsController_forceSignOut_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiReasonBodyDto"];
+            };
+        };
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

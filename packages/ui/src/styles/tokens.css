@@ -1,0 +1,33 @@
+:root {
+  --mp-navy-950: #071a33;
+  --mp-navy-900: #0b2545;
+  --mp-navy-800: #133b6a;
+  --mp-amber-500: #e28e28;
+  --mp-amber-400: #f4a63b;
+  --mp-emerald-400: #34d399;
+  --mp-surface-card: #ffffff;
+  --mp-surface-subtle: #f1f5f9;
+  --mp-ink-primary: #0f172a;
+  --mp-ink-secondary: #475569;
+  --mp-ink-muted: #64748b;
+  --mp-border-default: #cbd5e1;
+  --mp-border-focus: #0b2545;
+  --mp-danger: #dc2626;
+  --mp-danger-bg: #fef2f2;
+  --mp-success: #047857;
+  --mp-success-bg: #ecfdf5;
+  --mp-radius-md: 8px;
+  --mp-radius-lg: 12px;
+  --mp-radius-pill: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

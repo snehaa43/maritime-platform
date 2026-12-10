@@ -15,3 +15,5 @@ pnpm --filter @maritime/db migrate
 pnpm --filter @maritime/db migrate:deploy
 pnpm --filter @maritime/db seed
 ```
+
+To also seed the non-production demo seafarer and recruiter accounts, set `NODE_ENV=development` and `SEED_DEMO_USERS=true` in `packages/db/.env` before running `pnpm db:seed`. See [docs/runbooks/dev-dummy-auth.md](../../docs/runbooks/dev-dummy-auth.md) for the dummy account credentials and production safeguards.

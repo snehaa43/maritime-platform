@@ -1,8 +1,12 @@
 # `@maritime/web`
 
-Next.js (App Router) web application foundation for the applicant and recruiter portals.
+Next.js (App Router) web application for the applicant and recruiter portals (Phase 1 Auth & Accounts: `/`, `/register`, `/verify-otp`, `/login`).
 
-> **Phase 0 Status:** Structural non-UI foundation only. Visual design and BoardUI (MIT) components will be implemented after design files and assets are supplied.
+## Environment Variables
+
+See [apps/web/.env.example](./.env.example).
+
+Set `NEXT_PUBLIC_DEMO_AUTH_ENABLED=true` in local `apps/web/.env` to display one-click dummy signup/login fill helpers alongside the seeded accounts documented in [docs/runbooks/dev-dummy-auth.md](../../docs/runbooks/dev-dummy-auth.md).
 
 ## Scripts
 

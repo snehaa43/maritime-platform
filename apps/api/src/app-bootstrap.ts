@@ -1,4 +1,7 @@
 import { type INestApplication, ValidationPipe, VersioningType } from '@nestjs/common';
+import cookieParser from 'cookie-parser';
+import { AdminAuthModule } from './admin-auth/admin-auth.module';
+import { AuthModule } from './auth/auth.module';
 import { GlobalHttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor';
 import { HealthModule } from './health/health.module';
@@ -7,9 +10,11 @@ import { HealthModule } from './health/health.module';
  * Feature modules included in the API surface.
  * Shared between AppModule and offline OpenAPI export so contracts cannot drift.
  */
-export const API_FEATURE_MODULES = [HealthModule] as const;
+export const API_FEATURE_MODULES = [HealthModule, AuthModule, AdminAuthModule] as const;
 
 export function configureAppPipeline(app: INestApplication): void {
+  app.use(cookieParser());
+
   app.enableVersioning({
     type: VersioningType.URI,
     defaultVersion: '1',

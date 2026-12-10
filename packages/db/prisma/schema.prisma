@@ -1,5 +1,5 @@
-// Phase 0 Foundation Schema
-// Business models (User, AuthOtp, ApplicantProfile, Company, Job, etc.) belong to Phase 1+.
+// Phase 0 + Phase 1 (Auth & Accounts) Schema
+// Business models from Phase 2+ (ApplicantProfile, Company, Job, Application, etc.) are intentionally excluded.
 
 generator client {
   provider     = "prisma-client"
@@ -11,8 +11,48 @@ datasource db {
   provider = "postgresql"
 }
 
-/// Minimal Phase 0 infrastructure table used to verify Prisma migrations, seeding,
-/// and Neon PostgreSQL connectivity without introducing premature business entities.
+enum UserRole {
+  APPLICANT
+  RECRUITER
+  COMPANY_ADMIN
+  SUPER_ADMIN
+  VERIFICATION_OFFICER
+  SUPPORT_AGENT
+  FINANCE
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum OtpChannel {
+  EMAIL
+  PHONE
+}
+
+enum OtpPurpose {
+  REGISTER
+  LOGIN
+  LINK_IDENTIFIER
+  ADMIN_LOGIN
+}
+
+enum OtpStatus {
+  PENDING
+  CONSUMED
+  SUPERSEDED
+  EXHAUSTED
+  EXPIRED
+}
+
+enum ConsentType {
+  TERMS_AND_PRIVACY
+  RECRUITER_CONTACT_VISIBILITY
+}
+
+/// Phase 0 infrastructure table used to verify Prisma migrations, seeding,
+/// and Neon PostgreSQL connectivity.
 model SystemMetadata {
   key       String   @id
   value     String
@@ -20,4 +60,178 @@ model SystemMetadata {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("system_metadata")
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  name        UserRole         @unique
+  description String
+  isAdminRole Boolean          @default(false) @map("is_admin_role")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+  permissions RolePermission[]
+  users       User[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  action      String
+  resource    String
+  description String
+  createdAt   DateTime         @default(now()) @map("created_at")
+  roles       RolePermission[]
+
+  @@unique([action, resource])
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String     @map("role_id")
+  permissionId String     @map("permission_id")
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model User {
+  id                  String                 @id @default(cuid())
+  role                UserRole
+  roleRef             Role                   @relation(fields: [role], references: [name])
+  email               String?                @unique
+  phone               String?                @unique
+  emailVerifiedAt     DateTime?              @map("email_verified_at")
+  phoneVerifiedAt     DateTime?              @map("phone_verified_at")
+  passwordHash        String?                @map("password_hash")
+  status              UserStatus             @default(ACTIVE)
+  suspendedAt         DateTime?              @map("suspended_at")
+  suspensionReason    String?                @map("suspension_reason")
+  totpSecretEncrypted String?                @map("totp_secret_encrypted")
+  totpEnabledAt       DateTime?              @map("totp_enabled_at")
+  createdAt           DateTime               @default(now()) @map("created_at")
+  updatedAt           DateTime               @updatedAt @map("updated_at")
+  otps                AuthOtp[]
+  sessions            Session[]
+  consents            ConsentRecord[]
+  recoveryCodes       AdminMfaRecoveryCode[]
+  sentAdminInvites    AdminInvite[]          @relation("AdminInvitedBy")
+  auditLogs           AuditLog[]             @relation("AuditActor")
+
+  @@index([status])
+  @@index([role])
+  @@map("users")
+}
+
+model AuthOtp {
+  id                     String     @id @default(cuid())
+  userId                 String?    @map("user_id")
+  user                   User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  channel                OtpChannel
+  purpose                OtpPurpose
+  target                 String
+  codeHmac               String?    @map("code_hmac")
+  providerVerificationId String?    @map("provider_verification_id")
+  status                 OtpStatus  @default(PENDING)
+  attemptCount           Int        @default(0) @map("attempt_count")
+  maxAttempts            Int        @default(5) @map("max_attempts")
+  expiresAt              DateTime   @map("expires_at")
+  consumedAt             DateTime?  @map("consumed_at")
+  ipAddress              String?    @map("ip_address")
+  deviceId               String?    @map("device_id")
+  createdAt              DateTime   @default(now()) @map("created_at")
+  updatedAt              DateTime   @updatedAt @map("updated_at")
+
+  @@index([target, channel, purpose, status])
+  @@index([expiresAt])
+  @@map("auth_otps")
+}
+
+model Session {
+  id               String    @id @default(cuid())
+  userId           String    @map("user_id")
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId         String    @map("family_id")
+  refreshTokenHash String    @unique @map("refresh_token_hash")
+  deviceId         String    @map("device_id")
+  deviceName       String?   @map("device_name")
+  ipAddress        String?   @map("ip_address")
+  userAgent        String?   @map("user_agent")
+  isAdminSession   Boolean   @default(false) @map("is_admin_session")
+  lastActivityAt   DateTime  @default(now()) @map("last_activity_at")
+  expiresAt        DateTime  @map("expires_at")
+  rotatedAt        DateTime? @map("rotated_at")
+  revokedAt        DateTime? @map("revoked_at")
+  revokedReason    String?   @map("revoked_reason")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+  @@index([userId, deviceId])
+  @@map("sessions")
+}
+
+model AdminInvite {
+  id              String    @id @default(cuid())
+  email           String
+  role            UserRole
+  tokenHash       String    @unique @map("token_hash")
+  invitedByUserId String    @map("invited_by_user_id")
+  invitedBy       User      @relation("AdminInvitedBy", fields: [invitedByUserId], references: [id], onDelete: Restrict)
+  expiresAt       DateTime  @map("expires_at")
+  acceptedAt      DateTime? @map("accepted_at")
+  revokedAt       DateTime? @map("revoked_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  @@index([email, acceptedAt])
+  @@map("admin_invites")
+}
+
+model AdminMfaRecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String    @map("code_hash")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@index([userId, usedAt])
+  @@map("admin_mfa_recovery_codes")
+}
+
+model ConsentRecord {
+  id          String      @id @default(cuid())
+  userId      String      @map("user_id")
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consentType ConsentType @map("consent_type")
+  version     String
+  acceptedAt  DateTime    @default(now()) @map("accepted_at")
+  ipAddress   String?     @map("ip_address")
+  userAgent   String?     @map("user_agent")
+
+  @@index([userId, consentType])
+  @@map("consent_records")
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  actorUserId String?   @map("actor_user_id")
+  actor       User?     @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  actorRole   UserRole? @map("actor_role")
+  action      String
+  resource    String
+  targetId    String?   @map("target_id")
+  beforeData  Json?     @map("before_data")
+  afterData   Json?     @map("after_data")
+  ipAddress   String?   @map("ip_address")
+  userAgent   String?   @map("user_agent")
+  requestId   String?   @map("request_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([actorUserId, createdAt])
+  @@index([resource, targetId])
+  @@index([action, createdAt])
+  @@map("audit_logs")
 }

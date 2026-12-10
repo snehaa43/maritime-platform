@@ -5,10 +5,12 @@ import {
   ApiServiceUnavailableResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import { Public } from '../auth/decorators/public.decorator';
 import { HealthEnvelopeDto, type HealthStatusDto } from './dto/health-response.dto';
 import { HealthService } from './health.service';
 
 @ApiTags('Health')
+@Public()
 @Controller({
   path: 'health',
   version: [VERSION_NEUTRAL, '1'],

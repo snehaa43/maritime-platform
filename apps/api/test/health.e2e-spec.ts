@@ -3,7 +3,8 @@ import { Test } from '@nestjs/testing';
 import { type NextFunction, type Response } from 'express';
 import request from 'supertest';
 import { type App } from 'supertest/types';
-import { API_FEATURE_MODULES, configureAppPipeline } from '../src/app-bootstrap';
+import { configureAppPipeline } from '../src/app-bootstrap';
+import { HealthModule } from '../src/health/health.module';
 import {
   RequestIdMiddleware,
   type RequestWithId,
@@ -19,7 +20,7 @@ describe('HealthController (e2e)', () => {
     checkHealthMock = jest.fn<Promise<boolean>, []>().mockResolvedValue(true);
 
     const moduleRef = await Test.createTestingModule({
-      imports: [PrismaModule, ...API_FEATURE_MODULES],
+      imports: [PrismaModule, HealthModule],
     })
       .overrideProvider(PrismaService)
       .useValue({

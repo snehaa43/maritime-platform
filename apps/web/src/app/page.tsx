@@ -1,5 +1,7 @@
 import { createApiClient } from '@maritime/contracts';
-import { UI_PACKAGE_METADATA } from '@maritime/ui';
+import { MaritimeAuthShell } from '@maritime/ui';
+import { LandingCard } from '../components/auth/landing-card';
+import { AUTH_COPY } from '../copy/auth';
 import { getWebEnv } from '../lib/env';
 
 export const dynamic = 'force-dynamic';
@@ -17,19 +19,14 @@ export default async function HomePage() {
   }
 
   return (
-    <main>
-      <h1>{env.NEXT_PUBLIC_APP_NAME}</h1>
-      <p>Phase 0 non-UI foundation scaffold. Awaiting design files and assets.</p>
-      <dl>
-        <dt>Portal</dt>
-        <dd>Applicant &amp; Recruiter Web</dd>
-        <dt>API Health</dt>
-        <dd>{apiHealth}</dd>
-        <dt>UI Package</dt>
-        <dd>
-          {UI_PACKAGE_METADATA.packageName} ({UI_PACKAGE_METADATA.designStatus})
-        </dd>
-      </dl>
-    </main>
+    <MaritimeAuthShell
+      badgeText={AUTH_COPY.hero.badge}
+      headlinePrimary={AUTH_COPY.hero.headlinePrimary}
+      headlineAccent={AUTH_COPY.hero.headlineAccent}
+      subtitle={AUTH_COPY.hero.subtitle}
+      stats={AUTH_COPY.hero.stats}
+    >
+      <LandingCard apiHealthLabel={apiHealth} />
+    </MaritimeAuthShell>
   );
 }

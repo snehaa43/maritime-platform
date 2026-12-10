@@ -4,9 +4,13 @@ import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swag
 export function createOpenApiDocument(app: INestApplication): OpenAPIObject {
   const config = new DocumentBuilder()
     .setTitle('Maritime Recruitment Platform API')
-    .setDescription('Modular REST API for Maritime Recruitment Platform (Phase 0 Foundation)')
-    .setVersion('0.1.0')
+    .setDescription('Modular REST API for Maritime Recruitment Platform (Phase 1 Auth & Accounts)')
+    .setVersion('0.2.0')
+    .addBearerAuth()
     .addTag('Health', 'Service and database health probes')
+    .addTag('Auth', 'Public registration, OTP, password, session, and account linking')
+    .addTag('Admin Auth', 'Isolated admin authentication with email OTP, password, and TOTP MFA')
+    .addTag('Admin Accounts', 'Admin invites, MFA reset, and account suspension controls')
     .build();
 
   return SwaggerModule.createDocument(app, config);

@@ -1,5 +1,7 @@
 import 'reflect-metadata';
 
+export * from './auth-dtos';
+export * from './auth-validators';
 export * from './common-dtos';
 export * from './env-schemas';
 export * from './env-validator';
