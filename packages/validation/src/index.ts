@@ -5,3 +5,4 @@ export * from './auth-validators';
 export * from './common-dtos';
 export * from './env-schemas';
 export * from './env-validator';
+export * from './profile-dtos';

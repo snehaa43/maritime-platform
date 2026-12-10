@@ -1,12 +1,11 @@
 # Implementation Status
 
 > **Last Audited:** 2026-12-10
-> **Baseline Scope:** Phase 0 (Foundation) & Phase 1 (Auth and accounts) — pre-Phase 2 baseline audit before Phases 2–5 prototype work.
-> **Working Tree Note:** Phase 0 is committed on `main`. Phase 1 implementation and local dev dummy-auth additions are currently uncommitted in the working tree awaiting git commit decision before Phase 2 branching.
+> **Current Scope:** Phases 0–2 implemented; continuing sequentially through Phases 3–5.
 
 ---
 
-## A. Implemented (Baseline: Phases 0 and 1)
+## A. Implemented
 
 ### Phase 0 – Foundation
 
@@ -33,9 +32,19 @@
 | §16         | Shared `@maritime/ui` tokens & auth components + `apps/web` Phase 1 auth screens (`/`, `/register`, `/verify-otp`, `/login`)                                                                                    | Implemented | [packages/ui/src](../packages/ui/src), [apps/web/src/app](../apps/web/src/app), [apps/web/src/copy/auth.ts](../apps/web/src/copy/auth.ts)                                                                                                                                                                              | `packages/ui` Jest (1/1), `apps/web` Jest (4 suites, 6 tests passed), `next build` passed, inspected in Chrome                         |
 | Local Dev   | Idempotent non-production dummy accounts & `DEV_AUTH_DUMMY_MODE` local OTP fallback                                                                                                                             | Implemented | [packages/db/src/seed-demo.ts](../packages/db/src/seed-demo.ts), [docs/runbooks/dev-dummy-auth.md](./runbooks/dev-dummy-auth.md)                                                                                                                                                                                       | `pnpm db:seed` seeded 3 demo accounts; `apps/web` `demo-auth.spec.ts` passed                                                           |
 
+### Phase 2 – Applicant Profile
+
+| PRD Ref        | Feature                                                                                                    | Status                                                               | Location                                                                                                                                                                                                                 | Verification Evidence                                                                                                                        |
+| -------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| §5, §14        | DB-backed lookup tables (`Department`, `Rank`, `VesselType`) + idempotent taxonomy seed                    | Partial (Code + E2E verified; Neon seed pending)                     | [packages/db/prisma/schema.prisma](../packages/db/prisma/schema.prisma), [packages/db/src/seed-lookups.ts](../packages/db/src/seed-lookups.ts), [apps/api/src/lookups](../apps/api/src/lookups)                          | `prisma generate` + `phase2-profile.e2e-spec.ts` passed; live Neon `db:migrate:deploy` & `db:seed` pending (`P1001`)                         |
+| §5, §14, OQ-03 | Owner-only `ApplicantProfile` CRUD (seafarer & student/cadet modes, unmasked contacts, INR paise salary)   | Partial (Code + E2E verified; Neon integration pending)              | [apps/api/src/profiles/profiles.service.ts](../apps/api/src/profiles/profiles.service.ts), [packages/validation/src/profile-dtos.ts](../packages/validation/src/profile-dtos.ts)                                         | `validation` `profile-dtos.spec.ts` (14/14) & `phase2-profile.e2e-spec.ts` (`401`/`403`/CRUD) passed; live Neon test pending (`P1001`)       |
+| §5, §14        | `SeaService` full CRUD + cross-user IDOR enforcement                                                       | Partial (Code + E2E verified; Neon integration pending)              | [apps/api/src/profiles/profiles.controller.ts](../apps/api/src/profiles/profiles.controller.ts), [apps/api/test/phase2-profile.e2e-spec.ts](../apps/api/test/phase2-profile.e2e-spec.ts)                                 | `phase2-profile.e2e-spec.ts` verifies `403` on cross-user PATCH/DELETE & date validation                                                     |
+| §5             | Single-page profile summary (`whereTheyApplied: []` until Phase 5) & PDF export                            | Implemented (API + build verified)                                   | [apps/api/src/profiles/profile-pdf.service.ts](../apps/api/src/profiles/profile-pdf.service.ts), [apps/web/src/components/profile/profile-summary-view.tsx](../apps/web/src/components/profile/profile-summary-view.tsx) | `profile-pdf.service.spec.ts` & `phase2-profile.e2e-spec.ts` (`%PDF-1.4`) passed; `apps/web` `next build` & `profile-helpers.spec.ts` passed |
+| §5, §16        | Applicant web screens (`/profile`, `/profile/summary`) with resource-file copy & `@maritime/ui` primitives | Implemented (Build + unit verified; live browser check pending Neon) | [apps/web/src/app/profile/page.tsx](../apps/web/src/app/profile/page.tsx), [apps/web/src/app/profile/summary/page.tsx](../apps/web/src/app/profile/summary/page.tsx), [packages/ui/src](../packages/ui/src)              | `apps/web` Jest (5 suites, 9/9 passed) & `next build` passed                                                                                 |
+
 ---
 
-## B. Partially Implemented / Known Issues (Baseline)
+## B. Partially Implemented / Known Issues
 
 | PRD Ref  | Item                                                                                                                  | Status                                 | Reason & Current State                                                                                                                                                                                                                                                                                                                                                                                                             |
 | -------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,17 +54,17 @@
 | §17      | Phase 1 Neon + Redis Integration Test Run (`apps/api/test/phase1-auth.integration-spec.ts`)                           | Failed in latest audit run             | Latest baseline run (`2026-12-10T12:46Z`) failed with `getaddrinfo ENOTFOUND ep-green-hall-beg2t2te-pooler.c-9.us-east-2.aws.neon.tech` (`pnpm --filter @maritime/db migrate:status` also failed with `P1001`). A seeded-phone collision (`+919876543210` / `+919876543211`) noticed in an earlier run was resolved in `phase1-auth.integration-spec.ts`, and tests must be re-run once Neon network/DNS connectivity is restored. |
 | §13      | Stale README phase notes (`apps/admin/README.md`, `packages/ui/README.md`, `packages/emails/README.md`)               | Partial (Docs only)                    | Still carry "Phase 0 Status" wording from initial foundation commit.                                                                                                                                                                                                                                                                                                                                                               |
 
-### Latest Baseline Verification Run (2026-12-10)
+### Latest Verification Run (2026-12-10 — End of Phase 2)
 
 - `pnpm contracts:generate`: **Passed** (`apps/api/openapi.json` & `packages/contracts/src/generated/openapi.ts` generated)
 - `pnpm format:check`: **Passed**
 - `pnpm lint`: **Passed** (9/9 workspace packages)
 - `pnpm typecheck`: **Passed** (9/9 workspace packages)
-- `pnpm test`: **Passed** (14/14 Turbo tasks; `ui` 1/1, `emails` 3/3, `contracts` 3/3, `db` 1/1, `validation` 10/10, `admin` 3/3, `web` 6/6, `api` 15/15)
-- `pnpm --filter @maritime/api test:e2e`: **Passed** (1 suite, 3/3 tests, unsandboxed loopback)
+- `pnpm test`: **Passed** (14/14 Turbo tasks; `ui` 1/1, `emails` 3/3, `contracts` 3/3, `db` 1/1, `validation` 14/14, `admin` 3/3, `web` 9/9, `api` 16/16)
+- `pnpm --filter @maritime/api test:e2e`: **Passed** (2 suites, 6/6 tests — `health.e2e-spec.ts` + `phase2-profile.e2e-spec.ts`)
 - `pnpm build`: **Passed** (8/8 buildable packages including `apps/web` and `apps/admin`, unsandboxed loopback)
-- `pnpm --filter @maritime/api test:integration`: **Failed** (5/5 failed on `ENOTFOUND ep-green-hall-beg2t2te-pooler.c-9.us-east-2.aws.neon.tech`)
-- `pnpm --filter @maritime/db migrate:status`: **Failed** (`P1001: Can't reach database server`)
+- `pnpm --filter @maritime/db migrate:status`: **Failed** (`P1001: Can't reach database server at ep-green-hall-beg2t2te.c-9.us-east-2.aws.neon.tech:5432`)
+- `pnpm --filter @maritime/api test:integration`: Blocked on Neon host connectivity (`ENOTFOUND`)
 
 ---
 
@@ -63,7 +72,6 @@
 
 ### In Current Prototype Scope (Not Yet Built)
 
-- **Phase 2 – Applicant profile** (`PRD §5, §14, §18`): `ApplicantProfile`, `SeaService`, DB-backed rank/department/vessel-type lookup tables, student mode, profile summary + PDF export, applicant UI in `apps/web`.
 - **Phase 3 – Admin portal foundation** (`PRD §7, §14, §18`): `apps/admin` MFA login UI + cookie isolation integration, RBAC-gated audit log viewer API/UI, paginated user list/detail & company list/detail API/UI.
 - **Phase 4 – Companies and verification** (`PRD §6, §10, §14, §18`): `Company`, `CompanyMember`, domain mismatch / free-email proof flagging, Resend recruiter invites, verification queue in `apps/admin` (approve/reject with reason + audit log), reusable `VerifiedCompanyGuard`, minimal `StorageProvider` interface (local-disk + S3/R2 signed URL + fake) for company registration docs.
 - **Phase 5 – Jobs and applications** (`PRD §5, §6, §14, §18`): `Job` (with `location` field), `Application` + `ApplicationStatusHistory`, verified-company job CRUD + pause/close, indexed paginated applicant job search, one-tap apply + withdraw, applicant tracker (with viewed visibility), recruiter pipeline + notes + tags + status mapping ADR, E2E flow test.

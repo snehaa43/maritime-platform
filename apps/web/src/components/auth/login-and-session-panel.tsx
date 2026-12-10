@@ -260,6 +260,23 @@ export function LoginAndSessionPanel() {
         {errorMessage ? <AlertBanner tone="error">{errorMessage}</AlertBanner> : null}
         {statusMessage ? <AlertBanner tone="success">{statusMessage}</AlertBanner> : null}
 
+        {currentUser.role === 'APPLICANT' ? (
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              href="/profile"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-[#0B2545] px-3 text-xs font-semibold text-white hover:bg-[#133B6A]"
+            >
+              {AUTH_COPY.account.editProfileLink}
+            </Link>
+            <Link
+              href="/profile/summary"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#CBD5E1] bg-slate-50 px-3 text-xs font-semibold text-[#0F172A] hover:bg-slate-100"
+            >
+              {AUTH_COPY.account.viewSummaryLink}
+            </Link>
+          </div>
+        ) : null}
+
         {missingChannel ? (
           <div className="space-y-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3.5">
             <h3 className="text-xs font-semibold text-[#0F172A]">

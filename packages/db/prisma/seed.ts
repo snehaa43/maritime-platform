@@ -11,6 +11,7 @@ import argon2 from 'argon2';
 import { UserRole, UserStatus } from '../src/generated/prisma/client';
 import { createDbClient } from '../src/client';
 import { seedDemoUsers } from '../src/seed-demo';
+import { seedLookups } from '../src/seed-lookups';
 import { seedRbac } from '../src/seed-rbac';
 
 async function main(): Promise<void> {
@@ -20,8 +21,8 @@ async function main(): Promise<void> {
   try {
     await prisma.systemMetadata.upsert({
       where: { key: 'phase' },
-      update: { value: '1-auth-and-accounts' },
-      create: { key: 'phase', value: '1-auth-and-accounts' },
+      update: { value: '2-applicant-profile' },
+      create: { key: 'phase', value: '2-applicant-profile' },
     });
 
     await prisma.systemMetadata.upsert({
@@ -31,6 +32,7 @@ async function main(): Promise<void> {
     });
 
     await seedRbac(prisma);
+    await seedLookups(prisma);
 
     if (env.SEED_SUPER_ADMIN_EMAIL && env.SEED_SUPER_ADMIN_PASSWORD) {
       if (!isPasswordCompliant(env.SEED_SUPER_ADMIN_PASSWORD)) {

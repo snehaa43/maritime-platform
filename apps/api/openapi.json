@@ -805,11 +805,284 @@
           "Admin Accounts"
         ]
       }
+    },
+    "/v1/lookups/profile-options": {
+      "get": {
+        "operationId": "LookupsController_getProfileOptions_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileLookupsEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List active database-backed departments, ranks, and vessel types",
+        "tags": [
+          "Lookups"
+        ]
+      }
+    },
+    "/v1/applicants/me/profile": {
+      "get": {
+        "operationId": "ProfilesController_getMyProfile_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicantProfileEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get authenticated applicant profile and unmasked contact details",
+        "tags": [
+          "Applicant Profile"
+        ]
+      },
+      "put": {
+        "operationId": "ProfilesController_upsertMyProfile_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiUpsertApplicantProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicantProfileEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create or update authenticated applicant profile",
+        "tags": [
+          "Applicant Profile"
+        ]
+      }
+    },
+    "/v1/applicants/me/sea-services": {
+      "get": {
+        "operationId": "ProfilesController_listMySeaServices_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeaServiceListEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List own sea service history entries",
+        "tags": [
+          "Applicant Profile"
+        ]
+      },
+      "post": {
+        "operationId": "ProfilesController_createMySeaService_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiCreateSeaServiceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeaServiceSingleEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a sea service entry to own applicant profile",
+        "tags": [
+          "Applicant Profile"
+        ]
+      }
+    },
+    "/v1/applicants/me/sea-services/{seaServiceId}": {
+      "patch": {
+        "operationId": "ProfilesController_updateMySeaService_v1",
+        "parameters": [
+          {
+            "name": "seaServiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiUpdateSeaServiceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeaServiceSingleEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update an existing sea service entry owned by the caller",
+        "tags": [
+          "Applicant Profile"
+        ]
+      },
+      "delete": {
+        "operationId": "ProfilesController_deleteMySeaService_v1",
+        "parameters": [
+          {
+            "name": "seaServiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSeaServiceEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete an existing sea service entry owned by the caller",
+        "tags": [
+          "Applicant Profile"
+        ]
+      }
+    },
+    "/v1/applicants/me/summary": {
+      "get": {
+        "operationId": "ProfilesController_getMyProfileSummary_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileSummaryEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get applicant profile summary (who they are, what they do, applied jobs)",
+        "tags": [
+          "Applicant Profile"
+        ]
+      }
+    },
+    "/v1/applicants/me/summary/pdf": {
+      "get": {
+        "operationId": "ProfilesController_exportMyProfilePdf_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Export applicant profile summary as downloadable PDF",
+        "tags": [
+          "Applicant Profile"
+        ]
+      }
     }
   },
   "info": {
     "title": "Maritime Recruitment Platform API",
-    "description": "Modular REST API for Maritime Recruitment Platform (Phase 1 Auth & Accounts)",
+    "description": "Modular REST API for Maritime Recruitment Platform (Phases 0–5 Prototype)",
     "version": "0.2.0",
     "contact": {}
   },
@@ -829,6 +1102,14 @@
     {
       "name": "Admin Accounts",
       "description": "Admin invites, MFA reset, and account suspension controls"
+    },
+    {
+      "name": "Lookups",
+      "description": "Database-backed maritime departments, ranks, and vessel types"
+    },
+    {
+      "name": "Applicant Profile",
+      "description": "Owner-only applicant profile, sea service, student mode, and PDF export"
     }
   ],
   "servers": [],
@@ -1573,6 +1854,840 @@
         },
         "required": [
           "reason"
+        ]
+      },
+      "DepartmentLookupDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "example": "DECK"
+          },
+          "name": {
+            "type": "string",
+            "example": "Deck Department"
+          },
+          "sortOrder": {
+            "type": "number",
+            "example": 10
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "sortOrder"
+        ]
+      },
+      "RankLookupDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "example": "MASTER"
+          },
+          "name": {
+            "type": "string",
+            "example": "Master / Captain"
+          },
+          "departmentId": {
+            "type": "string"
+          },
+          "isCadetOrStudent": {
+            "type": "boolean"
+          },
+          "sortOrder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "departmentId",
+          "isCadetOrStudent",
+          "sortOrder"
+        ]
+      },
+      "VesselTypeLookupDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "example": "LNG_LPG_CARRIER"
+          },
+          "name": {
+            "type": "string",
+            "example": "LNG / LPG Gas Carrier"
+          },
+          "category": {
+            "type": "string",
+            "example": "Gas"
+          },
+          "sortOrder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "category",
+          "sortOrder"
+        ]
+      },
+      "ProfileLookupsDataDto": {
+        "type": "object",
+        "properties": {
+          "departments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DepartmentLookupDto"
+            }
+          },
+          "ranks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankLookupDto"
+            }
+          },
+          "vesselTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VesselTypeLookupDto"
+            }
+          }
+        },
+        "required": [
+          "departments",
+          "ranks",
+          "vesselTypes"
+        ]
+      },
+      "ProfileLookupsEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/ProfileLookupsDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "ApplicantVesselTypeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "category"
+        ]
+      },
+      "SeaServiceItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "vesselName": {
+            "type": "string"
+          },
+          "vesselTypeId": {
+            "type": "string"
+          },
+          "vesselTypeName": {
+            "type": "string"
+          },
+          "rankId": {
+            "type": "string"
+          },
+          "rankName": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "fromDate": {
+            "type": "string",
+            "example": "2024-01-10"
+          },
+          "toDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2024-10-15"
+          }
+        },
+        "required": [
+          "id",
+          "vesselName",
+          "vesselTypeId",
+          "vesselTypeName",
+          "rankId",
+          "rankName",
+          "companyName",
+          "fromDate",
+          "toDate"
+        ]
+      },
+      "ApplicantProfileDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "isStudent": {
+            "type": "boolean"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationality": {
+            "type": "string"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "stateOrRegion": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactPhone": {
+            "type": "string",
+            "nullable": true
+          },
+          "headline": {
+            "type": "string",
+            "nullable": true
+          },
+          "departmentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "departmentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "rankId": {
+            "type": "string",
+            "nullable": true
+          },
+          "rankName": {
+            "type": "string",
+            "nullable": true
+          },
+          "vesselTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicantVesselTypeDto"
+            }
+          },
+          "availabilityDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "expectedSalaryPaise": {
+            "type": "number",
+            "nullable": true
+          },
+          "expectedSalaryCurrency": {
+            "type": "string",
+            "example": "INR"
+          },
+          "expectedSalaryPeriod": {
+            "type": "string",
+            "example": "MONTHLY"
+          },
+          "yearsOfExperience": {
+            "type": "number",
+            "nullable": true
+          },
+          "instituteName": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseName": {
+            "type": "string",
+            "nullable": true
+          },
+          "expectedGraduationDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "seaServices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeaServiceItemDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "isStudent",
+          "fullName",
+          "dateOfBirth",
+          "nationality",
+          "languages",
+          "city",
+          "stateOrRegion",
+          "country",
+          "contactEmail",
+          "contactPhone",
+          "headline",
+          "departmentId",
+          "departmentName",
+          "rankId",
+          "rankName",
+          "vesselTypes",
+          "availabilityDate",
+          "expectedSalaryPaise",
+          "expectedSalaryCurrency",
+          "expectedSalaryPeriod",
+          "yearsOfExperience",
+          "instituteName",
+          "courseName",
+          "expectedGraduationDate",
+          "seaServices"
+        ]
+      },
+      "AccountContactDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "email",
+          "phone"
+        ]
+      },
+      "ApplicantProfileResponseDataDto": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApplicantProfileDto"
+              }
+            ]
+          },
+          "accountContact": {
+            "$ref": "#/components/schemas/AccountContactDto"
+          }
+        },
+        "required": [
+          "profile",
+          "accountContact"
+        ]
+      },
+      "ApplicantProfileEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/ApplicantProfileResponseDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "ApiUpsertApplicantProfileDto": {
+        "type": "object",
+        "properties": {
+          "isStudent": {
+            "type": "boolean",
+            "example": false
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Capt. Vikram Rao"
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "example": "1988-05-14"
+          },
+          "nationality": {
+            "type": "string",
+            "example": "Indian"
+          },
+          "languages": {
+            "example": [
+              "English",
+              "Hindi"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "city": {
+            "type": "string",
+            "example": "Mumbai"
+          },
+          "stateOrRegion": {
+            "type": "string",
+            "example": "Maharashtra"
+          },
+          "country": {
+            "type": "string",
+            "example": "India"
+          },
+          "contactEmail": {
+            "type": "string",
+            "example": "seafarer.demo@example.com"
+          },
+          "contactPhone": {
+            "type": "string",
+            "example": "+919876543210"
+          },
+          "headline": {
+            "type": "string",
+            "example": "Master Mariner experienced on LNG tankers"
+          },
+          "departmentId": {
+            "type": "string"
+          },
+          "rankId": {
+            "type": "string"
+          },
+          "vesselTypeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "availabilityDate": {
+            "type": "string",
+            "example": "2026-12-20"
+          },
+          "expectedSalaryPaise": {
+            "type": "number",
+            "example": 45000000
+          },
+          "yearsOfExperience": {
+            "type": "number",
+            "example": 12
+          },
+          "instituteName": {
+            "type": "string",
+            "example": "Tolani Maritime Institute"
+          },
+          "courseName": {
+            "type": "string",
+            "example": "B.Tech Marine Engineering"
+          },
+          "expectedGraduationDate": {
+            "type": "string",
+            "example": "2027-06-15"
+          }
+        },
+        "required": [
+          "isStudent",
+          "fullName",
+          "nationality",
+          "languages"
+        ]
+      },
+      "SeaServiceListEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeaServiceItemDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "ApiCreateSeaServiceDto": {
+        "type": "object",
+        "properties": {
+          "vesselName": {
+            "type": "string",
+            "example": "MV Pacific Horizon"
+          },
+          "vesselTypeId": {
+            "type": "string"
+          },
+          "rankId": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string",
+            "example": "Oceanic Shipping Pvt Ltd"
+          },
+          "fromDate": {
+            "type": "string",
+            "example": "2024-01-10"
+          },
+          "toDate": {
+            "type": "string",
+            "example": "2024-10-15"
+          }
+        },
+        "required": [
+          "vesselName",
+          "vesselTypeId",
+          "rankId",
+          "companyName",
+          "fromDate"
+        ]
+      },
+      "SeaServiceSingleEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/SeaServiceItemDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "ApiUpdateSeaServiceDto": {
+        "type": "object",
+        "properties": {
+          "vesselName": {
+            "type": "string"
+          },
+          "vesselTypeId": {
+            "type": "string"
+          },
+          "rankId": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "fromDate": {
+            "type": "string"
+          },
+          "toDate": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "DeleteSeaServiceDataDto": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "example": true
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted",
+          "id"
+        ]
+      },
+      "DeleteSeaServiceEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/DeleteSeaServiceDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "SummaryWhoTheyAreDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "isStudent": {
+            "type": "boolean"
+          },
+          "headline": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationality": {
+            "type": "string"
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "nullable": true
+          },
+          "location": {
+            "type": "string",
+            "nullable": true
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactPhone": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "fullName",
+          "isStudent",
+          "headline",
+          "nationality",
+          "dateOfBirth",
+          "location",
+          "languages",
+          "contactEmail",
+          "contactPhone"
+        ]
+      },
+      "SummaryWhatTheyDoDto": {
+        "type": "object",
+        "properties": {
+          "departmentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "rankName": {
+            "type": "string",
+            "nullable": true
+          },
+          "vesselTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "availabilityDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "expectedSalaryPaise": {
+            "type": "number",
+            "nullable": true
+          },
+          "expectedSalaryCurrency": {
+            "type": "string"
+          },
+          "expectedSalaryPeriod": {
+            "type": "string"
+          },
+          "yearsOfExperience": {
+            "type": "number",
+            "nullable": true
+          },
+          "instituteName": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseName": {
+            "type": "string",
+            "nullable": true
+          },
+          "expectedGraduationDate": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "departmentName",
+          "rankName",
+          "vesselTypes",
+          "availabilityDate",
+          "expectedSalaryPaise",
+          "expectedSalaryCurrency",
+          "expectedSalaryPeriod",
+          "yearsOfExperience",
+          "instituteName",
+          "courseName",
+          "expectedGraduationDate"
+        ]
+      },
+      "AppliedJobSummaryDto": {
+        "type": "object",
+        "properties": {
+          "applicationId": {
+            "type": "string"
+          },
+          "jobTitle": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "appliedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationId",
+          "jobTitle",
+          "companyName",
+          "status",
+          "appliedAt"
+        ]
+      },
+      "ProfileSummaryDataDto": {
+        "type": "object",
+        "properties": {
+          "generatedAt": {
+            "type": "string"
+          },
+          "whoTheyAre": {
+            "$ref": "#/components/schemas/SummaryWhoTheyAreDto"
+          },
+          "whatTheyDo": {
+            "$ref": "#/components/schemas/SummaryWhatTheyDoDto"
+          },
+          "seaServices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeaServiceItemDto"
+            }
+          },
+          "whereTheyApplied": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppliedJobSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "generatedAt",
+          "whoTheyAre",
+          "whatTheyDo",
+          "seaServices",
+          "whereTheyApplied"
+        ]
+      },
+      "ProfileSummaryEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/ProfileSummaryDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
         ]
       }
     }

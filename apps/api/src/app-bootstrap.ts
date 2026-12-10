@@ -5,12 +5,20 @@ import { AuthModule } from './auth/auth.module';
 import { GlobalHttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor';
 import { HealthModule } from './health/health.module';
+import { LookupsModule } from './lookups/lookups.module';
+import { ProfilesModule } from './profiles/profiles.module';
 
 /**
  * Feature modules included in the API surface.
  * Shared between AppModule and offline OpenAPI export so contracts cannot drift.
  */
-export const API_FEATURE_MODULES = [HealthModule, AuthModule, AdminAuthModule] as const;
+export const API_FEATURE_MODULES = [
+  HealthModule,
+  AuthModule,
+  AdminAuthModule,
+  LookupsModule,
+  ProfilesModule,
+] as const;
 
 export function configureAppPipeline(app: INestApplication): void {
   app.use(cookieParser());

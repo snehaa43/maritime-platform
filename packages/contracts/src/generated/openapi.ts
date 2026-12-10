@@ -469,6 +469,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/lookups/profile-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List active database-backed departments, ranks, and vessel types */
+        get: operations["LookupsController_getProfileOptions_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applicants/me/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get authenticated applicant profile and unmasked contact details */
+        get: operations["ProfilesController_getMyProfile_v1"];
+        /** Create or update authenticated applicant profile */
+        put: operations["ProfilesController_upsertMyProfile_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applicants/me/sea-services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List own sea service history entries */
+        get: operations["ProfilesController_listMySeaServices_v1"];
+        put?: never;
+        /** Add a sea service entry to own applicant profile */
+        post: operations["ProfilesController_createMySeaService_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applicants/me/sea-services/{seaServiceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an existing sea service entry owned by the caller */
+        delete: operations["ProfilesController_deleteMySeaService_v1"];
+        options?: never;
+        head?: never;
+        /** Update an existing sea service entry owned by the caller */
+        patch: operations["ProfilesController_updateMySeaService_v1"];
+        trace?: never;
+    };
+    "/v1/applicants/me/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get applicant profile summary (who they are, what they do, applied jobs) */
+        get: operations["ProfilesController_getMyProfileSummary_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applicants/me/summary/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export applicant profile summary as downloadable PDF */
+        get: operations["ProfilesController_exportMyProfilePdf_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -731,6 +836,241 @@ export interface components {
         ApiReasonBodyDto: {
             /** @example Security policy violation */
             reason: string;
+        };
+        DepartmentLookupDto: {
+            id: string;
+            /** @example DECK */
+            code: string;
+            /** @example Deck Department */
+            name: string;
+            /** @example 10 */
+            sortOrder: number;
+        };
+        RankLookupDto: {
+            id: string;
+            /** @example MASTER */
+            code: string;
+            /** @example Master / Captain */
+            name: string;
+            departmentId: string;
+            isCadetOrStudent: boolean;
+            sortOrder: number;
+        };
+        VesselTypeLookupDto: {
+            id: string;
+            /** @example LNG_LPG_CARRIER */
+            code: string;
+            /** @example LNG / LPG Gas Carrier */
+            name: string;
+            /** @example Gas */
+            category: string;
+            sortOrder: number;
+        };
+        ProfileLookupsDataDto: {
+            departments: components["schemas"]["DepartmentLookupDto"][];
+            ranks: components["schemas"]["RankLookupDto"][];
+            vesselTypes: components["schemas"]["VesselTypeLookupDto"][];
+        };
+        ProfileLookupsEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["ProfileLookupsDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApplicantVesselTypeDto: {
+            id: string;
+            code: string;
+            name: string;
+            category: string;
+        };
+        SeaServiceItemDto: {
+            id: string;
+            vesselName: string;
+            vesselTypeId: string;
+            vesselTypeName: string;
+            rankId: string;
+            rankName: string;
+            companyName: string;
+            /** @example 2024-01-10 */
+            fromDate: string;
+            /** @example 2024-10-15 */
+            toDate: string | null;
+        };
+        ApplicantProfileDto: {
+            id: string;
+            userId: string;
+            isStudent: boolean;
+            fullName: string;
+            dateOfBirth: string | null;
+            nationality: string;
+            languages: string[];
+            city: string | null;
+            stateOrRegion: string | null;
+            country: string | null;
+            contactEmail: string | null;
+            contactPhone: string | null;
+            headline: string | null;
+            departmentId: string | null;
+            departmentName: string | null;
+            rankId: string | null;
+            rankName: string | null;
+            vesselTypes: components["schemas"]["ApplicantVesselTypeDto"][];
+            availabilityDate: string | null;
+            expectedSalaryPaise: number | null;
+            /** @example INR */
+            expectedSalaryCurrency: string;
+            /** @example MONTHLY */
+            expectedSalaryPeriod: string;
+            yearsOfExperience: number | null;
+            instituteName: string | null;
+            courseName: string | null;
+            expectedGraduationDate: string | null;
+            seaServices: components["schemas"]["SeaServiceItemDto"][];
+        };
+        AccountContactDto: {
+            email: string | null;
+            phone: string | null;
+        };
+        ApplicantProfileResponseDataDto: {
+            profile: components["schemas"]["ApplicantProfileDto"] | null;
+            accountContact: components["schemas"]["AccountContactDto"];
+        };
+        ApplicantProfileEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["ApplicantProfileResponseDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiUpsertApplicantProfileDto: {
+            /** @example false */
+            isStudent: boolean;
+            /** @example Capt. Vikram Rao */
+            fullName: string;
+            /** @example 1988-05-14 */
+            dateOfBirth?: string;
+            /** @example Indian */
+            nationality: string;
+            /**
+             * @example [
+             *       "English",
+             *       "Hindi"
+             *     ]
+             */
+            languages: string[];
+            /** @example Mumbai */
+            city?: string;
+            /** @example Maharashtra */
+            stateOrRegion?: string;
+            /** @example India */
+            country?: string;
+            /** @example seafarer.demo@example.com */
+            contactEmail?: string;
+            /** @example +919876543210 */
+            contactPhone?: string;
+            /** @example Master Mariner experienced on LNG tankers */
+            headline?: string;
+            departmentId?: string;
+            rankId?: string;
+            vesselTypeIds?: string[];
+            /** @example 2026-12-20 */
+            availabilityDate?: string;
+            /** @example 45000000 */
+            expectedSalaryPaise?: number;
+            /** @example 12 */
+            yearsOfExperience?: number;
+            /** @example Tolani Maritime Institute */
+            instituteName?: string;
+            /** @example B.Tech Marine Engineering */
+            courseName?: string;
+            /** @example 2027-06-15 */
+            expectedGraduationDate?: string;
+        };
+        SeaServiceListEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["SeaServiceItemDto"][];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiCreateSeaServiceDto: {
+            /** @example MV Pacific Horizon */
+            vesselName: string;
+            vesselTypeId: string;
+            rankId: string;
+            /** @example Oceanic Shipping Pvt Ltd */
+            companyName: string;
+            /** @example 2024-01-10 */
+            fromDate: string;
+            /** @example 2024-10-15 */
+            toDate?: string;
+        };
+        SeaServiceSingleEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["SeaServiceItemDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        ApiUpdateSeaServiceDto: {
+            vesselName?: string;
+            vesselTypeId?: string;
+            rankId?: string;
+            companyName?: string;
+            fromDate?: string;
+            toDate?: string | null;
+        };
+        DeleteSeaServiceDataDto: {
+            /** @example true */
+            deleted: boolean;
+            id: string;
+        };
+        DeleteSeaServiceEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["DeleteSeaServiceDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        SummaryWhoTheyAreDto: {
+            fullName: string;
+            isStudent: boolean;
+            headline: string | null;
+            nationality: string;
+            dateOfBirth: string | null;
+            location: string | null;
+            languages: string[];
+            contactEmail: string | null;
+            contactPhone: string | null;
+        };
+        SummaryWhatTheyDoDto: {
+            departmentName: string | null;
+            rankName: string | null;
+            vesselTypes: string[];
+            availabilityDate: string | null;
+            expectedSalaryPaise: number | null;
+            expectedSalaryCurrency: string;
+            expectedSalaryPeriod: string;
+            yearsOfExperience: number | null;
+            instituteName: string | null;
+            courseName: string | null;
+            expectedGraduationDate: string | null;
+        };
+        AppliedJobSummaryDto: {
+            applicationId: string;
+            jobTitle: string;
+            companyName: string;
+            status: string;
+            appliedAt: string;
+        };
+        ProfileSummaryDataDto: {
+            generatedAt: string;
+            whoTheyAre: components["schemas"]["SummaryWhoTheyAreDto"];
+            whatTheyDo: components["schemas"]["SummaryWhatTheyDoDto"];
+            seaServices: components["schemas"]["SeaServiceItemDto"][];
+            whereTheyApplied: components["schemas"]["AppliedJobSummaryDto"][];
+        };
+        ProfileSummaryEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["ProfileSummaryDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
         };
     };
     responses: never;
@@ -1321,6 +1661,191 @@ export interface operations {
                 "application/json": components["schemas"]["ApiReasonBodyDto"];
             };
         };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    LookupsController_getProfileOptions_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileLookupsEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ProfilesController_getMyProfile_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicantProfileEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ProfilesController_upsertMyProfile_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiUpsertApplicantProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicantProfileEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ProfilesController_listMySeaServices_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeaServiceListEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ProfilesController_createMySeaService_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiCreateSeaServiceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeaServiceSingleEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ProfilesController_deleteMySeaService_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seaServiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteSeaServiceEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ProfilesController_updateMySeaService_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seaServiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiUpdateSeaServiceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeaServiceSingleEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ProfilesController_getMyProfileSummary_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileSummaryEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ProfilesController_exportMyProfilePdf_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
