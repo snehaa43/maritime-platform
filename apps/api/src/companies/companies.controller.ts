@@ -17,6 +17,7 @@ import {
   ApiUploadCompanyDocDto,
   CompanyDocumentEnvelopeDto,
   MyCompanyEnvelopeDto,
+  PublicCompanyListEnvelopeDto,
   RecruiterInviteCreatedEnvelopeDto,
   VerifiedCompanyProbeEnvelopeDto,
 } from './dto/company-swagger.dto';
@@ -26,7 +27,6 @@ import {
 } from './guards/verified-company.guard';
 
 @ApiTags('Companies')
-@ApiBearerAuth()
 @Controller({ path: 'companies', version: '1' })
 export class CompaniesController {
   constructor(private readonly companiesService: CompaniesService) {}
@@ -41,6 +41,7 @@ export class CompaniesController {
   }
 
   @Post()
+  @ApiBearerAuth()
   @Roles(UserRole.RECRUITER, UserRole.COMPANY_ADMIN)
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({
@@ -57,6 +58,7 @@ export class CompaniesController {
   }
 
   @Get('me')
+  @ApiBearerAuth()
   @Roles(UserRole.RECRUITER, UserRole.COMPANY_ADMIN)
   @ApiOperation({ summary: 'Get caller company profile, verification status, docs, and members' })
   @ApiOkResponse({ type: MyCompanyEnvelopeDto })
@@ -65,6 +67,7 @@ export class CompaniesController {
   }
 
   @Post('me/documents')
+  @ApiBearerAuth()
   @Roles(UserRole.RECRUITER, UserRole.COMPANY_ADMIN)
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({
@@ -84,6 +87,7 @@ export class CompaniesController {
   }
 
   @Post('me/resubmit')
+  @ApiBearerAuth()
   @Roles(UserRole.RECRUITER, UserRole.COMPANY_ADMIN)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Resubmit a rejected company back to PENDING verification queue' })
@@ -93,6 +97,7 @@ export class CompaniesController {
   }
 
   @Post('me/invites')
+  @ApiBearerAuth()
   @Roles(UserRole.COMPANY_ADMIN, UserRole.RECRUITER)
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Invite a recruiter or company admin by email' })
@@ -106,6 +111,7 @@ export class CompaniesController {
   }
 
   @Post('invites/accept')
+  @ApiBearerAuth()
   @Roles(UserRole.RECRUITER, UserRole.COMPANY_ADMIN)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Accept a recruiter email invitation token' })
@@ -119,6 +125,7 @@ export class CompaniesController {
   }
 
   @Get('me/verified-status')
+  @ApiBearerAuth()
   @Roles(UserRole.RECRUITER, UserRole.COMPANY_ADMIN)
   @UseGuards(VerifiedCompanyGuard)
   @ApiOperation({
@@ -137,6 +144,7 @@ export class CompaniesController {
   @Public()
   @Get('public')
   @ApiOperation({ summary: 'List verified companies employing candidates on the platform' })
+  @ApiOkResponse({ type: PublicCompanyListEnvelopeDto })
   listPublicCompanies() {
     return this.companiesService.listPublicCompanies();
   }

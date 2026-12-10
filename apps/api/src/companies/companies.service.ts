@@ -8,7 +8,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { CompanyMemberRole, CompanyVerificationStatus, UserRole } from '@maritime/db';
+import { CompanyMemberRole, CompanyVerificationStatus, JobStatus, UserRole } from '@maritime/db';
 import { recruiterInviteTemplate } from '@maritime/emails';
 import {
   type AcceptRecruiterInviteDto,
@@ -25,7 +25,7 @@ import { type OtpRequestContext } from '../auth/services/otp.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { EMAIL_PROVIDER, type IEmailProvider } from '../providers/email/email-provider.interface';
 import { type IStorageProvider, STORAGE_PROVIDER } from '../storage/storage-provider.interface';
-import { type CompanyViewDto } from './dto/company-swagger.dto';
+import { type CompanyViewDto, type PublicCompanyItemDto } from './dto/company-swagger.dto';
 
 const INVITE_TTL_HOURS = 72;
 const SIGNED_URL_TTL_SECONDS = 300;
@@ -512,20 +512,20 @@ export class CompaniesService {
     return this.getMyCompany(user.id);
   }
 
-  async listPublicCompanies() {
+  async listPublicCompanies(): Promise<PublicCompanyItemDto[]> {
     const companies = await this.prismaService.db.company.findMany({
       where: { verificationStatus: CompanyVerificationStatus.VERIFIED },
       orderBy: [{ legalName: 'asc' }],
+      take: 100,
       select: {
         id: true,
         legalName: true,
         website: true,
-        businessEmail: true,
         verificationStatus: true,
         createdAt: true,
         _count: {
           select: {
-            jobs: { where: { status: 'OPEN' } },
+            jobs: { where: { status: JobStatus.OPEN } },
           },
         },
       },
@@ -535,7 +535,6 @@ export class CompaniesService {
       id: company.id,
       legalName: company.legalName,
       website: company.website,
-      businessEmail: company.businessEmail,
       verificationStatus: company.verificationStatus,
       openJobsCount: company._count.jobs,
       createdAt: company.createdAt.toISOString(),

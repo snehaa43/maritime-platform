@@ -15,10 +15,9 @@ export const PROFILE_COPY = {
     myApplications: 'My Applications',
     myApplicationsHint: 'Track your application status',
     myCv: 'My CV',
-    myCvHint: 'Open your CV (sign in required)',
-    premiumAccount: 'Premium Account',
-    premiumAccountHint: 'Unlock premium features',
-    premiumBadge: 'Coming soon',
+    myCvHint: 'Edit profile, sea service & contact info',
+    summaryPdf: 'Summary & PDF',
+    summaryPdfHint: 'Review one-page summary & export PDF',
   },
   authRequired: {
     title: 'Applicant sign-in required',

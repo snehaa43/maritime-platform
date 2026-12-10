@@ -280,3 +280,34 @@ export class AdminVerificationQueueEnvelopeDto {
   @ApiProperty({ type: () => ResponseMetaDto })
   meta!: ResponseMetaDto;
 }
+
+export class PublicCompanyItemDto {
+  @ApiProperty({ type: String })
+  id!: string;
+
+  @ApiProperty({ type: String })
+  legalName!: string;
+
+  @ApiProperty({ type: String })
+  website!: string;
+
+  @ApiProperty({ enum: CompanyVerificationStatus })
+  verificationStatus!: CompanyVerificationStatus;
+
+  @ApiProperty({ type: Number })
+  openJobsCount!: number;
+
+  @ApiProperty({ type: String })
+  createdAt!: string;
+}
+
+export class PublicCompanyListEnvelopeDto {
+  @ApiProperty({ type: Boolean, example: true })
+  success!: true;
+
+  @ApiProperty({ type: () => [PublicCompanyItemDto] })
+  data!: PublicCompanyItemDto[];
+
+  @ApiProperty({ type: () => ResponseMetaDto })
+  meta!: ResponseMetaDto;
+}

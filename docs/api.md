@@ -95,6 +95,7 @@ Frontend apps (`apps/web` and `apps/admin`) consume typed requests through `crea
 | POST   | `/v1/companies/me/invites`         | Invite recruiter or company admin by email                    |
 | POST   | `/v1/companies/invites/accept`     | Accept recruiter invitation token                             |
 | GET    | `/v1/companies/me/verified-status` | Verified-company guard probe                                  |
+| GET    | `/v1/companies/public`             | Public directory of verified companies & open vacancy counts  |
 | GET    | `/v1/jobs`                         | Paginated search across open jobs from verified companies     |
 | GET    | `/v1/jobs/{jobId}`                 | Open verified job posting detail                              |
 

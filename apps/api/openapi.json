@@ -1486,14 +1486,16 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicCompanyListEnvelopeDto"
+                }
+              }
+            }
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "List verified companies employing candidates on the platform",
         "tags": [
           "Companies"
@@ -4165,6 +4167,65 @@
           },
           "data": {
             "$ref": "#/components/schemas/VerifiedCompanyProbeDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "PublicCompanyItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "legalName": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "VERIFIED",
+              "REJECTED"
+            ]
+          },
+          "openJobsCount": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "legalName",
+          "website",
+          "verificationStatus",
+          "openJobsCount",
+          "createdAt"
+        ]
+      },
+      "PublicCompanyListEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicCompanyItemDto"
+            }
           },
           "meta": {
             "$ref": "#/components/schemas/ResponseMetaDto"

@@ -1563,6 +1563,21 @@ export interface components {
             data: components["schemas"]["VerifiedCompanyProbeDataDto"];
             meta: components["schemas"]["ResponseMetaDto"];
         };
+        PublicCompanyItemDto: {
+            id: string;
+            legalName: string;
+            website: string;
+            /** @enum {string} */
+            verificationStatus: "PENDING" | "VERIFIED" | "REJECTED";
+            openJobsCount: number;
+            createdAt: string;
+        };
+        PublicCompanyListEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["PublicCompanyItemDto"][];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
         DepartmentLookupDto: {
             id: string;
             /** @example DECK */
@@ -2958,7 +2973,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["PublicCompanyListEnvelopeDto"];
+                };
             };
         };
     };

@@ -58,19 +58,8 @@ export type AdminVerificationCompany = components['schemas']['AdminVerificationC
 export type AdminVerificationQueueEnvelope =
   components['schemas']['AdminVerificationQueueEnvelopeDto'];
 
-export interface PublicCompanyItem {
-  id: string;
-  legalName: string;
-  website: string;
-  businessEmail: string;
-  verificationStatus: 'PENDING' | 'VERIFIED' | 'REJECTED';
-  openJobsCount: number;
-  createdAt: string;
-}
-
-export interface PublicCompanyListEnvelope {
-  data: PublicCompanyItem[];
-}
+export type PublicCompanyItem = components['schemas']['PublicCompanyItemDto'];
+export type PublicCompanyListEnvelope = components['schemas']['PublicCompanyListEnvelopeDto'];
 
 export type JobItem = components['schemas']['JobItemDto'];
 export type JobListEnvelope = components['schemas']['JobListEnvelopeDto'];

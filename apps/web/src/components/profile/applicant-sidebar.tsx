@@ -3,8 +3,7 @@
 import Link from 'next/link';
 import { PROFILE_COPY } from '../../copy/profile';
 
-export type ApplicantSidebarKey =
-  'matched-vacancies' | 'my-applications' | 'my-cv' | 'premium-account';
+export type ApplicantSidebarKey = 'matched-vacancies' | 'my-applications' | 'my-cv' | 'summary-pdf';
 
 interface ApplicantSidebarProps {
   active: ApplicantSidebarKey;
@@ -50,10 +49,11 @@ function Icon({ name, active }: { name: ApplicantSidebarKey; active: boolean }) 
           <path d="M14 2H7a2 2 0 0 0-2 2v4" opacity=".45" />
         </svg>
       );
-    case 'premium-account':
+    case 'summary-pdf':
       return (
         <svg {...common}>
-          <path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9L12 3Z" />
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3" />
         </svg>
       );
   }
@@ -65,7 +65,6 @@ export function ApplicantSidebar({ active }: ApplicantSidebarProps) {
     href: string;
     label: string;
     hint: string;
-    badge?: string;
   }> = [
     {
       key: 'matched-vacancies',
@@ -81,16 +80,15 @@ export function ApplicantSidebar({ active }: ApplicantSidebarProps) {
     },
     {
       key: 'my-cv',
-      href: '/login?next=/profile',
+      href: '/profile',
       label: PROFILE_COPY.sidebar.myCv,
       hint: PROFILE_COPY.sidebar.myCvHint,
     },
     {
-      key: 'premium-account',
-      href: '#premium-account',
-      label: PROFILE_COPY.sidebar.premiumAccount,
-      hint: PROFILE_COPY.sidebar.premiumAccountHint,
-      badge: PROFILE_COPY.sidebar.premiumBadge,
+      key: 'summary-pdf',
+      href: '/profile/summary',
+      label: PROFILE_COPY.sidebar.summaryPdf,
+      hint: PROFILE_COPY.sidebar.summaryPdfHint,
     },
   ];
 
@@ -103,7 +101,6 @@ export function ApplicantSidebar({ active }: ApplicantSidebarProps) {
         <nav aria-label="Profile workspace" className="space-y-1.5">
           {items.map((item) => {
             const isActive = item.key === active;
-            const isPremium = item.key === 'premium-account';
             return (
               <Link
                 key={item.key}
@@ -113,20 +110,7 @@ export function ApplicantSidebar({ active }: ApplicantSidebarProps) {
               >
                 <Icon name={item.key} active={isActive} />
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="block text-sm font-semibold leading-5">{item.label}</span>
-                    {isPremium && item.badge ? (
-                      <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                          isActive
-                            ? 'bg-[#E28E28]/20 text-[#F6C57A] ring-1 ring-[#E28E28]/40'
-                            : 'bg-amber-50 text-[#B45309] ring-1 ring-amber-200'
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
-                    ) : null}
-                  </span>
+                  <span className="block text-sm font-semibold leading-5">{item.label}</span>
                   <span
                     className={`mt-0.5 block text-[11px] leading-4 ${
                       isActive ? 'text-slate-200/90' : 'text-[#64748B]'
