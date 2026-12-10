@@ -191,6 +191,46 @@ export class ApiEnvSchema {
     message: 'DEV_DUMMY_OTP_CODE must be a 6-digit numeric string',
   })
   DEV_DUMMY_OTP_CODE?: string;
+
+  @TrimString()
+  @IsString()
+  @IsNotEmpty()
+  STORAGE_DRIVER: 'local' | 's3' = 'local';
+
+  @TrimString()
+  @IsString()
+  @IsNotEmpty()
+  STORAGE_LOCAL_DIR = '.storage/private';
+
+  @TrimString()
+  @IsOptional()
+  @MinLength(32)
+  STORAGE_SIGNED_URL_SECRET?: string;
+
+  @TrimString()
+  @IsOptional()
+  @IsString()
+  STORAGE_S3_ENDPOINT?: string;
+
+  @TrimString()
+  @IsOptional()
+  @IsString()
+  STORAGE_S3_BUCKET?: string;
+
+  @TrimString()
+  @IsString()
+  @IsNotEmpty()
+  STORAGE_S3_REGION = 'auto';
+
+  @TrimString()
+  @IsOptional()
+  @IsString()
+  STORAGE_S3_ACCESS_KEY_ID?: string;
+
+  @TrimString()
+  @IsOptional()
+  @IsString()
+  STORAGE_S3_SECRET_ACCESS_KEY?: string;
 }
 
 /**

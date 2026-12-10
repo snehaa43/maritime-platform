@@ -1130,6 +1130,356 @@
         ]
       }
     },
+    "/v1/admin/verification/companies": {
+      "get": {
+        "operationId": "AdminController_listVerificationQueue_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminVerificationQueueEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List company verification queue with signed registration document URLs",
+        "tags": [
+          "Admin Portal"
+        ]
+      }
+    },
+    "/v1/admin/verification/companies/{companyId}/decision": {
+      "post": {
+        "operationId": "AdminController_decideCompanyVerification_v1",
+        "parameters": [
+          {
+            "name": "companyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiVerifyCompanyDecisionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCompanyDetailEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Approve or reject a company with a mandatory audit-logged reason",
+        "tags": [
+          "Admin Portal"
+        ]
+      }
+    },
+    "/v1/storage/signed": {
+      "get": {
+        "operationId": "StorageController_downloadSigned_v1",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expires",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sig",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Download private object from local development disk storage using HMAC signed token",
+        "tags": [
+          "Storage"
+        ]
+      }
+    },
+    "/v1/companies": {
+      "post": {
+        "operationId": "CompaniesController_createCompany_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiCreateCompanyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyCompanyEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Onboard a new company (creates PENDING verification record and promotes creator to COMPANY_ADMIN)",
+        "tags": [
+          "Companies"
+        ]
+      }
+    },
+    "/v1/companies/me": {
+      "get": {
+        "operationId": "CompaniesController_getMyCompany_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyCompanyEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get caller company profile, verification status, docs, and members",
+        "tags": [
+          "Companies"
+        ]
+      }
+    },
+    "/v1/companies/me/documents": {
+      "post": {
+        "operationId": "CompaniesController_uploadDocument_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiUploadCompanyDocDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyDocumentEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upload private registration proof document (PDF, JPEG, or PNG up to 10 MB)",
+        "tags": [
+          "Companies"
+        ]
+      }
+    },
+    "/v1/companies/me/resubmit": {
+      "post": {
+        "operationId": "CompaniesController_resubmit_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyCompanyEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Resubmit a rejected company back to PENDING verification queue",
+        "tags": [
+          "Companies"
+        ]
+      }
+    },
+    "/v1/companies/me/invites": {
+      "post": {
+        "operationId": "CompaniesController_inviteRecruiter_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiInviteRecruiterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecruiterInviteCreatedEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Invite a recruiter or company admin by email",
+        "tags": [
+          "Companies"
+        ]
+      }
+    },
+    "/v1/companies/invites/accept": {
+      "post": {
+        "operationId": "CompaniesController_acceptInvite_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiAcceptRecruiterInviteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyCompanyEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Accept a recruiter email invitation token",
+        "tags": [
+          "Companies"
+        ]
+      }
+    },
+    "/v1/companies/me/verified-status": {
+      "get": {
+        "operationId": "CompaniesController_getVerifiedStatus_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifiedCompanyProbeEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Verified-company guard check endpoint (blocks unverified companies)",
+        "tags": [
+          "Companies"
+        ]
+      }
+    },
     "/v1/lookups/profile-options": {
       "get": {
         "operationId": "LookupsController_getProfileOptions_v1",
@@ -1430,6 +1780,14 @@
     {
       "name": "Admin Portal",
       "description": "MFA-gated audit log, user, and company viewers"
+    },
+    {
+      "name": "Companies",
+      "description": "Company onboarding, domain rules, recruiter invites, and verified-company guard"
+    },
+    {
+      "name": "Storage",
+      "description": "Signed private download URLs for development storage"
     },
     {
       "name": "Lookups",
@@ -2651,6 +3009,532 @@
           },
           "data": {
             "$ref": "#/components/schemas/AdminCompanyItemDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "CompanyDocumentViewDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "number"
+          },
+          "signedUrl": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fileName",
+          "mimeType",
+          "sizeBytes",
+          "signedUrl",
+          "createdAt"
+        ]
+      },
+      "AdminVerificationCompanyDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "legalName": {
+            "type": "string"
+          },
+          "registrationNumber": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "businessEmail": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "VERIFIED",
+              "REJECTED"
+            ]
+          },
+          "requiresExtraProof": {
+            "type": "boolean"
+          },
+          "verifiedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "rejectionReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyDocumentViewDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "legalName",
+          "registrationNumber",
+          "website",
+          "businessEmail",
+          "verificationStatus",
+          "requiresExtraProof",
+          "verifiedAt",
+          "rejectionReason",
+          "createdAt",
+          "documents"
+        ]
+      },
+      "AdminVerificationQueueDataDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminVerificationCompanyDto"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AdminVerificationQueueEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/AdminVerificationQueueDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "ApiVerifyCompanyDecisionDto": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REJECT"
+            ],
+            "example": "APPROVE"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Corporate registration certificate verified."
+          }
+        },
+        "required": [
+          "decision",
+          "reason"
+        ]
+      },
+      "ApiCreateCompanyDto": {
+        "type": "object",
+        "properties": {
+          "legalName": {
+            "type": "string",
+            "example": "Pacific Shipping Lines Pvt Ltd"
+          },
+          "registrationNumber": {
+            "type": "string",
+            "example": "CIN-U61100MH2020PTC123456"
+          },
+          "website": {
+            "type": "string",
+            "example": "https://pacificshipping.example.com"
+          },
+          "businessEmail": {
+            "type": "string",
+            "example": "crewing@pacificshipping.example.com"
+          }
+        },
+        "required": [
+          "legalName",
+          "registrationNumber",
+          "website",
+          "businessEmail"
+        ]
+      },
+      "CompanyMemberViewDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "memberRole": {
+            "type": "string",
+            "enum": [
+              "COMPANY_ADMIN",
+              "RECRUITER"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "email",
+          "memberRole",
+          "createdAt"
+        ]
+      },
+      "CompanyPendingInviteViewDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "memberRole": {
+            "type": "string",
+            "enum": [
+              "COMPANY_ADMIN",
+              "RECRUITER"
+            ]
+          },
+          "expiresAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "memberRole",
+          "expiresAt"
+        ]
+      },
+      "CompanyViewDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "legalName": {
+            "type": "string"
+          },
+          "registrationNumber": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "businessEmail": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "VERIFIED",
+              "REJECTED"
+            ]
+          },
+          "requiresExtraProof": {
+            "type": "boolean"
+          },
+          "verifiedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "rejectionReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "myMemberRole": {
+            "type": "string",
+            "enum": [
+              "COMPANY_ADMIN",
+              "RECRUITER"
+            ]
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyDocumentViewDto"
+            }
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyMemberViewDto"
+            }
+          },
+          "pendingInvites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyPendingInviteViewDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "legalName",
+          "registrationNumber",
+          "website",
+          "businessEmail",
+          "verificationStatus",
+          "requiresExtraProof",
+          "verifiedAt",
+          "rejectionReason",
+          "createdAt",
+          "documents",
+          "members",
+          "pendingInvites"
+        ]
+      },
+      "MyCompanyResponseDataDto": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CompanyViewDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "company"
+        ]
+      },
+      "MyCompanyEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/MyCompanyResponseDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "ApiUploadCompanyDocDto": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "example": "incorporation-certificate.pdf"
+          },
+          "mimeType": {
+            "type": "string",
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png"
+            ],
+            "example": "application/pdf"
+          },
+          "contentBase64": {
+            "type": "string",
+            "description": "Base64 encoded file payload (max 10 MB decoded)"
+          }
+        },
+        "required": [
+          "fileName",
+          "mimeType",
+          "contentBase64"
+        ]
+      },
+      "CompanyDocumentEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/CompanyDocumentViewDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "ApiInviteRecruiterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "recruiter2@pacificshipping.example.com"
+          },
+          "memberRole": {
+            "type": "string",
+            "enum": [
+              "COMPANY_ADMIN",
+              "RECRUITER"
+            ],
+            "example": "RECRUITER"
+          }
+        },
+        "required": [
+          "email",
+          "memberRole"
+        ]
+      },
+      "RecruiterInviteCreatedDataDto": {
+        "type": "object",
+        "properties": {
+          "inviteId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "memberRole": {
+            "type": "string",
+            "enum": [
+              "COMPANY_ADMIN",
+              "RECRUITER"
+            ]
+          },
+          "expiresAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inviteId",
+          "email",
+          "memberRole",
+          "expiresAt"
+        ]
+      },
+      "RecruiterInviteCreatedEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/RecruiterInviteCreatedDataDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMetaDto"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ]
+      },
+      "ApiAcceptRecruiterInviteDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "VerifiedCompanyProbeDataDto": {
+        "type": "object",
+        "properties": {
+          "verified": {
+            "type": "boolean",
+            "example": true
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "legalName": {
+            "type": "string"
+          },
+          "memberRole": {
+            "type": "string",
+            "enum": [
+              "COMPANY_ADMIN",
+              "RECRUITER"
+            ]
+          }
+        },
+        "required": [
+          "verified",
+          "companyId",
+          "legalName",
+          "memberRole"
+        ]
+      },
+      "VerifiedCompanyProbeEnvelopeDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/VerifiedCompanyProbeDataDto"
           },
           "meta": {
             "$ref": "#/components/schemas/ResponseMetaDto"

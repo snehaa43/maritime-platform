@@ -108,6 +108,7 @@ export const AUTH_COPY = {
     sessionsTitle: 'Active sessions',
     editProfileLink: 'Edit applicant profile',
     viewSummaryLink: 'View summary & PDF',
+    manageCompanyLink: 'Manage company & verification',
     signOutButton: 'Sign out',
     signOutAllButton: 'Sign out everywhere',
     revokeDeviceButton: 'Revoke',

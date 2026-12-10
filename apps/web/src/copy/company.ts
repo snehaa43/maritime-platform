@@ -1,0 +1,65 @@
+export const COMPANY_COPY = {
+  header: {
+    brandTitle: 'Maritime Recruitment Platform',
+    brandSubtitle: 'Employer & Crewing Portal',
+    companyLink: 'Company & Verification',
+    accountLink: 'Account & Sessions',
+  },
+  authRequired: {
+    title: 'Recruiter sign-in required',
+    message: 'Sign in with a recruiter or company admin account to onboard or manage your company.',
+    signInCta: 'Go to sign in',
+  },
+  roleRestricted: {
+    title: 'Recruiter-only workspace',
+    message: 'Company onboarding is restricted to recruiter and company admin accounts.',
+    backToAccount: 'Back to account',
+  },
+  onboarding: {
+    title: 'Onboard Your Company',
+    subtitle:
+      'All companies start in manual verification review. Use your corporate domain email when possible; free email domains require extra proof.',
+    legalNameLabel: 'Registered legal name',
+    legalNamePlaceholder: 'Pacific Shipping Lines Pvt Ltd',
+    regNumberLabel: 'Company registration / CIN / IMO number',
+    regNumberPlaceholder: 'CIN-U61100MH2020PTC123456',
+    websiteLabel: 'Official company website',
+    websitePlaceholder: 'https://pacificshipping.com',
+    businessEmailLabel: 'Business email address',
+    businessEmailPlaceholder: 'crewing@pacificshipping.com',
+    submitButton: 'Submit company for verification',
+    submittingButton: 'Submitting...',
+    createdSuccess: 'Company created and placed in the verification queue.',
+  },
+  inviteAccept: {
+    title: 'Company Invitation',
+    subtitle: 'Accept your invitation using the invited recruiter email account.',
+    tokenLabel: 'Invitation token',
+    acceptButton: 'Accept company invitation',
+    acceptedSuccess: 'You have joined the company.',
+  },
+  dashboard: {
+    extraProofBanner:
+      'This company uses a free or non-corporate email domain. Please upload extra registration proof for manual verification review.',
+    pendingBanner:
+      'Your company is pending manual review by a verification officer. Job posting and candidate search stay locked until verified.',
+    verifiedBanner:
+      'Your company is verified. Recruiters on this account can post jobs in Phase 5.',
+    rejectedBannerPrefix: 'Verification rejected:',
+    resubmitButton: 'Resubmit for review',
+    docsTitle: 'Registration Documents (Private Storage)',
+    docUploadLabel: 'Upload PDF, JPEG, or PNG proof (max 10 MB)',
+    uploadButton: 'Upload document',
+    uploadingButton: 'Uploading...',
+    docUploadedSuccess: 'Registration document uploaded securely.',
+    downloadLink: 'Signed download',
+    membersTitle: 'Company Members',
+    invitesTitle: 'Invite Recruiter by Email',
+    inviteEmailLabel: 'Recruiter email',
+    inviteRoleLabel: 'Company role',
+    sendInviteButton: 'Send invitation',
+    inviteSentSuccess: 'Invitation email dispatched.',
+    pendingInvitesTitle: 'Pending Invitations',
+    noDocsMessage: 'No registration documents uploaded yet.',
+  },
+} as const;

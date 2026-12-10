@@ -42,6 +42,22 @@ export type AdminCompanyItem = components['schemas']['AdminCompanyItemDto'];
 export type AdminCompanyListEnvelope = components['schemas']['AdminCompanyListEnvelopeDto'];
 export type AdminCompanyDetailEnvelope = components['schemas']['AdminCompanyDetailEnvelopeDto'];
 
+export type CreateCompanyInput = components['schemas']['ApiCreateCompanyDto'];
+export type UploadCompanyDocInput = components['schemas']['ApiUploadCompanyDocDto'];
+export type InviteRecruiterInput = components['schemas']['ApiInviteRecruiterDto'];
+export type AcceptRecruiterInviteInput = components['schemas']['ApiAcceptRecruiterInviteDto'];
+export type VerifyCompanyDecisionInput = components['schemas']['ApiVerifyCompanyDecisionDto'];
+export type CompanyView = components['schemas']['CompanyViewDto'];
+export type MyCompanyEnvelope = components['schemas']['MyCompanyEnvelopeDto'];
+export type CompanyDocumentView = components['schemas']['CompanyDocumentViewDto'];
+export type CompanyDocumentEnvelope = components['schemas']['CompanyDocumentEnvelopeDto'];
+export type RecruiterInviteCreatedEnvelope =
+  components['schemas']['RecruiterInviteCreatedEnvelopeDto'];
+export type VerifiedCompanyProbeEnvelope = components['schemas']['VerifiedCompanyProbeEnvelopeDto'];
+export type AdminVerificationCompany = components['schemas']['AdminVerificationCompanyDto'];
+export type AdminVerificationQueueEnvelope =
+  components['schemas']['AdminVerificationQueueEnvelopeDto'];
+
 export interface AdminLoginVerifyOtpEnvelope {
   success: true;
   data: {
@@ -189,6 +205,18 @@ export interface ApiClient {
   adminGetUserDetail(userId: string): Promise<AdminUserDetailEnvelope>;
   adminListCompanies(filters?: AdminCompanyFilters): Promise<AdminCompanyListEnvelope>;
   adminGetCompanyDetail(companyId: string): Promise<AdminCompanyDetailEnvelope>;
+  createCompany(input: CreateCompanyInput): Promise<MyCompanyEnvelope>;
+  getMyCompany(): Promise<MyCompanyEnvelope>;
+  uploadCompanyDocument(input: UploadCompanyDocInput): Promise<CompanyDocumentEnvelope>;
+  resubmitCompany(): Promise<MyCompanyEnvelope>;
+  inviteRecruiter(input: InviteRecruiterInput): Promise<RecruiterInviteCreatedEnvelope>;
+  acceptRecruiterInvite(input: AcceptRecruiterInviteInput): Promise<MyCompanyEnvelope>;
+  getVerifiedCompanyStatus(): Promise<VerifiedCompanyProbeEnvelope>;
+  adminListVerificationQueue(status?: string): Promise<AdminVerificationQueueEnvelope>;
+  adminDecideCompanyVerification(
+    companyId: string,
+    input: VerifyCompanyDecisionInput,
+  ): Promise<AdminCompanyDetailEnvelope>;
 }
 
 function buildQueryString(params?: Record<string, string | number | undefined>): string {
@@ -407,6 +435,41 @@ export function createApiClient(options: CreateApiClientOptions): ApiClient {
       return requestJson<AdminCompanyDetailEnvelope>(
         'GET',
         `/v1/admin/companies/${encodeURIComponent(companyId)}`,
+      );
+    },
+    createCompany(input) {
+      return requestJson<MyCompanyEnvelope>('POST', '/v1/companies', input);
+    },
+    getMyCompany() {
+      return requestJson<MyCompanyEnvelope>('GET', '/v1/companies/me');
+    },
+    uploadCompanyDocument(input) {
+      return requestJson<CompanyDocumentEnvelope>('POST', '/v1/companies/me/documents', input);
+    },
+    resubmitCompany() {
+      return requestJson<MyCompanyEnvelope>('POST', '/v1/companies/me/resubmit', {});
+    },
+    inviteRecruiter(input) {
+      return requestJson<RecruiterInviteCreatedEnvelope>('POST', '/v1/companies/me/invites', input);
+    },
+    acceptRecruiterInvite(input) {
+      return requestJson<MyCompanyEnvelope>('POST', '/v1/companies/invites/accept', input);
+    },
+    getVerifiedCompanyStatus() {
+      return requestJson<VerifiedCompanyProbeEnvelope>('GET', '/v1/companies/me/verified-status');
+    },
+    adminListVerificationQueue(status) {
+      const qs = buildQueryString(status ? { status } : undefined);
+      return requestJson<AdminVerificationQueueEnvelope>(
+        'GET',
+        `/v1/admin/verification/companies${qs}`,
+      );
+    },
+    adminDecideCompanyVerification(companyId, input) {
+      return requestJson<AdminCompanyDetailEnvelope>(
+        'POST',
+        `/v1/admin/verification/companies/${encodeURIComponent(companyId)}/decision`,
+        input,
       );
     },
   };

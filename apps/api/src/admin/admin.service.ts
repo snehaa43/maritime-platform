@@ -1,14 +1,16 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { type Prisma } from '@maritime/db';
+import { Inject, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import { CompanyVerificationStatus, type Prisma } from '@maritime/db';
 import {
   type AdminAuditLogQueryDto,
   type AdminCompanyQueryDto,
   type AdminUserQueryDto,
+  type VerifyCompanyDecisionDto,
 } from '@maritime/validation';
 import { AuditService } from '../audit/audit.service';
 import { type AuthenticatedPrincipal } from '../auth/decorators/current-user.decorator';
 import { type OtpRequestContext } from '../auth/services/otp.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { type IStorageProvider, STORAGE_PROVIDER } from '../storage/storage-provider.interface';
 import { type AdminAuditLogListDataDto } from './dto/admin-portal-swagger.dto';
 
 @Injectable()
@@ -16,6 +18,7 @@ export class AdminService {
   constructor(
     private readonly prismaService: PrismaService,
     private readonly auditService: AuditService,
+    @Optional() @Inject(STORAGE_PROVIDER) private readonly storageProvider?: IStorageProvider,
   ) {}
 
   async listAuditLogs(
@@ -343,6 +346,124 @@ export class AdminService {
       verifiedAt: company.verifiedAt ? company.verifiedAt.toISOString() : null,
       rejectionReason: company.rejectionReason,
       createdAt: company.createdAt.toISOString(),
+    };
+  }
+
+  async listVerificationQueue(
+    actor: AuthenticatedPrincipal,
+    status: CompanyVerificationStatus | undefined,
+    context: OtpRequestContext,
+  ) {
+    const targetStatus = status ?? CompanyVerificationStatus.PENDING;
+    const companies = await this.prismaService.db.company.findMany({
+      where: { verificationStatus: targetStatus },
+      orderBy: [{ createdAt: 'asc' }],
+      include: {
+        documents: { orderBy: { createdAt: 'desc' } },
+      },
+    });
+
+    await this.auditService.log({
+      actorUserId: actor.userId,
+      actorRole: actor.role,
+      action: 'ADMIN_VERIFICATION_QUEUE_VIEWED',
+      resource: 'companies',
+      afterData: { status: targetStatus, count: companies.length },
+      ipAddress: context.ipAddress,
+      userAgent: context.userAgent ?? null,
+      requestId: context.requestId ?? null,
+    });
+
+    const items = await Promise.all(
+      companies.map(async (c) => ({
+        id: c.id,
+        legalName: c.legalName,
+        registrationNumber: c.registrationNumber,
+        website: c.website,
+        businessEmail: c.businessEmail,
+        verificationStatus: c.verificationStatus,
+        requiresExtraProof: c.requiresExtraProof,
+        verifiedAt: c.verifiedAt ? c.verifiedAt.toISOString() : null,
+        rejectionReason: c.rejectionReason,
+        createdAt: c.createdAt.toISOString(),
+        documents: await Promise.all(
+          c.documents.map(async (doc) => ({
+            id: doc.id,
+            fileName: doc.fileName,
+            mimeType: doc.mimeType,
+            sizeBytes: doc.sizeBytes,
+            signedUrl: this.storageProvider
+              ? await this.storageProvider.getSignedDownloadUrl({
+                  key: doc.storageKey,
+                  expiresInSeconds: 300,
+                  fileName: doc.fileName,
+                })
+              : '',
+            createdAt: doc.createdAt.toISOString(),
+          })),
+        ),
+      })),
+    );
+
+    return { items };
+  }
+
+  async decideCompanyVerification(
+    actor: AuthenticatedPrincipal,
+    companyId: string,
+    dto: VerifyCompanyDecisionDto,
+    context: OtpRequestContext,
+  ) {
+    const existing = await this.prismaService.db.company.findUnique({ where: { id: companyId } });
+    if (!existing) {
+      throw new NotFoundException({ code: 'COMPANY_NOT_FOUND', message: 'Company not found.' });
+    }
+
+    const approved = dto.decision === 'APPROVE';
+    const nextStatus = approved
+      ? CompanyVerificationStatus.VERIFIED
+      : CompanyVerificationStatus.REJECTED;
+
+    const updated = await this.prismaService.db.company.update({
+      where: { id: companyId },
+      data: {
+        verificationStatus: nextStatus,
+        verifiedAt: approved ? new Date() : null,
+        rejectionReason: approved ? null : dto.reason.trim(),
+      },
+    });
+
+    await this.auditService.log({
+      actorUserId: actor.userId,
+      actorRole: actor.role,
+      action: approved ? 'ADMIN_COMPANY_VERIFIED' : 'ADMIN_COMPANY_REJECTED',
+      resource: 'companies',
+      targetId: companyId,
+      beforeData: {
+        verificationStatus: existing.verificationStatus,
+        rejectionReason: existing.rejectionReason,
+      },
+      afterData: {
+        verificationStatus: updated.verificationStatus,
+        rejectionReason: updated.rejectionReason,
+        reason: dto.reason.trim(),
+      },
+      ipAddress: context.ipAddress,
+      userAgent: context.userAgent ?? null,
+      requestId: context.requestId ?? null,
+    });
+
+    return {
+      id: updated.id,
+      legalName: updated.legalName,
+      registrationNumber: updated.registrationNumber,
+      website: updated.website,
+      businessEmail: updated.businessEmail,
+      verificationStatus: updated.verificationStatus,
+      requiresExtraProof: updated.requiresExtraProof,
+      verifiedAt: updated.verifiedAt ? updated.verifiedAt.toISOString() : null,
+      rejectionReason: updated.rejectionReason,
+      createdAt: updated.createdAt.toISOString(),
     };
   }
 }
