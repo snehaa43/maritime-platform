@@ -1,35 +1,52 @@
-import { createApiClient } from '@maritime/contracts';
-import { UI_PACKAGE_METADATA } from '@maritime/ui';
-import { getAdminEnv } from '../lib/env';
+'use client';
 
-export const dynamic = 'force-dynamic';
+import Link from 'next/link';
+import { Badge, Card } from '@maritime/ui';
+import { AdminShell } from '../components/admin-shell';
+import { ADMIN_COPY } from '../copy/admin';
 
-export default async function AdminHomePage() {
-  const env = getAdminEnv();
-  const apiClient = createApiClient({ baseUrl: env.NEXT_PUBLIC_API_URL });
-
-  let apiHealth = 'unreachable';
-  try {
-    const health = await apiClient.getHealth();
-    apiHealth = `${health.data.status} (db: ${health.data.database})`;
-  } catch {
-    apiHealth = 'unreachable';
-  }
-
+export default function AdminHomePage() {
   return (
-    <main>
-      <h1>{env.NEXT_PUBLIC_APP_NAME}</h1>
-      <p>Phase 0 non-UI foundation scaffold. Separate admin deployment surface.</p>
-      <dl>
-        <dt>Portal</dt>
-        <dd>Internal Admin Portal (Phase 3+ features)</dd>
-        <dt>API Health</dt>
-        <dd>{apiHealth}</dd>
-        <dt>UI Package</dt>
-        <dd>
-          {UI_PACKAGE_METADATA.packageName} ({UI_PACKAGE_METADATA.designStatus})
-        </dd>
-      </dl>
-    </main>
+    <AdminShell activePath="/">
+      {() => (
+        <div className="space-y-6">
+          <Card title={ADMIN_COPY.overview.title} subtitle={ADMIN_COPY.overview.subtitle}>
+            <Badge tone="navy">{ADMIN_COPY.overview.securityBadge}</Badge>
+          </Card>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <Card title={ADMIN_COPY.overview.usersCardTitle}>
+              <p className="mb-4 text-xs text-[#475569]">{ADMIN_COPY.overview.usersCardDesc}</p>
+              <Link
+                href="/users"
+                className="inline-flex h-9 items-center rounded-lg bg-[#0B2545] px-3 text-xs font-semibold text-white hover:bg-[#133B6A]"
+              >
+                {ADMIN_COPY.overview.openCta}
+              </Link>
+            </Card>
+
+            <Card title={ADMIN_COPY.overview.companiesCardTitle}>
+              <p className="mb-4 text-xs text-[#475569]">{ADMIN_COPY.overview.companiesCardDesc}</p>
+              <Link
+                href="/companies"
+                className="inline-flex h-9 items-center rounded-lg bg-[#0B2545] px-3 text-xs font-semibold text-white hover:bg-[#133B6A]"
+              >
+                {ADMIN_COPY.overview.openCta}
+              </Link>
+            </Card>
+
+            <Card title={ADMIN_COPY.overview.auditCardTitle}>
+              <p className="mb-4 text-xs text-[#475569]">{ADMIN_COPY.overview.auditCardDesc}</p>
+              <Link
+                href="/audit-logs"
+                className="inline-flex h-9 items-center rounded-lg bg-[#0B2545] px-3 text-xs font-semibold text-white hover:bg-[#133B6A]"
+              >
+                {ADMIN_COPY.overview.openCta}
+              </Link>
+            </Card>
+          </div>
+        </div>
+      )}
+    </AdminShell>
   );
 }

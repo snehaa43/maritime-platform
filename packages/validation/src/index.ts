@@ -1,5 +1,6 @@
 import 'reflect-metadata';
 
+export * from './admin-dtos';
 export * from './auth-dtos';
 export * from './auth-validators';
 export * from './common-dtos';

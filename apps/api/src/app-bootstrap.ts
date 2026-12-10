@@ -1,5 +1,6 @@
 import { type INestApplication, ValidationPipe, VersioningType } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
+import { AdminModule } from './admin/admin.module';
 import { AdminAuthModule } from './admin-auth/admin-auth.module';
 import { AuthModule } from './auth/auth.module';
 import { GlobalHttpExceptionFilter } from './common/filters/http-exception.filter';
@@ -16,6 +17,7 @@ export const API_FEATURE_MODULES = [
   HealthModule,
   AuthModule,
   AdminAuthModule,
+  AdminModule,
   LookupsModule,
   ProfilesModule,
 ] as const;

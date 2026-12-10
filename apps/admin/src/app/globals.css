@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@plugin 'tailwindcss-react-aria-components';
+@source '../../../../packages/ui/src';
+@import '@maritime/ui/styles.css';
+
+body {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}

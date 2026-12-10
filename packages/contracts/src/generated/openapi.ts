@@ -469,6 +469,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search and paginate immutable audit logs */
+        get: operations["AdminController_listAuditLogs_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search, filter, and paginate users */
+        get: operations["AdminController_listUsers_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** View user detail and linked applicant profile summary */
+        get: operations["AdminController_getUserDetail_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/companies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search, filter, and paginate registered companies */
+        get: operations["AdminController_listCompanies_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/companies/{companyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** View company details */
+        get: operations["AdminController_getCompanyDetail_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/lookups/profile-options": {
         parameters: {
             query?: never;
@@ -836,6 +921,123 @@ export interface components {
         ApiReasonBodyDto: {
             /** @example Security policy violation */
             reason: string;
+        };
+        AdminAuditLogItemDto: {
+            id: string;
+            actorUserId: string | null;
+            actorEmail: string | null;
+            /** @enum {string|null} */
+            actorRole: "APPLICANT" | "RECRUITER" | "COMPANY_ADMIN" | "SUPER_ADMIN" | "VERIFICATION_OFFICER" | "SUPPORT_AGENT" | "FINANCE" | null;
+            action: string;
+            resource: string;
+            targetId: string | null;
+            beforeData: Record<string, never> | null;
+            afterData: Record<string, never> | null;
+            ipAddress: string | null;
+            requestId: string | null;
+            createdAt: string;
+        };
+        PaginationMetaDto: {
+            /** @example 1 */
+            page: number;
+            /** @example 20 */
+            limit: number;
+            /** @example 42 */
+            total: number;
+            /** @example 3 */
+            totalPages: number;
+        };
+        AdminAuditLogListDataDto: {
+            items: components["schemas"]["AdminAuditLogItemDto"][];
+            pagination: components["schemas"]["PaginationMetaDto"];
+        };
+        AdminAuditLogListEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["AdminAuditLogListDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        AdminUserListItemDto: {
+            id: string;
+            /** @enum {string} */
+            role: "APPLICANT" | "RECRUITER" | "COMPANY_ADMIN" | "SUPER_ADMIN" | "VERIFICATION_OFFICER" | "SUPPORT_AGENT" | "FINANCE";
+            email: string | null;
+            phone: string | null;
+            /** @enum {string} */
+            status: "ACTIVE" | "SUSPENDED";
+            totpEnabled: boolean;
+            applicantName: string | null;
+            createdAt: string;
+        };
+        AdminUserListDataDto: {
+            items: components["schemas"]["AdminUserListItemDto"][];
+            pagination: components["schemas"]["PaginationMetaDto"];
+        };
+        AdminUserListEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["AdminUserListDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        AdminUserProfileSummaryDto: {
+            profileId: string;
+            fullName: string;
+            isStudent: boolean;
+            nationality: string;
+            departmentName: string | null;
+            rankName: string | null;
+            seaServiceCount: number;
+        };
+        AdminUserDetailDto: {
+            id: string;
+            /** @enum {string} */
+            role: "APPLICANT" | "RECRUITER" | "COMPANY_ADMIN" | "SUPER_ADMIN" | "VERIFICATION_OFFICER" | "SUPPORT_AGENT" | "FINANCE";
+            email: string | null;
+            phone: string | null;
+            emailVerifiedAt: string | null;
+            phoneVerifiedAt: string | null;
+            /** @enum {string} */
+            status: "ACTIVE" | "SUSPENDED";
+            totpEnabled: boolean;
+            totpEnabledAt: string | null;
+            activeSessionCount: number;
+            applicantProfile: components["schemas"]["AdminUserProfileSummaryDto"] | null;
+            createdAt: string;
+        };
+        AdminUserDetailEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["AdminUserDetailDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        AdminCompanyItemDto: {
+            id: string;
+            legalName: string;
+            registrationNumber: string;
+            website: string;
+            businessEmail: string;
+            /** @enum {string} */
+            verificationStatus: "PENDING" | "VERIFIED" | "REJECTED";
+            requiresExtraProof: boolean;
+            verifiedAt: string | null;
+            rejectionReason: string | null;
+            createdAt: string;
+        };
+        AdminCompanyListDataDto: {
+            items: components["schemas"]["AdminCompanyItemDto"][];
+            pagination: components["schemas"]["PaginationMetaDto"];
+        };
+        AdminCompanyListEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["AdminCompanyListDataDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
+        };
+        AdminCompanyDetailEnvelopeDto: {
+            /** @example true */
+            success: boolean;
+            data: components["schemas"]["AdminCompanyItemDto"];
+            meta: components["schemas"]["ResponseMetaDto"];
         };
         DepartmentLookupDto: {
             id: string;
@@ -1667,6 +1869,126 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AdminController_listAuditLogs_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                search?: string;
+                actorUserId?: string;
+                action?: string;
+                resource?: string;
+                targetId?: string;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAuditLogListEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AdminController_listUsers_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                search?: string;
+                role?: "APPLICANT" | "RECRUITER" | "COMPANY_ADMIN" | "SUPER_ADMIN" | "VERIFICATION_OFFICER" | "SUPPORT_AGENT" | "FINANCE";
+                status?: "ACTIVE" | "SUSPENDED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUserListEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AdminController_getUserDetail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUserDetailEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AdminController_listCompanies_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                search?: string;
+                verificationStatus?: "PENDING" | "VERIFIED" | "REJECTED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCompanyListEnvelopeDto"];
+                };
+            };
+        };
+    };
+    AdminController_getCompanyDetail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                companyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCompanyDetailEnvelopeDto"];
+                };
             };
         };
     };

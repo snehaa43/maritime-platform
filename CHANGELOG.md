@@ -4,6 +4,12 @@ All notable changes to this project follow [Conventional Commits](https://www.co
 
 ## [Unreleased]
 
+### Phase 3 – Admin Portal Foundation
+
+- `feat(admin)`: add `Company` & `CompanyVerificationStatus` Prisma schema + migration `20261210140000_phase3_admin_portal_companies`.
+- `feat(admin)`: add `AdminModule` (`/v1/admin/audit-logs`, `/v1/admin/users*`, `/v1/admin/companies*`) enforcing admin MFA cookies, DB policy RBAC, and audit logging on every read.
+- `feat(admin)`: add `apps/admin` portal UI (`/login` 3-step MFA, overview `/`, `/users`, `/users/[userId]`, `/companies`, `/companies/[companyId]`, `/audit-logs`) backed by `@maritime/contracts` and `@maritime/ui`.
+
 ### Phase 2 – Applicant Profile
 
 - `feat(profile)`: add DB-backed `Department`, `Rank`, and `VesselType` lookup tables with starter maritime taxonomy seed (`seedLookups`).

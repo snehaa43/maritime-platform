@@ -1,5 +1,5 @@
-// Phase 0 + Phase 1 (Auth) + Phase 2 (Applicant Profile) Schema
-// Business models from Phase 4+ (Company, Job, Application, Quota, Billing, Vault) are excluded until their phase.
+// Phase 0 + Phase 1 (Auth) + Phase 2 (Applicant Profile) + Phase 3 (Admin Portal Companies) Schema
+// Business models from Phase 4+ (CompanyMember, Job, Application, Quota, Billing, Vault) are excluded until their phase.
 
 generator client {
   provider     = "prisma-client"
@@ -49,6 +49,12 @@ enum OtpStatus {
 enum ConsentType {
   TERMS_AND_PRIVACY
   RECRUITER_CONTACT_VISIBILITY
+}
+
+enum CompanyVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
 }
 
 /// Phase 0 infrastructure table used to verify Prisma migrations, seeding,
@@ -355,4 +361,23 @@ model SeaService {
   @@index([vesselTypeId])
   @@index([rankId])
   @@map("sea_services")
+}
+
+model Company {
+  id                 String                    @id @default(cuid())
+  legalName          String                    @map("legal_name")
+  registrationNumber String                    @unique @map("registration_number")
+  website            String
+  businessEmail      String                    @map("business_email")
+  verificationStatus CompanyVerificationStatus @default(PENDING) @map("verification_status")
+  requiresExtraProof Boolean                   @default(false) @map("requires_extra_proof")
+  verifiedAt         DateTime?                 @map("verified_at")
+  rejectionReason    String?                   @map("rejection_reason")
+  createdAt          DateTime                  @default(now()) @map("created_at")
+  updatedAt          DateTime                  @updatedAt @map("updated_at")
+
+  @@index([verificationStatus, createdAt])
+  @@index([legalName])
+  @@index([businessEmail])
+  @@map("companies")
 }
