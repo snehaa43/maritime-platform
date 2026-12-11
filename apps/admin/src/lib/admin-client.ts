@@ -21,10 +21,20 @@ export function getOrCreateAdminDeviceId(): string | undefined {
   return existing;
 }
 
+function getAdminApiBaseUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (configured) {
+    return configured;
+  }
+  if (typeof window !== 'undefined') {
+    return window.location.origin;
+  }
+  return 'http://localhost:4000';
+}
+
 export function createAdminApiClient() {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
   return createApiClient({
-    baseUrl,
+    baseUrl: getAdminApiBaseUrl(),
     getCsrfToken: () => readCookie('mp_csrf'),
     getDeviceId: () => getOrCreateAdminDeviceId(),
   });

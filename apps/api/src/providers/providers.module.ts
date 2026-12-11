@@ -11,7 +11,8 @@ import { SMS_PROVIDER } from './sms/sms-provider.interface';
 function isDevDummyFallbackEnabled(configService: ConfigService): boolean {
   const nodeEnv = configService.get<string>('NODE_ENV');
   const dummyMode = configService.get<boolean>('DEV_AUTH_DUMMY_MODE') === true;
-  return nodeEnv === NodeEnv.Development && dummyMode;
+  const demoAllowed = configService.get<boolean>('ALLOW_DEMO_DEPLOYMENT') === true;
+  return dummyMode && (nodeEnv === NodeEnv.Development || demoAllowed);
 }
 
 function hasResendCredentials(configService: ConfigService): boolean {

@@ -47,7 +47,7 @@ export async function seedDemoUsers(prisma: PrismaClient): Promise<{
   createdEmails: string[];
   existingEmails: string[];
 }> {
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_DEPLOYMENT !== 'true') {
     throw new Error('Refusing to seed dummy accounts when NODE_ENV=production.');
   }
 

@@ -7,6 +7,7 @@ import { type Express } from 'express';
 import helmet from 'helmet';
 import { configureAppPipeline } from './app-bootstrap';
 import { AppModule } from './app.module';
+import { resolveAllowedCorsOrigins } from './config/env.config';
 import { createOpenApiDocument } from './openapi/openapi-document';
 
 async function bootstrap(): Promise<void> {
@@ -20,11 +21,7 @@ async function bootstrap(): Promise<void> {
 
   configureAppPipeline(app);
 
-  const corsOrigins = configService
-    .getOrThrow<string>('CORS_ORIGINS')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter((origin) => origin.length > 0);
+  const corsOrigins = resolveAllowedCorsOrigins(configService);
 
   app.enableCors({
     origin: corsOrigins,

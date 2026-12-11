@@ -185,6 +185,10 @@ export class ApiEnvSchema {
   @IsBoolean()
   DEV_AUTH_DUMMY_MODE = false;
 
+  @ParseEnvBoolean()
+  @IsBoolean()
+  ALLOW_DEMO_DEPLOYMENT = false;
+
   @TrimString()
   @IsOptional()
   @Matches(/^\d{6}$/, {
@@ -259,6 +263,10 @@ export class DbEnvSchema {
   @ParseEnvBoolean()
   @IsBoolean()
   SEED_DEMO_USERS = false;
+
+  @ParseEnvBoolean()
+  @IsBoolean()
+  ALLOW_DEMO_DEPLOYMENT = false;
 
   @TrimString()
   @IsOptional()

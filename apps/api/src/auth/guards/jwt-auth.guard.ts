@@ -9,6 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import { UserStatus } from '@maritime/db';
 import { PrismaService } from '../../prisma/prisma.service';
+import { resolveAllowedCorsOrigins } from '../../config/env.config';
 import { IS_ADMIN_ROUTE_KEY } from '../decorators/admin-route.decorator';
 import { type AuthenticatedRequest } from '../decorators/current-user.decorator';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
@@ -33,12 +34,7 @@ export class JwtAuthGuard implements CanActivate {
     private readonly prismaService: PrismaService,
     configService: ConfigService,
   ) {
-    const origins = configService
-      .getOrThrow<string>('CORS_ORIGINS')
-      .split(',')
-      .map((o) => o.trim())
-      .filter((o) => o.length > 0);
-    this.allowedOrigins = new Set(origins);
+    this.allowedOrigins = new Set(resolveAllowedCorsOrigins(configService));
     this.adminAllowedIps = configService.get<string>('ADMIN_ALLOWED_IPS');
   }
 

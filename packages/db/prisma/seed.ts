@@ -77,13 +77,15 @@ async function main(): Promise<void> {
       );
     }
 
-    if (env.SEED_DEMO_USERS && env.NODE_ENV !== NodeEnv.Production) {
+    if (env.SEED_DEMO_USERS && (env.NODE_ENV !== NodeEnv.Production || env.ALLOW_DEMO_DEPLOYMENT)) {
       const demoResult = await seedDemoUsers(prisma);
       console.info(
         `Demo users seed result: created=[${demoResult.createdEmails.join(', ')}], existing=[${demoResult.existingEmails.join(', ')}].`,
       );
     } else if (env.SEED_DEMO_USERS && env.NODE_ENV === NodeEnv.Production) {
-      console.warn('SEED_DEMO_USERS ignored because NODE_ENV=production.');
+      console.warn(
+        'SEED_DEMO_USERS ignored because NODE_ENV=production without ALLOW_DEMO_DEPLOYMENT=true.',
+      );
     }
 
     console.info('Seeded RBAC roles, permissions, and Phase 1 metadata.');
