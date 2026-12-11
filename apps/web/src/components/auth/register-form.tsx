@@ -28,7 +28,6 @@ export function RegisterForm() {
   const [channel, setChannel] = useState<ChannelOption>('EMAIL');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [acceptVisibility, setAcceptVisibility] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -40,7 +39,6 @@ export function RegisterForm() {
     const sample = createDummySignupValues(role);
     setEmail(sample.email);
     setPhone(sample.phone);
-    setPassword(sample.password);
     setAcceptTerms(true);
     setAcceptVisibility(true);
     setErrorMessage(null);
@@ -59,14 +57,12 @@ export function RegisterForm() {
     try {
       await ensureCsrfCookie();
       const client = createBrowserApiClient();
-      const trimmedPassword = password.trim();
       const target = channel === 'EMAIL' ? email.trim() : phone.trim();
 
       const res = await client.startRegistration({
         channel,
         ...(channel === 'EMAIL' ? { email: target } : { phone: target }),
         role,
-        ...(trimmedPassword.length > 0 ? { password: trimmedPassword } : {}),
         acceptTerms,
         acceptRecruiterVisibility: acceptVisibility,
       });
@@ -79,7 +75,6 @@ export function RegisterForm() {
         resendCooldownSeconds: res.data.resendCooldownSeconds,
         registerPayload: {
           role,
-          ...(trimmedPassword.length > 0 ? { password: trimmedPassword } : {}),
           acceptTerms,
           acceptRecruiterVisibility: acceptVisibility,
         },
@@ -211,17 +206,6 @@ export function RegisterForm() {
             onChange={setPhone}
           />
         )}
-
-        <TextField
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          label={AUTH_COPY.register.passwordLabel}
-          placeholder={AUTH_COPY.register.passwordPlaceholder}
-          description={AUTH_COPY.register.passwordHint}
-          value={password}
-          onChange={setPassword}
-        />
 
         <div className="space-y-2.5 pt-1">
           <CheckboxField isSelected={acceptTerms} onChange={setAcceptTerms}>

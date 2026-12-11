@@ -131,9 +131,6 @@ export function VerifyOtpForm() {
               channel: currentPending.channel,
               ...identifierPayload,
               role: currentPending.registerPayload.role,
-              ...(currentPending.registerPayload.password
-                ? { password: currentPending.registerPayload.password }
-                : {}),
               acceptTerms: currentPending.registerPayload.acceptTerms,
               acceptRecruiterVisibility: currentPending.registerPayload.acceptRecruiterVisibility,
             })

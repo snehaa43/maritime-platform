@@ -36,7 +36,6 @@ export function LoginAndSessionPanel() {
   const [linkTarget, setLinkTarget] = useState('');
   const [linkCode, setLinkCode] = useState('');
   const [linkOtpSent, setLinkOtpSent] = useState(false);
-  const [newPassword, setNewPassword] = useState('');
 
   const refreshAccountState = useCallback(async () => {
     try {
@@ -190,22 +189,6 @@ export function LoginAndSessionPanel() {
     }
   }
 
-  async function handleSavePassword(event: FormEvent<HTMLFormElement>): Promise<void> {
-    event.preventDefault();
-    setErrorMessage(null);
-    setStatusMessage(null);
-    try {
-      await ensureCsrfCookie();
-      const client = createBrowserApiClient();
-      await client.setPassword({ password: newPassword });
-      setNewPassword('');
-      setStatusMessage(AUTH_COPY.account.passwordSaved);
-      await refreshAccountState();
-    } catch (error) {
-      setErrorMessage(formatApiErrorMessage(error));
-    }
-  }
-
   if (isLoadingSession) {
     return <div className="p-6 text-sm text-[#475569]">...</div>;
   }
@@ -242,14 +225,6 @@ export function LoginAndSessionPanel() {
             <dt className="text-[#64748B]">{AUTH_COPY.account.phoneLabel}</dt>
             <dd className="font-medium text-[#0F172A]">
               {currentUser.phone ?? AUTH_COPY.account.notLinked}
-            </dd>
-          </div>
-          <div className="flex justify-between gap-2">
-            <dt className="text-[#64748B]">{AUTH_COPY.account.passwordLabel}</dt>
-            <dd className="font-medium text-[#0F172A]">
-              {currentUser.hasPassword
-                ? AUTH_COPY.account.passwordSet
-                : AUTH_COPY.account.passwordNotSet}
             </dd>
           </div>
         </dl>
@@ -367,29 +342,6 @@ export function LoginAndSessionPanel() {
           </div>
         ) : null}
 
-        <form
-          onSubmit={(event) => {
-            void handleSavePassword(event);
-          }}
-          className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3.5"
-        >
-          <h3 className="text-xs font-semibold text-[#0F172A]">
-            {AUTH_COPY.account.passwordSectionTitle}
-          </h3>
-          <TextField
-            name="newPassword"
-            type="password"
-            isRequired
-            label={AUTH_COPY.login.passwordLabel}
-            description={AUTH_COPY.register.passwordHint}
-            value={newPassword}
-            onChange={setNewPassword}
-          />
-          <Button type="submit" size="md" variant="secondary" className="w-full">
-            {AUTH_COPY.account.passwordSaveButton}
-          </Button>
-        </form>
-
         <div className="space-y-2">
           <h3 className="text-xs font-semibold text-[#0F172A]">
             {AUTH_COPY.account.sessionsTitle} ({sessions.length})
@@ -448,14 +400,9 @@ export function LoginAndSessionPanel() {
   function handleApplyDemoPreset(presetId: DemoPresetAccount['id']): void {
     const preset = DEMO_LOGIN_PRESETS[presetId];
     setErrorMessage(null);
+    setLoginMode('EMAIL_OTP');
     setEmail(preset.email);
-    setPhone(preset.phone ?? '');
-
-    if (loginMode === 'PHONE_OTP' && preset.phone) {
-      setPhone(preset.phone);
-    } else if (loginMode === 'PHONE_OTP' && !preset.phone) {
-      setLoginMode('EMAIL_OTP');
-    }
+    setPhone('');
   }
 
   return (
@@ -522,32 +469,15 @@ export function LoginAndSessionPanel() {
             <p className="text-[11px] font-semibold text-[#475569]">
               {AUTH_COPY.demo.loginHeading}
             </p>
-            <div className="grid grid-cols-3 gap-1.5">
-              <Button
-                type="button"
-                size="md"
-                variant="secondary"
-                onPress={() => handleApplyDemoPreset('seafarer')}
-              >
-                {AUTH_COPY.demo.fillSeafarerButton}
-              </Button>
-              <Button
-                type="button"
-                size="md"
-                variant="secondary"
-                onPress={() => handleApplyDemoPreset('recruiter')}
-              >
-                {AUTH_COPY.demo.fillRecruiterButton}
-              </Button>
-              <Button
-                type="button"
-                size="md"
-                variant="secondary"
-                onPress={() => handleApplyDemoPreset('seafarer_otp')}
-              >
-                {AUTH_COPY.demo.fillOtpSeafarerButton}
-              </Button>
-            </div>
+            <Button
+              type="button"
+              size="md"
+              variant="secondary"
+              className="w-full"
+              onPress={() => handleApplyDemoPreset('marine')}
+            >
+              {AUTH_COPY.demo.fillDemoButton}
+            </Button>
             <p className="text-[11px] text-[#64748B]">{AUTH_COPY.demo.otpHint}</p>
           </div>
         ) : null}

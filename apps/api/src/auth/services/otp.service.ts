@@ -123,12 +123,13 @@ export class OtpService {
 
     const nodeEnv = configService.get<string>('NODE_ENV');
     const dummyMode = configService.get<boolean>('DEV_AUTH_DUMMY_MODE') === true;
+    const demoAllowed = configService.get<boolean>('ALLOW_DEMO_DEPLOYMENT') === true;
     const hasResend = Boolean(
       configService.get<string>('RESEND_API_KEY')?.trim() &&
       configService.get<string>('EMAIL_FROM')?.trim(),
     );
     this.fixedDevEmailOtp =
-      nodeEnv === NodeEnv.Development && dummyMode && !hasResend
+      (nodeEnv === NodeEnv.Development || demoAllowed) && dummyMode && !hasResend
         ? configService.get<string>('DEV_DUMMY_OTP_CODE')?.trim() || '123456'
         : null;
   }

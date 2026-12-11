@@ -16,7 +16,7 @@ Phase 0 operational procedures for local setup, database migrations, and CI chec
 
 ## Runbooks
 
-- [Local Development Dummy Auth & Seeded Accounts](./dev-dummy-auth.md) — Seeded non-production accounts, `DEV_AUTH_DUMMY_MODE` OTP fallback (`123456`), web quick-fill controls, and switching to Resend / Message Central.
+- [Demo Auth & Seeded Account (OTP-Only)](./dev-dummy-auth.md) — Single OTP-only demo account (`marine@example.com`), `DEV_AUTH_DUMMY_MODE` OTP fallback (`123456`), web quick-fill controls, and switching to Resend / Message Central.
 
 ## CI Failure Troubleshooting
 

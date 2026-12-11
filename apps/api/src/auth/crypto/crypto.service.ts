@@ -9,7 +9,6 @@ import {
 } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import argon2 from 'argon2';
 
 @Injectable()
 export class CryptoService {
@@ -26,11 +25,13 @@ export class CryptoService {
   }
 
   async hashPassword(password: string): Promise<string> {
+    const argon2 = (await import('argon2')).default;
     return argon2.hash(password, { type: argon2.argon2id });
   }
 
   async verifyPassword(hash: string, password: string): Promise<boolean> {
     try {
+      const argon2 = (await import('argon2')).default;
       return await argon2.verify(hash, password);
     } catch {
       return false;

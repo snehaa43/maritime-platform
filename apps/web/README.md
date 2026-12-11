@@ -10,7 +10,7 @@ Next.js (App Router) web application for applicant and recruiter portals (Phases
 
 See [apps/web/.env.example](./.env.example).
 
-Set `NEXT_PUBLIC_DEMO_AUTH_ENABLED=true` in local `apps/web/.env` to display one-click dummy signup/login fill helpers alongside the seeded accounts documented in [docs/runbooks/dev-dummy-auth.md](../../docs/runbooks/dev-dummy-auth.md).
+Set `NEXT_PUBLIC_DEMO_AUTH_ENABLED=true` in local `apps/web/.env` to display the one-click OTP demo helper (`marine@example.com` / code `123456`) documented in [docs/runbooks/dev-dummy-auth.md](../../docs/runbooks/dev-dummy-auth.md).
 
 ## Scripts
 

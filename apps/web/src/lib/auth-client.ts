@@ -14,7 +14,6 @@ export interface PendingOtpState {
   resendCooldownSeconds: number;
   registerPayload?: {
     role: 'APPLICANT' | 'RECRUITER';
-    password?: string;
     acceptTerms: boolean;
     acceptRecruiterVisibility: boolean;
   };
