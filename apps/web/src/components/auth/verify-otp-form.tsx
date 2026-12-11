@@ -188,6 +188,10 @@ export function VerifyOtpForm() {
 
       {showDemoControls ? (
         <div className="space-y-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
+          <p className="text-[11px] font-semibold text-[#475569]">
+            Demo OTP for <span className="text-[#0F172A]">{currentPending.target}</span>:{' '}
+            <span className="text-[#0F172A]">{DEMO_DEV_OTP_CODE}</span>
+          </p>
           <p className="text-[11px] text-[#475569]">{AUTH_COPY.demo.otpHint}</p>
           <Button
             type="button"

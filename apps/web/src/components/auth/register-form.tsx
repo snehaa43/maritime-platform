@@ -12,7 +12,8 @@ import {
   savePendingOtpState,
   useBrowserSessionUser,
 } from '../../lib/auth-client';
-import { getPostAuthRoute } from '../../lib/demo-auth';
+import { DEMO_DEV_OTP_CODE, getPostAuthRoute } from '../../lib/demo-auth';
+import { isDemoAuthEnabled } from '../../lib/env';
 
 type RoleOption = 'APPLICANT' | 'RECRUITER';
 type ChannelOption = 'EMAIL' | 'PHONE';
@@ -31,6 +32,7 @@ export function RegisterForm() {
   const [acceptVisibility, setAcceptVisibility] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const showDemoControls = isDemoAuthEnabled();
   const { sessionUser, isCheckingSession } = useBrowserSessionUser();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
@@ -206,6 +208,21 @@ export function RegisterForm() {
         </div>
 
         {errorMessage ? <AlertBanner tone="error">{errorMessage}</AlertBanner> : null}
+
+        {showDemoControls ? (
+          <div className="space-y-1 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
+            <p className="text-[11px] font-semibold text-[#475569]">
+              {AUTH_COPY.demo.loginHeading}
+            </p>
+            <p className="text-[11px] text-[#475569]">
+              Demo OTP for{' '}
+              <span className="font-semibold text-[#0F172A]">
+                {(channel === 'EMAIL' ? email.trim() : phone.trim()) || 'any entered email'}
+              </span>
+              : <span className="font-semibold text-[#0F172A]">{DEMO_DEV_OTP_CODE}</span>
+            </p>
+          </div>
+        ) : null}
 
         <Button type="submit" className="w-full" isLoading={isSubmitting}>
           {isSubmitting ? AUTH_COPY.register.submittingButton : AUTH_COPY.register.submitButton}

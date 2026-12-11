@@ -13,7 +13,7 @@ import {
   notifyBrowserSessionChanged,
   savePendingOtpState,
 } from '../../lib/auth-client';
-import { DEMO_LOGIN_PRESETS, type DemoPresetAccount } from '../../lib/demo-auth';
+import { DEMO_LOGIN_PRESETS } from '../../lib/demo-auth';
 import { isDemoAuthEnabled } from '../../lib/env';
 
 type LoginMode = 'EMAIL_OTP' | 'PHONE_OTP';
@@ -466,10 +466,18 @@ export function LoginAndSessionPanel() {
 
         {showDemoControls ? (
           <div className="space-y-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
-            <p className="text-[11px] font-semibold text-[#475569]">Demo account (production)</p>
+            <p className="text-[11px] font-semibold text-[#475569]">
+              {AUTH_COPY.demo.loginHeading}
+            </p>
             <p className="text-[11px] text-[#475569]">
-              Email: <span className="font-semibold text-[#0F172A]">{demoPreset.email}</span> · OTP
-              code: <span className="font-semibold text-[#0F172A]">{demoPreset.otpCode}</span>
+              Demo OTP for{' '}
+              <span className="font-semibold text-[#0F172A]">
+                {(activeChannel === 'EMAIL' ? email.trim() : phone.trim()) || 'any entered email'}
+              </span>
+              : <span className="font-semibold text-[#0F172A]">{demoPreset.otpCode}</span>
+            </p>
+            <p className="text-[11px] text-[#64748B]">
+              Demo email: <span className="font-semibold text-[#0F172A]">{demoPreset.email}</span>
             </p>
             <Button
               type="button"
@@ -478,7 +486,7 @@ export function LoginAndSessionPanel() {
               className="w-full"
               onPress={handleFillDemoAccount}
             >
-              Use demo account
+              {AUTH_COPY.demo.fillDemoButton}
             </Button>
           </div>
         ) : null}

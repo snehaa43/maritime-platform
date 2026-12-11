@@ -9,7 +9,12 @@
     "api": {
       "root": "apps/api",
       "entrypoint": "vercel.cjs",
-      "buildCommand": "cd ../.. && pnpm exec turbo run build --filter=@maritime/api... && pnpm --filter @maritime/api build:vercel"
+      "buildCommand": "cd ../.. && pnpm exec turbo run build --filter=@maritime/api... && pnpm --filter @maritime/api build:vercel",
+      "functions": {
+        "vercel.cjs": {
+          "includeFiles": "dist/vercel.cjs"
+        }
+      }
     },
     "web": {
       "root": "apps/web",

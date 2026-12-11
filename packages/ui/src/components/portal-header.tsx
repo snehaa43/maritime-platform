@@ -41,7 +41,20 @@ export function PortalHeader({
       <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <div className="flex items-center gap-3">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E28E28] text-xs font-bold text-[#081C34] shadow-[0_0_0_3px_rgba(226,142,40,0.15)]">
-            MR
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" fill="currentColor" stroke="none" />
+            </svg>
           </span>
           <div>
             <p className="text-sm font-semibold tracking-tight text-white">{brandTitle}</p>
