@@ -8,8 +8,7 @@
     },
     "api": {
       "root": "apps/api",
-      "framework": "nestjs",
-      "entrypoint": "src/main.ts",
+      "entrypoint": "dist/main.js",
       "buildCommand": "cd ../.. && pnpm exec turbo run build --filter=@maritime/api..."
     },
     "web": {

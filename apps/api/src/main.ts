@@ -1,17 +1,28 @@
 import 'reflect-metadata';
 import { type INestApplication, Logger } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { NestFactory } from '@nestjs/core';
-import { SwaggerModule } from '@nestjs/swagger';
-import { type Express, type Request, type Response } from 'express';
-import helmet from 'helmet';
-import { configureAppPipeline } from './app-bootstrap';
-import { AppModule } from './app.module';
-import { resolveAllowedCorsOrigins } from './config/env.config';
-import { createOpenApiDocument } from './openapi/openapi-document';
+import type { Express, Request, Response } from 'express';
 
 let cachedApp: INestApplication | null = null;
 let appInitPromise: Promise<INestApplication> | null = null;
+
+function formatSafeStartupError(error: unknown): string {
+  if (typeof error === 'object' && error !== null && 'issues' in error) {
+    const issues = (error as { issues?: unknown }).issues;
+    if (Array.isArray(issues)) {
+      return `Environment validation failed: ${issues.map(String).join('; ')}`;
+    }
+  }
+  if (error instanceof Error) {
+    if ('code' in error && (error as { code?: unknown }).code === 'MODULE_NOT_FOUND') {
+      return error.message.split('\n')[0] ?? 'Missing module during API startup';
+    }
+    if (error.message.includes('DEV_AUTH_DUMMY_MODE')) {
+      return error.message;
+    }
+    return `API initialization failed (${error.name}). Check Vercel function logs for details.`;
+  }
+  return 'API initialization failed. Check Vercel function logs for details.';
+}
 
 async function createConfiguredApp(): Promise<INestApplication> {
   if (cachedApp) {
@@ -22,8 +33,28 @@ async function createConfiguredApp(): Promise<INestApplication> {
   }
 
   appInitPromise = (async () => {
-    const app = await NestFactory.create(AppModule);
-    const configService = app.get(ConfigService);
+    const [
+      { ConfigService: ConfigServiceClass },
+      { NestFactory },
+      { SwaggerModule },
+      { default: helmet },
+      { configureAppPipeline },
+      { AppModule },
+      { resolveAllowedCorsOrigins },
+      { createOpenApiDocument },
+    ] = await Promise.all([
+      import('@nestjs/config'),
+      import('@nestjs/core'),
+      import('@nestjs/swagger'),
+      import('helmet'),
+      import('./app-bootstrap'),
+      import('./app.module'),
+      import('./config/env.config'),
+      import('./openapi/openapi-document'),
+    ]);
+
+    const app = await NestFactory.create(AppModule, { abortOnError: false });
+    const configService = app.get(ConfigServiceClass);
 
     const expressApp = app.getHttpAdapter().getInstance() as Express;
     expressApp.set('trust proxy', 1);
@@ -75,23 +106,30 @@ export default async function handler(req: Request, res: Response): Promise<void
   } catch (error: unknown) {
     console.error('Vercel API handler error:', error);
     if (!res.headersSent) {
-      const message = error instanceof Error ? error.message : 'Internal server error';
-      res.status(500).json({
+      const payload = {
         success: false,
         error: {
           statusCode: 500,
           code: 'API_STARTUP_FAILED',
-          message,
+          message: formatSafeStartupError(error),
         },
-      });
+      };
+      if (typeof res.status === 'function' && typeof res.json === 'function') {
+        res.status(500).json(payload);
+      } else {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify(payload));
+      }
     }
   }
 }
 
 async function bootstrap(): Promise<void> {
   const logger = new Logger('Bootstrap');
+  const { ConfigService: ConfigServiceClass } = await import('@nestjs/config');
   const app = await createConfiguredApp();
-  const configService = app.get(ConfigService);
+  const configService = app.get(ConfigServiceClass);
   const port = configService.getOrThrow<number>('PORT');
   await app.listen(port);
   logger.log(`API listening on port ${port}`);

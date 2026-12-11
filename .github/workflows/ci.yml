@@ -35,7 +35,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build core dependencies for OpenAPI export
-        run: pnpm --filter @maritime/validation build && pnpm --filter @maritime/db build
+        run: pnpm --filter @maritime/validation build && pnpm --filter @maritime/db build && pnpm --filter @maritime/emails build
 
       - name: Verify OpenAPI and contracts sync
         run: |
