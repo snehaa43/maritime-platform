@@ -8,8 +8,8 @@
     },
     "api": {
       "root": "apps/api",
-      "entrypoint": "dist/vercel.cjs",
-      "buildCommand": "cd ../.. && pnpm --filter @maritime/api build && pnpm --filter @maritime/api build:vercel"
+      "entrypoint": "vercel.cjs",
+      "buildCommand": "cd ../.. && pnpm exec turbo run build --filter=@maritime/api... && pnpm --filter @maritime/api build:vercel"
     },
     "web": {
       "root": "apps/web",
