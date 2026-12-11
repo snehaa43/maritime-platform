@@ -214,6 +214,7 @@ export function JobSearchBoard() {
           ? 'Narrow down your CV-matched vacancies by port, salary, or joining window.'
           : 'Refine by rank, vessel, location, and joining window.'
       }
+      className="border-[#B5CEE6] bg-[linear-gradient(180deg,#DCEAF7_0%,#CEE1F3_58%,#C3D9EE_100%)] shadow-[0_1px_3px_rgba(11,37,69,0.06),0_10px_24px_-14px_rgba(11,37,69,0.18)] [&>header]:border-[#AFC9E2] [&>header_p]:text-[#426182]"
     >
       <form onSubmit={handleSubmit} className="grid gap-4">
         <TextField

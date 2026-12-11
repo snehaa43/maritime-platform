@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { SegmentedTabs } from '@maritime/ui';
 import { AUTH_COPY } from '../../copy/auth';
 import { useBrowserSessionUser } from '../../lib/auth-client';
 import { getPostAuthRoute } from '../../lib/demo-auth';
+import { LandingHeroIntro, LandingStatCards } from './landing-shell';
 
 type PortalRoleTab = 'APPLICANT' | 'RECRUITER';
 
@@ -18,11 +18,10 @@ export interface FeaturedJobPreview {
 }
 
 export interface LandingCardProps {
-  apiHealthLabel: string;
   featuredJobs?: FeaturedJobPreview[];
 }
 
-export function LandingCard({ apiHealthLabel, featuredJobs = [] }: LandingCardProps) {
+export function LandingCard({ featuredJobs = [] }: LandingCardProps) {
   const { sessionUser } = useBrowserSessionUser();
   const [roleTab, setRoleTab] = useState<PortalRoleTab>('APPLICANT');
   const [spotlightIndex, setSpotlightIndex] = useState(0);
@@ -42,147 +41,161 @@ export function LandingCard({ apiHealthLabel, featuredJobs = [] }: LandingCardPr
     roleTab === 'APPLICANT' ? AUTH_COPY.landing.seafarerSummary : AUTH_COPY.landing.employerSummary;
 
   return (
-    <div>
-      {sessionUser ? (
-        <div className="space-y-4 p-6">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#64748B]">
-                {AUTH_COPY.landing.signedInTitle}
-              </p>
-              <p className="mt-0.5 text-sm font-semibold text-[#0F172A]">
-                {sessionUser.email ?? sessionUser.phone ?? sessionUser.id}
-              </p>
-            </div>
-            <span className="rounded-full bg-[#0B2545] px-2.5 py-1 text-[11px] font-semibold text-white">
-              {sessionUser.role}
-            </span>
-          </div>
+    <div className="flex flex-1 flex-col justify-between gap-8 py-6 sm:py-10">
+      {/* Main Hero Row */}
+      <div className="grid items-start gap-8 lg:grid-cols-12">
+        {/* Left Typography & CTAs */}
+        <section className="space-y-5 lg:col-span-6">
+          <LandingHeroIntro />
 
+          {sessionUser ? (
+            <div className="space-y-4 pt-1">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/75 px-3.5 py-1.5 text-xs text-[#0B2545] shadow-xs backdrop-blur-md">
+                <span className="font-semibold uppercase tracking-wide text-[#475569]">
+                  {AUTH_COPY.landing.signedInTitle}:
+                </span>
+                <span className="font-semibold">
+                  {sessionUser.email ?? sessionUser.phone ?? sessionUser.id}
+                </span>
+                <span className="rounded-full bg-[#0B2545] px-2 py-0.5 text-[10px] font-semibold text-white">
+                  {sessionUser.role}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={getPostAuthRoute(sessionUser.role)}
+                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#F59223] px-6 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#DF7F14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
+                >
+                  <span>
+                    {sessionUser.role === 'RECRUITER' || sessionUser.role === 'COMPANY_ADMIN'
+                      ? AUTH_COPY.landing.openRecruiterPortalCta
+                      : AUTH_COPY.landing.openApplicantPortalCta}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+
+                <Link
+                  href="/jobs"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/85 bg-white/75 px-5 text-sm font-semibold text-[#0B2545] shadow-xs backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
+                >
+                  <span>{AUTH_COPY.landing.browseVacanciesCta}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center rounded-xl border border-[#CBD5E1]/90 bg-white/70 px-5 text-sm font-semibold text-[#0F172A] backdrop-blur-md transition-colors hover:bg-white"
+                >
+                  {AUTH_COPY.landing.manageAccountLink}
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4 pt-1">
+              <div
+                role="tablist"
+                aria-label="Select account role"
+                className="inline-flex rounded-full border border-white/80 bg-white/65 p-1 shadow-xs backdrop-blur-md"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={roleTab === 'APPLICANT'}
+                  onClick={() => setRoleTab('APPLICANT')}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    roleTab === 'APPLICANT'
+                      ? 'bg-[#0B2545] text-white shadow-xs'
+                      : 'text-[#334155] hover:text-[#0B2545]'
+                  }`}
+                >
+                  {AUTH_COPY.landing.seafarerTab}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={roleTab === 'RECRUITER'}
+                  onClick={() => setRoleTab('RECRUITER')}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    roleTab === 'RECRUITER'
+                      ? 'bg-[#0B2545] text-white shadow-xs'
+                      : 'text-[#334155] hover:text-[#0B2545]'
+                  }`}
+                >
+                  {AUTH_COPY.landing.employerTab}
+                </button>
+              </div>
+
+              <p className="max-w-md text-xs leading-relaxed text-[#334155] sm:text-sm">
+                {summary}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/register?role=${roleTab}`}
+                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#F59223] px-6 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#DF7F14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
+                >
+                  <span>{AUTH_COPY.landing.createAccountCta}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/85 bg-white/75 px-6 text-sm font-semibold text-[#0B2545] shadow-xs backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
+                >
+                  <span>{AUTH_COPY.landing.signInCta}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Right Floating Glass Card */}
+        <section className="flex justify-end lg:col-span-6">
           {activeSpotlight ? (
             <Link
               href={`/jobs/${activeSpotlight.id}`}
-              className="block rounded-lg border border-amber-200/80 bg-amber-50/70 px-3.5 py-2.5 transition-colors hover:bg-amber-50"
+              className="w-full max-w-xs rounded-2xl border border-white/75 bg-white/70 p-4 text-[#0B2545] shadow-[0_14px_34px_-12px_rgba(11,37,69,0.22)] backdrop-blur-md transition-colors hover:bg-white/85"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#B45309] uppercase">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-[#D97706] uppercase">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
                   Live vacancy spotlight
                 </span>
                 {featuredJobs.length > 1 ? (
-                  <span className="text-[10px] font-medium text-[#64748B]">
+                  <span className="text-[10px] font-semibold text-[#475569]">
                     {(spotlightIndex % featuredJobs.length) + 1}/{featuredJobs.length}
                   </span>
                 ) : null}
               </div>
-              <p className="mt-1 truncate text-xs font-semibold text-[#0B2545]">
+              <p className="mt-2 truncate text-sm font-bold text-[#0B2545]">
                 {activeSpotlight.title}
               </p>
-              <p className="truncate text-[11px] text-[#475569]">
-                {activeSpotlight.companyName} · {activeSpotlight.rankName} ·{' '}
+              <p className="mt-0.5 truncate text-xs text-[#475569]">
+                {activeSpotlight.companyName} · {activeSpotlight.rankName}
+              </p>
+              <p className="mt-1 truncate text-[11px] font-medium text-[#1D70A2]">
                 {activeSpotlight.location}
               </p>
             </Link>
           ) : null}
+        </section>
+      </div>
 
-          <div className="flex flex-col gap-2.5">
-            <Link
-              href={getPostAuthRoute(sessionUser.role)}
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-[#0B2545] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#133B6A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E28E28]"
-            >
-              {sessionUser.role === 'RECRUITER' || sessionUser.role === 'COMPANY_ADMIN'
-                ? AUTH_COPY.landing.openRecruiterPortalCta
-                : AUTH_COPY.landing.openApplicantPortalCta}
-            </Link>
+      {/* Bottom Frosted Glass Stat Cards Row */}
+      <div className="space-y-4">
+        <LandingStatCards className="max-w-3xl" />
 
-            <Link
-              href="/jobs"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 text-xs font-semibold text-[#0B2545] transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E28E28]"
-            >
-              {AUTH_COPY.landing.browseVacanciesCta}
-            </Link>
-
-            <Link
-              href="/login"
-              className="inline-flex h-11 items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] px-5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E28E28]"
-            >
-              {AUTH_COPY.landing.manageAccountLink}
-            </Link>
-          </div>
-
-          <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-[#64748B]">
-            <span>{AUTH_COPY.landing.footNote}</span>
-            <span className="shrink-0 font-medium text-[#0F172A]">
-              {AUTH_COPY.landing.apiHealthLabel}: {apiHealthLabel}
-            </span>
-          </div>
+        <div className="flex justify-center pt-1">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-7 w-4 items-center justify-center rounded-full border border-white/55 bg-white/10 backdrop-blur-xs"
+          >
+            <span className="h-1.5 w-0.5 animate-bounce rounded-full bg-white/85" />
+          </span>
         </div>
-      ) : (
-        <>
-          <SegmentedTabs
-            ariaLabel="Select account role"
-            options={[
-              { value: 'APPLICANT', label: AUTH_COPY.landing.seafarerTab },
-              { value: 'RECRUITER', label: AUTH_COPY.landing.employerTab },
-            ]}
-            value={roleTab}
-            onChange={setRoleTab}
-          />
-
-          <div className="space-y-4 p-6">
-            <p className="text-sm leading-relaxed text-[#475569]">{summary}</p>
-
-            {activeSpotlight ? (
-              <Link
-                href={`/jobs/${activeSpotlight.id}`}
-                className="block rounded-lg border border-amber-200/80 bg-amber-50/70 px-3.5 py-2.5 transition-colors hover:bg-amber-50"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#B45309] uppercase">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
-                    Live vacancy spotlight
-                  </span>
-                  {featuredJobs.length > 1 ? (
-                    <span className="text-[10px] font-medium text-[#64748B]">
-                      {(spotlightIndex % featuredJobs.length) + 1}/{featuredJobs.length}
-                    </span>
-                  ) : null}
-                </div>
-                <p className="mt-1 truncate text-xs font-semibold text-[#0B2545]">
-                  {activeSpotlight.title}
-                </p>
-                <p className="truncate text-[11px] text-[#475569]">
-                  {activeSpotlight.companyName} · {activeSpotlight.rankName} ·{' '}
-                  {activeSpotlight.location}
-                </p>
-              </Link>
-            ) : null}
-
-            <div className="flex flex-col gap-2.5">
-              <Link
-                href={`/register?role=${roleTab}`}
-                className="inline-flex h-11 items-center justify-center rounded-lg bg-[#0B2545] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#133B6A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E28E28]"
-              >
-                {AUTH_COPY.landing.createAccountCta}
-              </Link>
-
-              <Link
-                href="/login"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] px-5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E28E28]"
-              >
-                {AUTH_COPY.landing.signInCta}
-              </Link>
-            </div>
-
-            <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-[#64748B]">
-              <span>{AUTH_COPY.landing.footNote}</span>
-              <span className="shrink-0 font-medium text-[#0F172A]">
-                {AUTH_COPY.landing.apiHealthLabel}: {apiHealthLabel}
-              </span>
-            </div>
-          </div>
-        </>
-      )}
+      </div>
     </div>
   );
 }

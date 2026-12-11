@@ -70,9 +70,9 @@ body {
 }
 
 .maritime-profile-banner {
-  background-color: #f8fafc;
+  background-color: #092b48;
   background-image: url('/images/profile-banner-bg.jpg');
   background-size: cover;
-  background-position: center center;
+  background-position: center 46%;
   background-repeat: no-repeat;
 }

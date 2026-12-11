@@ -10,6 +10,7 @@ import {
   ensureCsrfCookie,
   notifyBrowserSessionChanged,
 } from '../../lib/auth-client';
+import { MaritimeBrandLogo } from '../auth/maritime-brand-logo';
 
 export function RecruiterHeader({
   activePath,
@@ -21,8 +22,8 @@ export function RecruiterHeader({
 
   const linkClass = (path: string) =>
     path === activePath
-      ? 'rounded-full bg-white/15 px-3.5 py-1.5 text-white ring-1 ring-white/20 shadow-sm transition-colors'
-      : 'rounded-full px-3.5 py-1.5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors';
+      ? 'relative py-1 font-semibold text-[#0B2545] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#F59223] transition-colors'
+      : 'relative py-1 text-[#1E293B] hover:text-[#0B2545] transition-colors';
 
   async function handleLogout(): Promise<void> {
     if (isLoggingOut) return;
@@ -43,8 +44,12 @@ export function RecruiterHeader({
     <PortalHeader
       brandTitle={JOBS_COPY.header.brandTitle}
       brandSubtitle={JOBS_COPY.header.brandSubtitle}
+      brandSlot={<MaritimeBrandLogo />}
       nav={
         <>
+          <Link href="/" className={linkClass('/')}>
+            Home
+          </Link>
           <Link href="/company" className={linkClass('/company')}>
             {JOBS_COPY.header.recruiterCompanyLink}
           </Link>
@@ -62,7 +67,7 @@ export function RecruiterHeader({
             aria-label="Log out"
             title="Log out"
             disabled={isLoggingOut}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#334155] transition-colors hover:bg-[#0B2545]/10 hover:text-[#0B2545] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <svg
               aria-hidden="true"

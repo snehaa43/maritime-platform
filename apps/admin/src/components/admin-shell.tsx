@@ -60,8 +60,8 @@ export function AdminShell({
 
   const navClass = (path: string) =>
     path === activePath
-      ? 'rounded-md bg-white/15 px-3 py-1.5 text-white'
-      : 'rounded-md px-3 py-1.5 text-slate-300 hover:bg-white/10 hover:text-white';
+      ? 'relative py-1 font-semibold text-[#0B2545] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#F59223] transition-colors'
+      : 'relative py-1 text-[#1E293B] hover:text-[#0B2545] transition-colors';
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">

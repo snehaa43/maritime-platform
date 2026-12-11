@@ -16,6 +16,8 @@ export const PROFILE_COPY = {
     myApplicationsHint: 'Track your application status',
     myCv: 'My CV',
     myCvHint: 'Edit profile, sea service & contact info',
+    dashboard: 'Dashboard',
+    dashboardHint: 'Overview of jobs, applications & sea time',
     summaryPdf: 'Summary & PDF',
     summaryPdfHint: 'Review one-page summary & export PDF',
   },
@@ -116,5 +118,35 @@ export const PROFILE_COPY = {
     contactNote: 'Visible to verified recruiters (unmasked)',
     noSeaServices: 'No sea service records added yet.',
     pdfError: 'Could not export profile summary PDF. Please try again.',
+  },
+  dashboard: {
+    heading: 'Dashboard',
+    bannerSubtitle:
+      'Track matched maritime vacancies, application activity, and sea contracts at a glance.',
+    stats: {
+      matchedJobsLabel: 'Open & Matched Jobs',
+      shortlistedLabel: 'Shortlisted',
+      applicationsLabel: 'Applications',
+      seaContractsLabel: 'Sea Contracts',
+    },
+    chart: {
+      title: 'Vacancy & Application Activity',
+      filterLabel: 'Focus:',
+      allVacanciesOption: 'All Open & Matched Vacancies',
+      allApplicationsOption: 'My Applications & Views',
+      timeframes: {
+        day: 'Day',
+        week: 'Week',
+        month: 'Month',
+        year: 'Year',
+      },
+    },
+    jobsList: {
+      title: 'Recommended Jobs',
+      viewAllLink: 'View all',
+      emptyMessage: 'No open verified vacancies match yet. Browse all open jobs to apply.',
+      browseCta: 'Browse vacancies',
+      monthsSuffix: 'mo',
+    },
   },
 } as const;

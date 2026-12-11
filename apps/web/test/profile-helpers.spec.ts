@@ -1,3 +1,8 @@
+import {
+  buildActivitySeries,
+  buildSmoothAreaPath,
+  formatDashboardMetric,
+} from '../src/components/profile/applicant-dashboard-section';
 import { PROFILE_COPY } from '../src/copy/profile';
 import {
   formatSalaryDisplay,
@@ -29,5 +34,27 @@ describe('Phase 2 profile helpers and copy', () => {
     expect(PROFILE_COPY.summary.appliedEmpty).toContain('No job applications');
     expect(PROFILE_COPY.profileForm.salaryLabel).toContain('INR');
     expect(PROFILE_COPY.profileForm.salaryHint).toContain('paise');
+    expect(PROFILE_COPY.dashboard.heading).toBe('Dashboard');
+  });
+
+  it('formats dashboard KPI metrics and generates smooth spline paths cleanly', () => {
+    expect(formatDashboardMetric(0)).toBe('00');
+    expect(formatDashboardMetric(7)).toBe('07');
+    expect(formatDashboardMetric(1700)).toBe('1.7k');
+
+    const series = buildActivitySeries('day', [], 4, '__ALL__');
+    expect(series).toHaveLength(7);
+    expect(series[0]?.label).toBe('Sun');
+
+    const { linePath, areaPath } = buildSmoothAreaPath(
+      [
+        { x: 0, y: 100 },
+        { x: 100, y: 50 },
+        { x: 200, y: 80 },
+      ],
+      180,
+    );
+    expect(linePath).toContain('C ');
+    expect(areaPath).toContain('Z');
   });
 });

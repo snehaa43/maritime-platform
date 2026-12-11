@@ -25,8 +25,6 @@ export const AUTH_COPY = {
     browseVacanciesCta: 'Browse open vacancies',
     manageAccountLink: 'Account & active sessions',
     logoutCta: 'Log out',
-    apiHealthLabel: 'API status',
-    footNote: 'Free for seafarers. Transparent daily quota for verified employers.',
   },
   register: {
     pageTitle: 'Create your account',

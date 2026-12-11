@@ -6,5 +6,7 @@ describe('Phase 4 company UI copy', () => {
     expect(COMPANY_COPY.dashboard.pendingBanner).toContain('manual review');
     expect(COMPANY_COPY.dashboard.extraProofBanner).toContain('free or non-corporate');
     expect(COMPANY_COPY.dashboard.docUploadLabel).toContain('10 MB');
+    expect(COMPANY_COPY.employersSidebar.heading).toBe('Successfully Employed');
+    expect(COMPANY_COPY.employersSidebar.placements).toHaveLength(3);
   });
 });

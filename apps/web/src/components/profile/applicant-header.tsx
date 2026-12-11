@@ -10,9 +10,16 @@ import {
   ensureCsrfCookie,
   notifyBrowserSessionChanged,
 } from '../../lib/auth-client';
+import { MaritimeBrandLogo } from '../auth/maritime-brand-logo';
 
 export function ApplicantHeader(props?: {
-  activePath?: '/profile' | '/profile/summary' | '/jobs' | '/applications' | '/employers';
+  activePath?:
+    | '/profile'
+    | '/profile/dashboard'
+    | '/profile/summary'
+    | '/jobs'
+    | '/applications'
+    | '/employers';
 }) {
   const activePath = props?.activePath;
   const router = useRouter();
@@ -20,8 +27,8 @@ export function ApplicantHeader(props?: {
 
   const getLinkClass = (matches: boolean) =>
     matches
-      ? 'rounded-full bg-white/15 px-3.5 py-1.5 text-white ring-1 ring-white/20 shadow-sm transition-colors'
-      : 'rounded-full px-3.5 py-1.5 text-slate-200/90 hover:bg-white/10 hover:text-white transition-colors';
+      ? 'relative py-1 font-semibold text-[#0B2545] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#F59223] transition-colors'
+      : 'relative py-1 text-[#1E293B] hover:text-[#0B2545] transition-colors';
 
   async function handleLogout(): Promise<void> {
     if (isLoggingOut) return;
@@ -43,8 +50,12 @@ export function ApplicantHeader(props?: {
     <PortalHeader
       brandTitle={PROFILE_COPY.header.brandTitle}
       brandSubtitle={PROFILE_COPY.header.brandSubtitle}
+      brandSlot={<MaritimeBrandLogo />}
       nav={
         <>
+          <Link href="/" className={getLinkClass(false)}>
+            Home
+          </Link>
           <Link href="/jobs" className={getLinkClass(activePath === '/jobs')}>
             Vacancies
           </Link>
@@ -56,6 +67,7 @@ export function ApplicantHeader(props?: {
               href="/profile"
               className={getLinkClass(
                 activePath === '/profile' ||
+                  activePath === '/profile/dashboard' ||
                   activePath === '/profile/summary' ||
                   activePath === '/applications',
               )}
@@ -70,7 +82,7 @@ export function ApplicantHeader(props?: {
               aria-label="Log out"
               title="Log out"
               disabled={isLoggingOut}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#334155] transition-colors hover:bg-[#0B2545]/10 hover:text-[#0B2545] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <svg
                 aria-hidden="true"

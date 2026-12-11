@@ -62,4 +62,31 @@ export const COMPANY_COPY = {
     pendingInvitesTitle: 'Pending Invitations',
     noDocsMessage: 'No registration documents uploaded yet.',
   },
+  employersSidebar: {
+    heading: 'Successfully Employed',
+    count: '21874',
+    viaLabel: 'via Maritime Platform',
+    footnote: "* Let's count together! Add info into your online CV",
+    itemStatusPrefix: 'Employed via Maritime Platform',
+    placements: [
+      {
+        id: 'placement-1',
+        flag: '🇺🇦',
+        title: 'Motorman/Oiler Denys *****',
+        details: 'Bulk carrier | 08.2025 - 02.2026',
+      },
+      {
+        id: 'placement-2',
+        flag: '🇮🇳',
+        title: 'Bosun (Boatswain) Subramanian Sridhar *****',
+        details: 'Product tanker | 11.2025 - 05.2026',
+      },
+      {
+        id: 'placement-3',
+        flag: '🇱🇹',
+        title: '2nd Engineer Mindaugas *****',
+        details: 'Bulk carrier | 12.2024 - 04.2025',
+      },
+    ],
+  },
 } as const;
