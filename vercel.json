@@ -9,7 +9,7 @@
     "api": {
       "root": "apps/api",
       "entrypoint": "dist/vercel.cjs",
-      "buildCommand": "cd ../.. && pnpm exec turbo run build --filter=@maritime/api... && pnpm --filter @maritime/api build:vercel"
+      "buildCommand": "cd ../.. && pnpm exec turbo run build --filter=@maritime/api..."
     },
     "web": {
       "root": "apps/web",
