@@ -6,7 +6,7 @@ describe('AUTH_COPY resource file', () => {
     expect(AUTH_COPY.register.phoneHint).toContain('+91');
     expect(AUTH_COPY.verifyOtp.codeHint).toContain('5 minutes');
     expect(AUTH_COPY.login.recoveryNote).toContain('support');
-    expect(AUTH_COPY.demo.fillDemoButton).toContain('marine@example.com');
+    expect(AUTH_COPY.demo.fillDemoButton).toContain('maritime@example.com');
     expect(AUTH_COPY.demo.otpHint).toContain('123456');
   });
 });

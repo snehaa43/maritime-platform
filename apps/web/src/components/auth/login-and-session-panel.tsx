@@ -396,12 +396,12 @@ export function LoginAndSessionPanel() {
 
   const activeChannel: ChannelOption = loginMode === 'EMAIL_OTP' ? 'EMAIL' : 'PHONE';
   const showDemoControls = isDemoAuthEnabled();
+  const demoPreset = DEMO_LOGIN_PRESETS.maritime;
 
-  function handleApplyDemoPreset(presetId: DemoPresetAccount['id']): void {
-    const preset = DEMO_LOGIN_PRESETS[presetId];
+  function handleFillDemoAccount(): void {
     setErrorMessage(null);
     setLoginMode('EMAIL_OTP');
-    setEmail(preset.email);
+    setEmail(demoPreset.email);
     setPhone('');
   }
 
@@ -466,19 +466,20 @@ export function LoginAndSessionPanel() {
 
         {showDemoControls ? (
           <div className="space-y-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
-            <p className="text-[11px] font-semibold text-[#475569]">
-              {AUTH_COPY.demo.loginHeading}
+            <p className="text-[11px] font-semibold text-[#475569]">Demo account (production)</p>
+            <p className="text-[11px] text-[#475569]">
+              Email: <span className="font-semibold text-[#0F172A]">{demoPreset.email}</span> · OTP
+              code: <span className="font-semibold text-[#0F172A]">{demoPreset.otpCode}</span>
             </p>
             <Button
               type="button"
               size="md"
               variant="secondary"
               className="w-full"
-              onPress={() => handleApplyDemoPreset('marine')}
+              onPress={handleFillDemoAccount}
             >
-              {AUTH_COPY.demo.fillDemoButton}
+              Use demo account
             </Button>
-            <p className="text-[11px] text-[#64748B]">{AUTH_COPY.demo.otpHint}</p>
           </div>
         ) : null}
 

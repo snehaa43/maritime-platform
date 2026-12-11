@@ -109,11 +109,9 @@ export const AUTH_COPY = {
     revokeDeviceButton: 'Revoke',
   },
   demo: {
-    loginHeading: 'Demo account (OTP login)',
-    registerHeading: 'Demo signup helper',
-    otpHint: 'Demo OTP active: email marine@example.com · code 123456.',
-    fillDemoButton: 'Use demo account (marine@example.com)',
-    fillSignupButton: 'Fill dummy signup data',
+    loginHeading: 'Demo account',
+    otpHint: 'Demo account: maritime@example.com · code 123456.',
+    fillDemoButton: 'Use demo account (maritime@example.com)',
     fillCodeButton: 'Use demo code (123456)',
   },
 } as const;

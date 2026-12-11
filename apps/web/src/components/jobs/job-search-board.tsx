@@ -206,6 +206,102 @@ export function JobSearchBoard() {
             : null
       : null;
 
+  const filtersCard = !matchedBlockedState ? (
+    <Card
+      title="Search filters"
+      subtitle={
+        isMatchedMode
+          ? 'Narrow down your CV-matched vacancies by port, salary, or joining window.'
+          : 'Refine by rank, vessel, location, and joining window.'
+      }
+    >
+      <form onSubmit={handleSubmit} className="grid gap-4">
+        <TextField
+          label="Keyword"
+          name="search"
+          placeholder={JOBS_COPY.search.searchPlaceholder}
+          value={search}
+          onChange={setSearch}
+        />
+        {!isMatchedMode ? (
+          <SelectField
+            label={JOBS_COPY.search.rankLabel}
+            name="rankId"
+            value={rankId}
+            onChange={setRankId}
+            options={[
+              { value: '', label: JOBS_COPY.search.allRanksOption },
+              ...(lookups?.ranks ?? []).map((rank) => ({
+                value: rank.id,
+                label: rank.name,
+              })),
+            ]}
+          />
+        ) : null}
+        {!isMatchedMode ? (
+          <SelectField
+            label={JOBS_COPY.search.vesselTypeLabel}
+            name="vesselTypeId"
+            value={vesselTypeId}
+            onChange={setVesselTypeId}
+            options={[
+              { value: '', label: JOBS_COPY.search.allVesselTypesOption },
+              ...(lookups?.vesselTypes ?? []).map((vt) => ({
+                value: vt.id,
+                label: vt.name,
+              })),
+            ]}
+          />
+        ) : null}
+        <TextField
+          label={JOBS_COPY.search.locationLabel}
+          name="location"
+          placeholder={JOBS_COPY.search.locationPlaceholder}
+          value={location}
+          onChange={setLocation}
+        />
+        <TextField
+          label={JOBS_COPY.search.minSalaryLabel}
+          name="minSalaryRupees"
+          type="number"
+          placeholder="400000"
+          value={minSalaryRupees}
+          onChange={setMinSalaryRupees}
+        />
+        <TextField
+          label={JOBS_COPY.search.maxDurationLabel}
+          name="maxDurationMonths"
+          type="number"
+          placeholder="6"
+          value={maxDurationMonths}
+          onChange={setMaxDurationMonths}
+        />
+        <TextField
+          label={JOBS_COPY.search.joinFromLabel}
+          name="joinFrom"
+          type="date"
+          value={joinFrom}
+          onChange={setJoinFrom}
+        />
+        <TextField
+          label={JOBS_COPY.search.joinToLabel}
+          name="joinTo"
+          type="date"
+          value={joinTo}
+          onChange={setJoinTo}
+        />
+        <div className="flex flex-col gap-2 pt-1">
+          <Button type="submit" className="w-full">
+            {JOBS_COPY.search.applyFiltersButton}
+          </Button>
+          <Button type="button" variant="secondary" className="w-full" onPress={handleReset}>
+            {JOBS_COPY.search.clearFiltersButton}
+          </Button>
+        </div>
+      </form>
+    </Card>
+  ) : null;
+
   const boardContent = (
     <div className="space-y-6">
       <MaritimePageBanner
@@ -251,100 +347,6 @@ export function JobSearchBoard() {
               </Badge>
             ))}
           </div>
-        </Card>
-      ) : null}
-
-      {!matchedBlockedState ? (
-        <Card
-          title="Search filters"
-          subtitle={
-            isMatchedMode
-              ? 'Narrow down your CV-matched vacancies by port, salary, or joining window.'
-              : 'Refine by rank, vessel, location, and joining window.'
-          }
-        >
-          <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-3">
-            <TextField
-              label="Keyword"
-              name="search"
-              placeholder={JOBS_COPY.search.searchPlaceholder}
-              value={search}
-              onChange={setSearch}
-            />
-            {!isMatchedMode ? (
-              <SelectField
-                label={JOBS_COPY.search.rankLabel}
-                name="rankId"
-                value={rankId}
-                onChange={setRankId}
-                options={[
-                  { value: '', label: JOBS_COPY.search.allRanksOption },
-                  ...(lookups?.ranks ?? []).map((rank) => ({
-                    value: rank.id,
-                    label: rank.name,
-                  })),
-                ]}
-              />
-            ) : null}
-            {!isMatchedMode ? (
-              <SelectField
-                label={JOBS_COPY.search.vesselTypeLabel}
-                name="vesselTypeId"
-                value={vesselTypeId}
-                onChange={setVesselTypeId}
-                options={[
-                  { value: '', label: JOBS_COPY.search.allVesselTypesOption },
-                  ...(lookups?.vesselTypes ?? []).map((vt) => ({
-                    value: vt.id,
-                    label: vt.name,
-                  })),
-                ]}
-              />
-            ) : null}
-            <TextField
-              label={JOBS_COPY.search.locationLabel}
-              name="location"
-              placeholder={JOBS_COPY.search.locationPlaceholder}
-              value={location}
-              onChange={setLocation}
-            />
-            <TextField
-              label={JOBS_COPY.search.minSalaryLabel}
-              name="minSalaryRupees"
-              type="number"
-              placeholder="400000"
-              value={minSalaryRupees}
-              onChange={setMinSalaryRupees}
-            />
-            <TextField
-              label={JOBS_COPY.search.maxDurationLabel}
-              name="maxDurationMonths"
-              type="number"
-              placeholder="6"
-              value={maxDurationMonths}
-              onChange={setMaxDurationMonths}
-            />
-            <TextField
-              label={JOBS_COPY.search.joinFromLabel}
-              name="joinFrom"
-              type="date"
-              value={joinFrom}
-              onChange={setJoinFrom}
-            />
-            <TextField
-              label={JOBS_COPY.search.joinToLabel}
-              name="joinTo"
-              type="date"
-              value={joinTo}
-              onChange={setJoinTo}
-            />
-            <div className="flex items-end gap-2">
-              <Button type="submit">{JOBS_COPY.search.applyFiltersButton}</Button>
-              <Button type="button" variant="secondary" onPress={handleReset}>
-                {JOBS_COPY.search.clearFiltersButton}
-              </Button>
-            </div>
-          </form>
         </Card>
       ) : null}
 
@@ -506,12 +508,18 @@ export function JobSearchBoard() {
 
       <main className="portal-main relative mx-auto max-w-6xl px-6 py-8">
         {isMatchedMode ? (
-          <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
-            <ApplicantSidebar active="matched-vacancies" />
+          <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+            <div className="space-y-6 self-start lg:sticky lg:top-6">
+              <ApplicantSidebar active="matched-vacancies" />
+              {filtersCard}
+            </div>
             {boardContent}
           </div>
         ) : (
-          boardContent
+          <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+            <aside className="self-start lg:sticky lg:top-6">{filtersCard}</aside>
+            {boardContent}
+          </div>
         )}
       </main>
     </div>
